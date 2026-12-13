@@ -1,0 +1,20 @@
+# Final Expense acquisition: activation request and self-service checkout release gate
+
+## What this change actually provides
+A new customer starts at /start, not at an invitation-only login. The anonymous form captures name, email, primary licensed state, optional telephone, producer attestation and allowlisted attribution. It writes a dedicated platform-owned SQLite row before attempting notification. Duplicate open requests are suppressed. Only the messaging superadmin can list/update requests at GET/PATCH /api/fe-starter-requests (messaging host). Status is operational, not evidence of payment. Configure FE_STARTER_REQUEST_EMAIL (falls back to RECRUITING_INQUIRY_EMAIL) and review queue on notification failure. No charge, tenant, grant or routing access is created.
+
+## Why instant checkout is blocked
+Hoppwhistle main: apps/api/src/services/tenant-activation.ts and routes/onboarding.ts explicitly retire public Stripe Checkout activation. New agency onboarding requires signed commercial terms, agency profile, licensed agent count, delivery schedule, rate and debit cap, payment instrument, owner grant and enrollment. Public registration without a grant previously caused cross-tenant access. Do not remove the grant requirement or route $199 credit buyers to the unrelated $10 per-call opportunities catalog. The $199 fixed base starter offer also needs a signed rate policy distinct from variable-rate daily blocks.
+
+## Required next release: purchase-first guest checkout
+1. Approve a versioned standard FE starter agreement, price policy, tax handling, delivery eligibility and refund/failed-provisioning policy. Confirm whether fixed rate persists after opening credit and whether auto settlement is authorized; do not infer daily debit amounts.
+2. Build a server-owned starter order with opaque ID, identity and license details, terms acceptance version/time, state, amount/currency and status. Verify email ownership and handle existing accounts without exposing existence. No client-selected tenant or role.
+3. After eligibility and agreement gates are satisfied, create Stripe Checkout Session server-side for approved amount, use idempotency, fixed allowed return origins and opaque order reference. Keep card data on Stripe. No password before checkout; no forced recurring authorization.
+4. On a verified Stripe webhook, retrieve session/payment, check paid status, expected order, USD amount, product and account. Atomically record the payment once, create or resolve only the verified buyer's tenant, record one paid ledger credit once, issue single-use email-bound activation grant and queue receipt/activation delivery. If fulfillment cannot complete, show truthful pending state, retry durably and refund per policy. Never rely on success redirect to grant access.
+5. Use existing tenant activation and authorization safeguards; route an invited owner into the correct FE credit/delivery workflow, not /opportunities. Show credit, next steps, availability and support. Keep existing invitation users and other brands unaffected.
+6. Track server-side unique paid order, activation and first application; reconcile Stripe against ledger. Do not call form submissions or Checkout sessions sales.
+7. Test duplicate/late/tampered webhooks, failed/abandoned payment, existing user, cross-tenant isolation, grant replay, refund and chargeback, recovery, desktop/mobile, and sandbox end-to-end payment + fulfillment. Keep public payment disabled until the entire contract is verified.
+
+References: Baymard https://baymard.com/research-articles/delayed-account-creation ; Stripe https://docs.stripe.com/checkout/fulfillment .
+
+Deployment: review draft; deploy web + messaging + nginx together, validate /api/fe-starter-request returns JSON and admin queue is protected. Do not advertise immediate online payment until the subsequent Stripe release is verified.
