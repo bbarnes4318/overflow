@@ -87,7 +87,7 @@ var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFr
 function recalc(){
 if(inputs.some(function(input){return !input.validity.valid||input.value.trim()==='';})){result.hidden=true;note.textContent='Enter a valid call cost, conversion rate (1–100%) and monthly application count.';return;}
 var price=inputs[0].valueAsNumber,rate=inputs[1].valueAsNumber,count=inputs[2].valueAsNumber;
-var current=price/(rate/100)*count,net=199*count,delta=current-net;
+var current=Math.round(price/(rate/100)*count*100)/100,net=199*count,delta=Math.round((current-net)*100)/100;
 result.hidden=false;note.textContent=normalNote;
 document.getElementById('traditional-cost').textContent=fmt.format(current);
 document.getElementById('net-cost').textContent=fmt.format(net);
