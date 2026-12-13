@@ -11,6 +11,7 @@ const contentLint = require('./content_lint');
 const pacing = require('./pacing');
 const mail = require('./mail');
 const a2p = require('./a2p');
+const { validateStarter } = require('./fe-starter');
 
 // Load environment variables from backend/.env if present
 dotenv.config({ path: path.resolve(__dirname, '.env') });
@@ -254,6 +255,7 @@ const PUBLIC_PATHS = [
   '/api/auth/signup',
   '/api/auth/login',
   '/api/recruiting-inquiry',
+  '/api/fe-starter-request',
   '/api/a2p-registration'
 ];
 
@@ -333,6 +335,34 @@ app.post('/api/recruiting-inquiry', (req, res) => {
   mail.sendMail({ to, subject: `Recruiting inquiry from ${r.agency_name}`, text })
     .then(() => console.log(`[inquiry] #${id} emailed to ${to}`))
     .catch(err => console.error(`[inquiry] #${id} stored but the email failed:`, err.message));
+});
+
+// Public starter request: persist first, never charge or provision an account.
+const starterTimes = new Map();
+let starterGlobal = [];
+app.post('/api/fe-starter-request', (req,res) => {
+  const now=Date.now(), ip=clientIp(req);
+  starterGlobal=starterGlobal.filter(t=>now-t<INQUIRY_WINDOW_MS);
+  if(starterGlobal.length>=300) return res.status(429).json({error:'Too many requests. Please call 904-512-8487.'});
+  for(const [key,times] of starterTimes) if(!times.some(t=>now-t<INQUIRY_WINDOW_MS)) starterTimes.delete(key);
+  const recent=(starterTimes.get(ip)||[]).filter(t=>now-t<INQUIRY_WINDOW_MS);
+  if(recent.length>=8) return res.status(429).json({error:'Too many requests. Please try again later or call us.'});
+  starterGlobal.push(now);starterTimes.set(ip,[...recent,now]);
+  const checked=validateStarter(req.body);
+  if(!checked.ok)return res.status(400).json({error:checked.error});
+  let saved;
+  try{saved=db.insertFeStarterRequest(checked.row);}catch(err){return fail(res,500,'Your request could not be saved. Please try again.',err);}
+  // Return the same response for duplicates; never reveal account existence.
+  res.set('Cache-Control','no-store').status(200).json({ok:true});
+  if(!saved.changes)return;
+  const to=process.env.FE_STARTER_REQUEST_EMAIL || process.env.RECRUITING_INQUIRY_EMAIL;
+  if(!to){console.warn('[fe-starter] request stored; notification address is not configured');return;}
+  const r=checked.row;
+  mail.sendMail({to,subject:'New Final Expense starter request',text:[
+    'Request #'+saved.lastInsertRowid,'Name: '+r.name,'Email: '+r.email,'State: '+r.state,
+    'Phone: '+(r.phone||'(not provided)'),'Base starter price: $199. No payment collected.',
+    'Review in the platform operator starter-request queue.'
+  ].join('\n')}).catch(err=>console.error('[fe-starter] request stored; notification failed:',err.message));
 });
 
 /* ------------------------------------------------------------------
@@ -548,6 +578,23 @@ app.get('/api/me', (req, res) => {
 // Submitted A2P registrations. Platform-owned, like the inquiries, and they
 // hold EINs, so only the superadmin reads them.
 // ponytail: raw JSON behind the login; build a console screen if these get read daily.
+// The queue is platform-owned. No agency user can enumerate prospects.
+app.get('/api/fe-starter-requests', (req,res) => {
+  if(!requireSuperadmin(req,res))return;
+  const before=req.query.before===undefined?Number.MAX_SAFE_INTEGER:Number(req.query.before);
+  if(!Number.isSafeInteger(before)||before<1)return res.status(400).json({error:'Invalid cursor'});
+  res.set('Cache-Control','no-store').json(db.listFeStarterRequests(100,before));
+});
+app.patch('/api/fe-starter-requests/:id', (req,res) => {
+  if(!requireSuperadmin(req,res))return;
+  const id=Number(req.params.id),status=req.body?.status;
+  if(!Number.isSafeInteger(id)||id<1||!['NEW','IN_REVIEW','INVITED','CLOSED'].includes(status))return res.status(400).json({error:'Invalid request or status'});
+  try{
+    const changed=db.updateFeStarterStatus(id,status);
+    if(!changed.changes)return res.status(404).json({error:'Not found'});
+    res.json({ok:true});
+  }catch(err){return fail(res,409,'Could not update status. Check for another open request.',err);}
+});
 app.get('/api/a2p-registrations', (req, res) => {
   if (!requireSuperadmin(req, res)) return;
   res.json(db.listA2pRegistrations());

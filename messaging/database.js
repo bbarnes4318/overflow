@@ -636,6 +636,22 @@ function initDatabase() {
     )
   `).run();
 
+  // Public FE activation requests belong to the platform, never a customer tenant.
+  db.prepare(`
+    CREATE TABLE IF NOT EXISTS fe_starter_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      state TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '',
+      attribution TEXT NOT NULL DEFAULT '{}',
+      status TEXT NOT NULL DEFAULT 'NEW' CHECK(status IN ('NEW','IN_REVIEW','INVITED','CLOSED')),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+  db.prepare(`CREATE UNIQUE INDEX IF NOT EXISTS fe_starter_open_email ON fe_starter_requests(email) WHERE status != 'CLOSED'`).run();
+
   // Custom inbox tabs, one set per tenant. Conversations point at a tab through
   // conversations.tab_id; deleting a tab sends its threads back to the
   // built-in folders.
@@ -686,6 +702,18 @@ function initDatabase() {
   } catch (err) {
     console.error("Failed to reset stuck sending messages:", err);
   }
+}
+
+function insertFeStarterRequest(row) {
+  return db.prepare(`INSERT INTO fe_starter_requests(name,email,state,phone,attribution)
+    VALUES (@name,@email,@state,@phone,@attribution)
+    ON CONFLICT(email) WHERE status != 'CLOSED' DO NOTHING`).run(row);
+}
+function listFeStarterRequests(limit=100, before=Number.MAX_SAFE_INTEGER) {
+  return db.prepare('SELECT id,name,email,state,phone,attribution,status,created_at,updated_at FROM fe_starter_requests WHERE id < ? ORDER BY id DESC LIMIT ?').all(before,limit);
+}
+function updateFeStarterStatus(id,status) {
+  return db.prepare("UPDATE fe_starter_requests SET status=?, updated_at=datetime('now') WHERE id=?").run(status,id);
 }
 
 function insertRecruitingInquiry(row) {
@@ -2795,6 +2823,9 @@ module.exports = {
   initDatabase,
   requireTenant,
   insertRecruitingInquiry,
+  insertFeStarterRequest,
+  listFeStarterRequests,
+  updateFeStarterStatus,
   insertA2pRegistration,
   listA2pRegistrations,
   getA2pRegistration,
