@@ -15,13 +15,21 @@ export default {
     { '@type': 'SoftwareApplication', name: 'NetEnroll', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': SITE.url + '/#org' }, description: 'Operating platform for insurance agencies that sell by phone: calls, scripts, quoting, coaching, follow-up and commissions on one record.' },
   ] },
   body: `
-<section class="scene hero night"><div class="wrap"><div class="say">
+<section class="scene hero night" id="top"><div class="wrap"><div class="say">
   <h1>Write more policies from the calls you already buy.</h1>
   <p class="lead">NetEnroll is the phone system, agent workspace, quoting, coaching and commission tracking for insurance agencies. All in one platform.</p>
   ${button(DEMO.href, DEMO.long, 'gold')}
 </div></div>${scene('hero', 2880, 1520, 1050, 850, 'A monitor showing an agency’s month in NetEnroll: premium written, call spend, commission received and the agents on calls.', true)}</section>
 
 <nav class="covers" aria-label="What NetEnroll covers"><div class="wrap"><ul>${map(PRODUCTS.slice(0, 6), (p) => `<li><a href="${p.at}"><b>${p.name}</b><span>${p.does}</span></a></li>`)}</ul></div></nav>
+
+<section class="sec por call-offer" id="pricing"><div class="wrap">
+  ${head('Give your producers more opportunities to sell.', 'Purchase inbound insurance calls from NetEnroll or explore our pay-per-application programs. Choose the acquisition model that fits your agency.')}
+  <div class="offer-grid">
+    <article class="offer-panel"><h3>Final Expense CTV inbound calls</h3><p>Connect with consumers who call in response to connected-TV final expense advertising. Ask us about current availability, call criteria and pricing for your agency.</p><a class="btn plum small" href="tel:+19045128487">Talk to us about CTV calls</a></article>
+    <article class="offer-panel"><h3>Pay-per-application programs</h3><p>Explore the existing live-call programs, application-based pricing and producer account options for Final Expense, Medicare and ACA.</p><a class="btn plum small" href="/insurance-calls#pricing">View insurance call programs</a></article>
+  </div>
+</div></section>
 
 <section class="sec" id="live-floor"><div class="wrap">
   ${head('See every call while you can still save it.', 'Calls ring only agents who are free and licensed in the caller’s state. You see who’s talking, for how long and which campaign paid for it. Listen in, coach the agent privately, or join the call.')}

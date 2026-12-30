@@ -4,13 +4,13 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SITE } from './src/site.mjs';
+import { SITE, RETAINED } from './src/site.mjs';
 import { page } from './src/components/layout.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const relative = process.argv.includes('--relative');
 const out = join(here, relative ? 'dist-preview' : 'dist');
-const LIVE_ONLY = ['/terms', '/privacy', '/tcpa-compliance'];
+const LIVE_ONLY = RETAINED;
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'assets'), { recursive: true });

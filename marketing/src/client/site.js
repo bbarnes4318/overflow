@@ -4,6 +4,12 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* Old marketing bookmarks keep working after the homepage moves.
+     Pricing has its own real section on the new homepage. */
+  const legacyHashes = new Set(['#how-it-works','#difference','#why','#in-writing','#economics','#agencies','#faq','#final']);
+  if ((location.pathname === '/' || location.pathname === '/index.html') && legacyHashes.has(location.hash)) {
+    location.replace('/insurance-calls' + location.search + location.hash);
+  }
   /* Menus: click or Enter opens, Escape closes and gives focus back. */
   const nav = $('#nav'), burger = $('.burger'), drops = $$('.drop');
   const wide = matchMedia('(min-width:1061px)');
@@ -19,6 +25,7 @@
     $('.menu', d).addEventListener('click', (e) => { if (e.target.closest('a')) { shut(); setNav(false); } });
   });
   const setNav = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; };
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) { shut(); setNav(false); } });
   burger.addEventListener('click', () => setNav(burger.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const d = drops.find((x) => $('.menu.open', x)); if (d) { toggle(d, false); $('button', d).focus(); } else if (nav.classList.contains('open')) { setNav(false); burger.focus(); } });
   document.addEventListener('click', (e) => { if (wide.matches && !e.target.closest('.drop')) shut(); });

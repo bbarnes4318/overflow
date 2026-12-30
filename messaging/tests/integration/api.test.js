@@ -115,12 +115,15 @@ test('a past appointment is rejected unless explicitly allowed', async () => {
 test('schedules are stored as UTC regardless of the offset sent', async () => {
   const id = await makeConversation('+15556660003', 'Offsets');
   // Same instant, three notations.
-  const instants = ['2026-12-25T15:30:00Z', '2026-12-25T10:30:00-05:00', '2026-12-25T16:30:00+01:00'];
+  // Keep the instant in the future so the separate past-date guard does
+  // not make this timezone normalization test expire after Christmas 2026.
+  const date = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  const instants = [`${date}T15:30:00Z`, `${date}T10:30:00-05:00`, `${date}T16:30:00+01:00`];
   for (const value of instants) {
     const res = await srv.post(`/api/conversations/${id}/disposition`,
       { disposition: 'appointment', scheduled_at: value });
     assert.strictEqual(res.status, 200, res.text);
-    assert.strictEqual(res.json.scheduled_at, '2026-12-25 15:30:00',
+    assert.strictEqual(res.json.scheduled_at, `${date} 15:30:00`,
       `${value} must normalise to the same UTC instant`);
   }
 });

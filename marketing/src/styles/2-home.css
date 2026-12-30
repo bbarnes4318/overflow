@@ -122,3 +122,11 @@
   .line b{font-size:20px}.flow .r{padding:15px 16px}
 }
 @media(min-width:861px) and (max-width:1240px){.dots{grid-template-columns:1fr;gap:8px}.dots i+span{margin-top:12px}.brand .bh{flex-direction:column;align-items:flex-start;gap:2px}}
+
+/* Retained insurance call offers, using the same V2 design tokens. */
+.call-offer .head{margin-bottom:36px}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.offer-panel{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(24px,3.3vw,46px);background:#fff;border:1px solid var(--rule);border-radius:12px}
+.offer-panel p{color:var(--graphite);max-width:38em}
+.offer-panel .btn{margin-top:auto;white-space:normal;text-align:center;padding-block:12px}
+@media(max-width:720px){.offer-grid{grid-template-columns:1fr}}

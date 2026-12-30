@@ -1,4 +1,4 @@
-import { SITE, PRODUCTS, DEMO } from '../site.mjs';
+import { SITE, PRODUCTS, DEMO, SERVICES, LEGAL } from '../site.mjs';
 import { esc, icon, map } from './ui.mjs';
 
 const logo = (light) => `<img src="/assets/netenroll-logo${light ? '-light' : ''}.svg" alt="NetEnroll" width="235" height="50">`;
@@ -15,7 +15,10 @@ const header = (path) => `
       </div>
       <a class="tl" href="/#net-return">Commissions</a>
       <a class="tl" href="/#private-label">Private Label</a>
-      <a class="tl" href="/#control">Control</a>
+      <div class="drop">
+        <button type="button" class="tl" aria-expanded="false" aria-controls="m-services">Services${icon('chev')}</button>
+        <div class="menu" id="m-services"><div class="menu-in"><ul>${map(SERVICES, (p) => `<li><a href="${p.href}"><b>${p.name}</b><span>${p.does}</span></a></li>`)}</ul></div></div>
+      </div>
       <a class="tl only-small" href="${SITE.signIn}">Sign in</a>
       <a class="btn plum only-small" href="${DEMO.href}">${DEMO.short}</a>
     </nav>
@@ -29,9 +32,11 @@ const footer = () => `
     <div class="cols">
       <div class="who"><a href="/" aria-label="NetEnroll home">${logo(true)}</a>
         <p>The operating platform for insurance agencies that sell by phone.</p>
-        <p><a href="${SITE.phoneHref}">${SITE.phone}</a></p></div>
+        </div>
       <div><h2>Platform</h2><ul>${map(PRODUCTS, (p) => `<li><a href="${p.at}">${p.name}</a></li>`)}</ul></div>
-      <div><h2>Company</h2><ul><li><a href="/demo">Get a demo</a></li><li><a href="${SITE.signIn}">Sign in</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/tcpa-compliance">TCPA compliance</a></li></ul></div>
+      <div><h2>Services</h2><ul>${map(SERVICES, s => `<li><a href="${s.href}">${s.name}</a></li>`)}</ul></div>
+      <div><h2>Account</h2><ul><li><a href="${SITE.signIn}">Agent portal</a></li><li><a href="${SITE.producerAccount}">Open a producer account</a></li><li><a href="${SITE.phoneHref}">${SITE.phone}</a></li><li><a href="/demo">Get a demo</a></li></ul></div>
+      <div><h2>Legal</h2><ul>${map(LEGAL, l => `<li><a href="${l.href}">${esc(l.name)}</a></li>`)}</ul></div>
     </div>
     <p class="legal">© 2026 NetEnroll, a trading name of PVN LLC. ${SITE.address}. Product pictures show demonstration data. Names, companies and figures are made up. NetEnroll is software for licensed insurance agencies; it is not an insurance carrier and does not guarantee results.</p>
   </div>
@@ -51,7 +56,6 @@ export function page({ path, title, description, body, bodyClass = '', schema = 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="claude:search" content="NetEnroll enterprise marketing website for insurance agency owners. Homepage and demo request page.">
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:type" content="website">

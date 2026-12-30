@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), dist = join(here, 'dist');
 const files = readdirSync(dist).filter((f) => f.endsWith('.html'));
 const html = Object.fromEntries(files.map((f) => [f, readFileSync(join(dist, f), 'utf8')]));
-const LEGAL = ['/terms', '/privacy', '/tcpa-compliance'];
+import { RETAINED } from './src/site.mjs';
 const words = (h) => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const BANNED = [/hop+whistle/i, /\bbooked\b/i, /\bdograh\b/i, /\bunlock\b/i, /supercharge/i, /\bempower/i, /revolutioni[sz]e/i, /seamless/i, /harness the/i, /\belevate\b/i, /work smarter/i, /future of insurance/i, /guaranteed results/i, /#1\b/, /best-in-class/i, /world-class/i, /\bSOC ?2\b/i, /\bHIPAA\b/i, /real-time (?:agent )?assist/i, /predictive dial/i];
 const titles = new Set(), descs = new Set(); let links = 0;
@@ -25,7 +25,7 @@ for (const [f, h] of Object.entries(html)) {
     if (/^(https:|tel:|mailto:)/.test(href)) continue; links++;
     const [p, hash] = href.split('#');
     if (p.startsWith('/assets/')) { assert.ok(existsSync(join(dist, p)), `${f}: missing ${p}`); continue; }
-    if (LEGAL.includes(p)) { assert.ok(existsSync(join(here, '../legal', p + '.html'))); continue; }
+    if (RETAINED.includes(p)) continue; // full retained destinations checked by check-release.mjs
     const target = p === '' ? f : p === '/' ? 'index.html' : p.slice(1) + '.html';
     assert.ok(html[target], `${f}: broken link ${href}`);
     if (hash) assert.ok(html[target].includes(`id="${hash}"`), `${f}: no #${hash} in ${target}`);

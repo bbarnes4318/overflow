@@ -6,7 +6,8 @@ export const SITE = {
   name: 'NetEnroll',
   phone: '904-512-8487',
   phoneHref: 'tel:+19045128487',
-  signIn: 'https://agents.netenroll.com',
+  signIn: 'https://agents.netenroll.com/',
+  producerAccount: 'https://agents.netenroll.com/login?mode=create',
   address: '2800 N 6th Street, Suite 796, Saint Augustine, FL 32084',
 };
 
@@ -22,3 +23,17 @@ export const PRODUCTS = [
 ];
 
 export const DEMO = { href: '/demo', short: 'Get a demo', long: 'Get a demo' };
+
+export const SERVICES = [
+  { name: 'Insurance calls', href: '/#pricing', does: 'Final Expense CTV inbound calls and other live call programs' },
+  { name: 'ACA agent recruiting', href: '/aca-agent-recruiting', does: 'Recruit licensed insurance producers' },
+  { name: 'State license value tool', href: '/licensing-value', does: 'Compare state licensing costs and market opportunity' },
+  { name: 'Agency planner', href: '/agency-planner', does: 'Model production, profitability and agency value' },
+  { name: 'A2P registration', href: '/a2p-registration', does: 'Register business messaging campaigns' },
+];
+export const LEGAL = [
+  { name: 'Terms of Service', href: '/terms' },
+  { name: 'Privacy Policy', href: '/privacy' },
+  { name: 'TCPA & Compliance', href: '/tcpa-compliance' },
+];
+export const RETAINED = ['/insurance-calls', ...SERVICES.filter(s => !s.href.includes('#')).map(s => s.href), ...LEGAL.map(l => l.href)];
