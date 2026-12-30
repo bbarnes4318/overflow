@@ -1,6 +1,6 @@
 # NetEnroll marketing site
 
-The new public site: 12 pages, no dependencies, no framework. It lives beside
+The new public site: 2 pages so far, no dependencies, no framework. It lives beside
 the current site and does not replace it. Nothing in `deploy.sh` publishes this
 folder yet, so merging it changes nothing on netenroll.com.
 
