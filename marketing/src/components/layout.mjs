@@ -31,11 +31,11 @@ const footer = () => `
   <div class="wrap">
     <div class="cols">
       <div class="who"><a href="/" aria-label="NetEnroll home">${logo(true)}</a>
-        <p>The operating platform for insurance agencies that sell by phone.</p>
+        <p>The operating platform for insurance agencies focused on production and profitability.</p>
         </div>
       <div><h2>Platform</h2><ul>${map(PRODUCTS, (p) => `<li><a href="${p.at}">${p.name}</a></li>`)}</ul></div>
       <div><h2>Services</h2><ul>${map(SERVICES, s => `<li><a href="${s.href}">${s.name}</a></li>`)}</ul></div>
-      <div><h2>Account</h2><ul><li><a href="${SITE.signIn}">Agent portal</a></li><li><a href="${SITE.producerAccount}">Open a producer account</a></li><li><a href="${SITE.phoneHref}">${SITE.phone}</a></li><li><a href="/demo">Get a demo</a></li></ul></div>
+      <div><h2>Account</h2><ul><li><a href="${SITE.signIn}">Agent portal</a></li><li><a href="${SITE.producerAccount}">Open a producer account</a></li><li><a href="${SITE.phoneHref}">${SITE.phone}</a></li><li><a href="/demo">Request a demo</a></li></ul></div>
       <div><h2>Legal</h2><ul>${map(LEGAL, l => `<li><a href="${l.href}">${esc(l.name)}</a></li>`)}</ul></div>
     </div>
     <p class="legal">© 2026 NetEnroll, a trading name of PVN LLC. ${SITE.address}. Product pictures show demonstration data. Names, companies and figures are made up. NetEnroll is software for licensed insurance agencies; it is not an insurance carrier and does not guarantee results.</p>

@@ -13,16 +13,16 @@ export const SITE = {
 
 /* `at` is where the product is shown on the homepage until its own page exists. */
 export const PRODUCTS = [
-  { name: 'Live Floor', at: '/#live-floor', does: 'Phones, routing and every call as it happens' },
-  { name: 'Closing Room', at: '/#closing-room', does: 'Script, quote and application on the call' },
-  { name: 'Proving Ground', at: '/#proving-ground', does: 'Call grading, coaching and practice' },
-  { name: 'Net Return', at: '/#net-return', does: 'Spend, premium and carrier commission' },
-  { name: 'Callback Recovery', at: '/#callback-recovery', does: 'Missed calls and after-hours AI voice' },
-  { name: 'Call Network', at: '/#call-network', does: 'Vendors, buyers, caps and payouts' },
-  { name: 'Private Label', at: '/#private-label', does: 'The platform under your own brand' },
+  { name: 'Live Floor', at: '/#live-floor', does: 'Get opportunities to the right producers' },
+  { name: 'Closing Room', at: '/#closing-room', does: 'Move more conversations toward a sale' },
+  { name: 'Proving Ground', at: '/#proving-ground', does: 'Develop stronger, more consistent producers' },
+  { name: 'Net Return', at: '/#net-return', does: 'See what you spend, earn and keep' },
+  { name: 'Callback Recovery', at: '/#callback-recovery', does: 'Recover opportunities when agents are offline' },
+  { name: 'Call Network', at: '/#call-network', does: 'Earn from call volume you cannot use' },
+  { name: 'Private Label', at: '/#private-label', does: 'Scale under your own agency brand' },
 ];
 
-export const DEMO = { href: '/demo', short: 'Get a demo', long: 'Get a demo' };
+export const DEMO = { href: '/demo', short: 'Request a demo', long: 'See NetEnroll in action' };
 
 export const SERVICES = [
   { name: 'Insurance calls', href: '/#pricing', does: 'Final Expense CTV inbound calls and other live call programs' },
