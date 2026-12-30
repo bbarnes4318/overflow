@@ -2,24 +2,26 @@
 
 /* NetEnroll light theme. Green means money: profit and sale value are emerald, buttons are NetEnroll green.
    The two product lines are cool blues: Final Expense indigo, Medicare sky. Keep in sync with C in Charts.tsx. */
+@font-face{font-family:"Schibsted Grotesk";src:url("../../../marketing/public/fonts/SchibstedGrotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
+
 @theme {
   --color-bg: #ffffff;
-  --color-canvas: #f6f7fb;
+  --color-canvas: #f7f2ef;
   --color-surface: #ffffff;
-  --color-surface2: #f1f3f8;
-  --color-line: #e4e7ee;
-  --color-ink: #0b1220;
-  --color-sub: #334155;
-  --color-muted: #5b6475;
-  --color-brand: #0c5c43; /* NetEnroll green: buttons, sliders, focus, profit */
+  --color-surface2: #f3edf9;
+  --color-line: #e7e0e8;
+  --color-ink: #1a141f;
+  --color-sub: #443b4c;
+  --color-muted: #6a6172;
+  --color-brand: #5b2e8c; /* NetEnroll plum: buttons, sliders and focus */
   --color-fe: #4f46e5;
   --color-md: #0ea5e9;
   --color-net: #059669;
   --color-netink: #047857; /* net green for small text on tinted backgrounds */
-  --color-gold: #10b981;
+  --color-gold: #d3a552;
   --color-cost: #b42318;
-  --font-sans: Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-display: "General Sans", Satoshi, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 html, body, #root { height: 100%; margin: 0; overflow: hidden; }
@@ -40,19 +42,19 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 1.5px
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 
 /* Income goal view */
-.goal-grad { background: linear-gradient(90deg, #0c5c43, #16865f); -webkit-background-clip: text; background-clip: text; color: transparent; caret-color: #0c5c43; }
-.goal-input:focus-within { box-shadow: 0 0 0 2px #0c5c43; }
-.goal-tab { background: linear-gradient(90deg, #0c5c43, #16865f); }
+.goal-grad { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); -webkit-background-clip: text; background-clip: text; color: transparent; caret-color: #5b2e8c; }
+.goal-input:focus-within { box-shadow: 0 0 0 2px #5b2e8c; }
+.goal-tab { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); }
 .goal-dot { animation: goal-pop .35s ease-out both; }
 @keyframes goal-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .goal-me { background-image: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%) !important; background-size: 200% 100%; animation: goal-shine 2.8s linear infinite; }
 @keyframes goal-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 .goal-steps { counter-reset: s; }
 .goal-steps li { counter-increment: s; position: relative; padding-left: 34px; }
-.goal-steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #0c5c43, #16865f); }
+.goal-steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #5b2e8c, #8c6bb5); }
 /* Exit value view */
-.exit-grad { background: linear-gradient(90deg, #0c5c43, #16865f); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.exit-tab { background: linear-gradient(90deg, #0c5c43, #16865f); }
+.exit-grad { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.exit-tab { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); }
 .scroll-y { scrollbar-width: thin; scrollbar-color: #cbd1cc transparent; }
 .scroll-y::-webkit-scrollbar { display: block; width: 6px; }
 .scroll-y::-webkit-scrollbar-thumb { background: #cbd1cc; border-radius: 3px; }

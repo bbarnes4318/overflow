@@ -11,6 +11,7 @@ const contentLint = require('./content_lint');
 const pacing = require('./pacing');
 const mail = require('./mail');
 const a2p = require('./a2p');
+const demo = require('./demo');
 
 // Load environment variables from backend/.env if present
 dotenv.config({ path: path.resolve(__dirname, '.env') });
@@ -254,6 +255,7 @@ const PUBLIC_PATHS = [
   '/api/auth/signup',
   '/api/auth/login',
   '/api/recruiting-inquiry',
+  '/api/demo-request',
   '/api/a2p-registration'
 ];
 
@@ -334,6 +336,9 @@ app.post('/api/recruiting-inquiry', (req, res) => {
     .then(() => console.log(`[inquiry] #${id} emailed to ${to}`))
     .catch(err => console.error(`[inquiry] #${id} stored but the email failed:`, err.message));
 });
+
+// Demo requests from netenroll.com/demo (demo.js).
+demo.register(app, { db, mail, clientIp, fail });
 
 /* ------------------------------------------------------------------
  * A2P 10DLC registration — the form on netenroll.com/a2p-registration.

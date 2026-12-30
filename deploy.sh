@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# deploy.sh — publish netenroll_platform_app.html and the NetEnroll Messaging
+# deploy.sh — publish the NetEnroll V2 marketing release and NetEnroll Messaging
 # service to the Hetzner box.
 #
 # STATUS: UNVERIFIED TEMPLATE. Nothing below was tested against the server —
@@ -23,7 +23,7 @@ BRANCH="main"
 
 REMOTE_DIR="/opt/netenroll"              # where the clone lives
 WEB_ROOT="/var/www/netenroll.com"        # what the static vhost serves
-APP_FILE="index.html"
+APP_FILE="marketing/build-release.mjs"
 INDEX_NAME="index.html"
 WEB_SERVICE="nginx"                      # <PLACEHOLDER> nginx | caddy | apache2
 HEALTH_URL="https://netenroll.com"       # URL to verify after deploy
@@ -110,9 +110,8 @@ SSH_OPTS=(-i "$SSH_KEY" -o IdentitiesOnly=yes -o ConnectTimeout=10
 TARGET="${DEPLOY_USER}@${SERVER_IP}"
 
 # ─── Remote deploy script ─────────────────────────────────────────────────────
-# The public site is static HTML, one stylesheet and one script. There is no
-# build step — deploying means copying the files into WEB_ROOT and reloading
-# the web server. The licensing tool keeps its React/Babel runtime from CDNs.
+# The public release is built and checked before publication. The original
+# public routes and the licensing tool's existing React/Babel runtime remain.
 REMOTE_CMDS=$(cat <<EOF
 set -euo pipefail
 
@@ -187,66 +186,20 @@ fi
 
 echo "--> Now at: \$(git log -1 --oneline)"
 
-# 2. Publish the static file, keeping a timestamped backup of what was there.
+# 2. Prepare the entire public-site release before touching the live web root.
+# The V2 marketing build carries forward the existing service routes,
+# licensing data, legal documents, a2p-registration.html and gated artifact.
+# A failed build leaves the currently served website as-is.
 mkdir -p "${WEB_ROOT}"
-if [ -f "${WEB_ROOT}/${INDEX_NAME}" ]; then
-  cp -a "${WEB_ROOT}/${INDEX_NAME}" "${WEB_ROOT}/${INDEX_NAME}.bak.\$(date +%Y%m%d-%H%M%S)"
-fi
-install -m 0644 "${REMOTE_DIR}/${APP_FILE}" "${WEB_ROOT}/${INDEX_NAME}"
-
-# The other public routes and everything the pages reference by path. Each is
-# served at /<name> (or /<name> minus .html) through nginx's try_files rule.
-for asset in aca-agent-recruiting.html licensing-value.html a2p-registration.html site.css site.js \
-             favicon.svg favicon.png apple-touch-icon.png \
-             og-home.png og-final-expense.png og-recruiting.png \
-             netenroll-logo.png netenroll-logo-dark.png netenroll-logo-tagline.png robots.txt sitemap.xml; do
-  install -m 0644 "${REMOTE_DIR}/\${asset}" "${WEB_ROOT}/\${asset}"
-done
-# The old single-file app was published as index.html and is now replaced by
-# the static index.html above; nothing else to remove.
-
-
-# Terms, Privacy and TCPA are standalone HTML served by path, not tabs inside
-# the app. They go in the web root flat, so nginx's \$uri.html rule resolves
-# /terms, /privacy and /tcpa-compliance without a redirect.
-for doc in terms.html privacy.html tcpa-compliance.html legal.css; do
-  install -m 0644 "${REMOTE_DIR}/legal/\${doc}" "${WEB_ROOT}/\${doc}"
-done
-
-
-# The /licensing-value tool fetches this at runtime. It is the only source of
-# fee and population figures on the page, so a deploy that skips it leaves the
-# tool showing its "could not be loaded" notice rather than stale numbers.
-install -m 0644 "${REMOTE_DIR}/src/data/licensing-fees.json" "${WEB_ROOT}/licensing-fees.json"
-echo "--> Published \$(wc -c < "${WEB_ROOT}/${INDEX_NAME}") bytes to ${WEB_ROOT}/${INDEX_NAME}"
-echo "--> Published legal documents: terms.html privacy.html tcpa-compliance.html legal.css"
-
-# /agency-planner: a Vite + React sub-app in apps/agency-planner. The one part
-# of the site with a build step; built here with the Node the messaging service
-# already needs, then swapped into place whole so a failed build leaves the
-# previous version serving.
 (
   cd "${REMOTE_DIR}/apps/agency-planner"
   npm ci --no-audit --no-fund
   npm run build
 )
-rm -rf "${WEB_ROOT}/agency-planner.new"
-cp -a "${REMOTE_DIR}/apps/agency-planner/dist" "${WEB_ROOT}/agency-planner.new"
-chmod -R a+rX "${WEB_ROOT}/agency-planner.new"
-rm -rf "${WEB_ROOT}/agency-planner.old"
-[ -d "${WEB_ROOT}/agency-planner" ] && mv "${WEB_ROOT}/agency-planner" "${WEB_ROOT}/agency-planner.old"
-mv "${WEB_ROOT}/agency-planner.new" "${WEB_ROOT}/agency-planner"
-rm -rf "${WEB_ROOT}/agency-planner.old"
-echo "--> Published /agency-planner"
-
-# Password-gated pages. Each is one static file served at /<name> through the
-# same \$uri.html rule as the legal documents; the gate is inside the file
-# (AES-encrypted body, unlocked in the browser), so nginx needs nothing extra.
-# Rebuild after editing the .src.html - see tools/gate-page.mjs.
-for gated in cpa-model.html; do
-  install -m 0644 "${REMOTE_DIR}/protected/\${gated}" "${WEB_ROOT}/\${gated}"
-done
-echo "--> Published gated pages: cpa-model.html"
+cd "${REMOTE_DIR}"
+node tools/check-site.mjs
+node marketing/build-release.mjs
+node marketing/check-release.mjs
 
 # 2a. The static site's own vhost. Written once, then left alone so certbot's
 # in-place TLS rewrite is not undone by the next deploy.
@@ -269,6 +222,11 @@ if [ "${WEB_SERVICE}" = "nginx" ]; then
   # The marker is a literal prefix of the block's first line. Keep it free of
   # backslashes: awk -v interprets escapes, so '\.' would not match the file.
   VHOST="/etc/nginx/sites-available/${SITE_HOSTS[0]}"
+  VHOST_BACKUPS="/var/backups/netenroll-marketing/nginx"
+  mkdir -p "\$VHOST_BACKUPS"
+  chmod 700 "\$VHOST_BACKUPS"
+  VHOST_BACKUP="\$VHOST_BACKUPS/vhost.\$(date +%Y%m%d-%H%M%S).conf"
+  cp -a "\$VHOST" "\$VHOST_BACKUP"
   splice_location() {
     if grep -qF "\$1" "\$VHOST"; then return; fi
     BLOCK_FILE="\$(mktemp)"
@@ -287,6 +245,10 @@ if [ "${WEB_SERVICE}" = "nginx" ]; then
     rm -f "\$BLOCK_FILE"
   }
   splice_location 'location = /api/recruiting-inquiry'
+  splice_location 'location = /api/demo-request {'
+  splice_location 'location = /demo {'
+  splice_location 'location = /insurance-calls {'
+  splice_location 'location ^~ /assets/ {'
   splice_location 'location = /licensing-fees.json'
   splice_location 'location ~ ^/(aca-agent-recruiting|licensing-value|site'
   splice_location 'location = /a2p-registration {'
@@ -294,6 +256,19 @@ if [ "${WEB_SERVICE}" = "nginx" ]; then
   splice_location 'location = /agency-planner {'
   splice_location 'location ^~ /agency-planner/ {'
   splice_location 'location = /agency-planner/index.html {'
+  # Reject a failed splice and restore the exact certificate-bearing vhost.
+  for route in 'location = /api/demo-request {' 'location = /demo {' 'location = /insurance-calls {' 'location ^~ /assets/ {'; do
+    if ! grep -qF "\$route" "\$VHOST"; then
+      cp -a "\$VHOST_BACKUP" "\$VHOST"
+      echo "!!! nginx location not installed: \$route"
+      exit 1
+    fi
+  done
+  if ! nginx -t; then
+    cp -a "\$VHOST_BACKUP" "\$VHOST"
+    echo "!!! nginx vhost validation failed; original restored"
+    exit 1
+  fi
   # Ubuntu's stock catch-all would otherwise answer for these names.
   rm -f /etc/nginx/sites-enabled/default
 fi
@@ -388,7 +363,20 @@ else
   echo "!!! certbot not installed; skipping TLS"
 fi
 
-# 4. Report service and host state.
+# 4. Verify the new public endpoint (an intentionally incomplete request cannot
+# produce a lead). Publish only after the service and proxy are configured.
+DEMO_RESPONSE="\$(mktemp)"
+DEMO_STATUS="\$(curl -sS -o "\$DEMO_RESPONSE" -w '%{http_code}' --max-time 10 -X POST -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:${MESSAGING_PORT}/api/demo-request)"
+if [ "\$DEMO_STATUS" != "400" ] || ! grep -qF 'agents is required' "\$DEMO_RESPONSE"; then
+  rm -f "\$DEMO_RESPONSE"
+  echo "!!! demo endpoint not ready (HTTP \$DEMO_STATUS); current public website left in place"
+  exit 1
+fi
+rm -f "\$DEMO_RESPONSE"
+cd "${REMOTE_DIR}"
+node deploy/publish-marketing.mjs --web-root "${WEB_ROOT}"
+
+# 5. Report service and host state.
 echo "--> uptime: \$(uptime -p 2>/dev/null || uptime)"
 systemctl is-active ${WEB_SERVICE} >/dev/null 2>&1 \
   && echo "--> ${WEB_SERVICE}: active" \

@@ -1,0 +1,30 @@
+/* The demo request form. It says "we have your request" only when the server
+   has stored it and answered with a reference. Anything else is a failure and
+   says so, with the visitor's answers left in place. */
+{
+  const f = document.getElementById('demo-form');
+  if (f) {
+    const by = (id) => document.getElementById(id), btn = f.querySelector('button[type=submit]'), label = btn.textContent;
+    const ask = { agents: 'Choose how many agents you have.', calls: 'Choose where most of your calls come from.', goal: 'Choose what you’d fix first.', when: 'Choose a time to reach you.', name: 'Enter your name.', agency: 'Enter your agency’s name.', email: 'Enter an email address we can reply to.', phone: 'Enter a phone number with its area code.' };
+    const bad = (k, v) => !v || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (k === 'phone' && v.replace(/\D/g, '').length < 10);
+    const show = (k, on) => { const e = by('e-' + k); e.hidden = !on; e.textContent = on ? ask[k] : ''; f.querySelectorAll(`[name="${k}"]`).forEach((x) => x.setAttribute('aria-invalid', String(on))); };
+    const check = (k) => { const on = bad(k, String(new FormData(f).get(k) || '').trim()); show(k, on); return !on; };
+    /* On input, not change: a message that clears as the field loses focus moves the
+       button out from under the click that is about to land on it. */
+    f.addEventListener('input', (e) => { if (ask[e.target.name] && !by('e-' + e.target.name).hidden) check(e.target.name); });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); by('f-fail').hidden = true;
+      const wrong = Object.keys(ask).filter((k) => !check(k));
+      if (wrong.length) { f.querySelector(`[name="${wrong[0]}"]`).focus(); return; }
+      btn.disabled = true; btn.textContent = 'Sending';
+      const fail = (why) => { by('f-why').textContent = why; by('f-fail').hidden = false; };
+      try {
+        const r = await fetch(f.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok && d.reference) { by('f-ref').textContent = d.reference; f.hidden = true; by('f-done').hidden = false; by('f-done').focus(); f.reset(); }
+        else fail(d.error || 'The server couldn’t save your request.');
+      } catch { fail('We couldn’t reach the server.'); }
+      btn.disabled = false; btn.textContent = label;
+    });
+  }
+}

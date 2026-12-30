@@ -1,0 +1,5 @@
+@font-face{font-family:SG;src:url(../../../public/fonts/SchibstedGrotesk.woff2);font-weight:400 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--night:#1B1024;--plum:#5B2E8C;--violet:#7A4BB3;--tint:#F3EDF9;--line:#E9E3EC;--ink:#1A141F;--mute:#6F6678;--gold:#C99A45;--goldt:#F8EFDD;--por:#F8F5F3;--green:#2C7A5B;--greent:#E3F2EB;--red:#B4432F}
+body{font:450 16px/1.4 SG;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow:hidden}
+svg{display:block}

@@ -9,11 +9,11 @@ import { compact, fmt, FE_ROWS, MD_ROWS, type Kind } from './format';
 // NetEnroll light theme. Green means money (profit, sale value); the product lines are cool blues, Final Expense
 // indigo and Medicare sky. Costs are neutral on purpose. Keep in sync with the @theme block in index.css.
 export const C = {
-  brand: '#0c5c43',
+  brand: '#5b2e8c',
   fe: '#4f46e5', feLight: '#a5b4fc',
   md: '#0ea5e9', mdLight: '#7dd3fc',
   net: '#059669', cost: '#cbd5e1',
-  surface: '#ffffff', grid: '#e8ebf1', muted: '#5b6475', ink: '#0b1220', neg: '#b42318',
+  surface: '#ffffff', grid: '#e7e0e8', muted: '#6a6172', ink: '#1a141f', neg: '#b42318',
 };
 const cursor = { fill: '#0f172a', fillOpacity: 0.04 };
 

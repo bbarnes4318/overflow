@@ -63,6 +63,9 @@ const ALLOWED_GLOBAL = new Map([
 
   ['INSERT INTO recruiting_inquiries (source, agency_name, contact_name, email, phone, states, agent_count, offer, timing, notes, client_ip) VALUES (@source, @agency_name, @contact_name, @email, @phone, @states, @agent_count, @offer, @timing, @notes, @client_ip)',
    'anonymous public form owned by the platform, not a tenant; "notes" here is a column, not the notes table'],
+
+  ['INSERT INTO demo_requests (agency, name, email, phone, agents, calls, goal, reach_when, notes, client_ip) VALUES (@agency, @name, @email, @phone, @agents, @calls, @goal, @when, @notes, @client_ip)',
+   'anonymous demo request owned by the platform; it creates a new request only, and notes is a column, not the tenant-owned notes table'],
 ]);
 
 /** Queue-worker reads are global: every row they return carries its tenant_id. */
