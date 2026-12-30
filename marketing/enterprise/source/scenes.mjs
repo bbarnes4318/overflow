@@ -1,0 +1,63 @@
+// The homepage's pictures. One idea each, readable in a few seconds.
+// Sample data. Totals add up: change one figure and change the ones it feeds.
+const map = (l, f) => l.map(f).join('');
+const tag = (t, c = '') => `<i class="tag ${c}">${t}</i>`;
+
+/* ── 1. Tile map: tap a state, see who it rings (script.js picks the agent) ── */
+const GRID = { AK: [0, 0], ME: [10, 0], WI: [5, 1], VT: [9, 1], NH: [10, 1], WA: [0, 2], ID: [1, 2], MT: [2, 2], ND: [3, 2], MN: [4, 2], IL: [5, 2], MI: [6, 2], NY: [8, 2], RI: [9, 2], MA: [10, 2], OR: [0, 3], NV: [1, 3], WY: [2, 3], SD: [3, 3], IA: [4, 3], IN: [5, 3], OH: [6, 3], PA: [7, 3], NJ: [8, 3], CT: [9, 3], CA: [0, 4], UT: [1, 4], CO: [2, 4], NE: [3, 4], MO: [4, 4], KY: [5, 4], WV: [6, 4], VA: [7, 4], MD: [8, 4], DE: [9, 4], AZ: [1, 5], NM: [2, 5], KS: [3, 5], AR: [4, 5], TN: [5, 5], NC: [6, 5], SC: [7, 5], DC: [8, 5], OK: [3, 6], LA: [4, 6], MS: [5, 6], AL: [6, 6], GA: [7, 6], HI: [0, 7], TX: [3, 7], FL: [8, 7] };
+const NAMES = { AK: 'Alaska', AL: 'Alabama', AR: 'Arkansas', AZ: 'Arizona', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DC: 'Washington DC', DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', MA: 'Massachusetts', MD: 'Maryland', ME: 'Maine', MI: 'Michigan', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota', NE: 'Nebraska', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NV: 'Nevada', NY: 'New York', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VA: 'Virginia', VT: 'Vermont', WA: 'Washington', WI: 'Wisconsin', WV: 'West Virginia', WY: 'Wyoming' };
+const AGENTS = [
+  ['Andre Coleman', 'busy', 'TN TX OK LA AR KS MO IA NE'],
+  ['Marcus Bell', '', 'TN KY WV VA OH IN IL MI WI MN MO IA'],
+  ['Priya Nair', '', 'GA FL AL MS SC NC VA MD DE DC LA AR'],
+  ['Lauren Mitchell', '', 'TX NM AZ CA NV UT CO OR WA ID MT WY OK KS NE SD ND AK HI'],
+  ['Heather Lane', '', 'NY NJ PA CT RI MA VT NH ME DE MD'],
+];
+const lit = AGENTS[1][2].split(' ');
+const ini = (n) => n.split(' ').map((x) => x[0]).join('');
+export const usMap = () => `<div class="mapbox" data-map><div class="map" role="group" aria-label="Choose a caller’s state">${map(Object.entries(GRID), ([s, [c, r]]) => `<button type="button" data-s="${s}" data-n="${NAMES[s]}" aria-label="${s}, ${NAMES[s]}" aria-pressed="${s === 'TN'}" class="${s === 'TN' ? 'hit' : lit.includes(s) ? 'lit' : ''}" style="grid-area:${r + 1}/${c + 1}">${s}</button>`)}</div>
+<div class="ring"><p class="r-call" aria-live="polite"><span>Call from</span><b data-state>Tennessee</b><span class="sr" data-say></span></p><ul>${map(AGENTS, ([n, b, st]) => { const ok = st.split(' ').includes('TN'), win = ok && !b; return `<li data-busy="${b}" data-st="${st}" class="${win ? 'win' : ''}"><i>${ini(n)}</i><b>${n}</b><span>${win ? 'Ringing' : ok ? 'On a call' : 'Not licensed here'}</span></li>`; })}</ul></div></div>`;
+
+/* ── 2–6. The rest of the call ── */
+const heard = `<p class="heard">“I’m <u>seventy</u>, I live in <u>Tennessee</u>, and I take <u>metformin</u> for my <u>diabetes</u>.”</p>`;
+export const assist = () => `<div class="as">${heard}<div class="wave">${map([5, 9, 14, 8, 18, 24, 15, 9, 20, 28, 22, 12, 7, 16, 26, 19, 11, 6, 13, 21, 27, 17, 9, 14, 23, 30, 20, 12, 8, 17, 25, 16, 10, 6, 12, 19, 13, 8, 5, 9], (h) => `<i style="height:${h}px"></i>`)}</div><div class="fill">${map([['Age', '70'], ['State', 'Tennessee'], ['Medication', 'Metformin'], ['Condition', 'Diabetes']], ([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`)}</div><div class="tip"><b>Ask next</b><span>“Do you use insulin?” It changes which plans she can get.</span></div></div>`;
+export const plans = () => `<div class="pl">${map([['Sample Life', 'Level benefit', '$51.83', 86, 'win', 'Best fit'], ['Example Mutual', 'Level benefit', '$59.93', 100, '', ''], ['Demo National', 'Two-year waiting period', '$46.94', 78, 'dim', ''], ['Placeholder Life', 'Doesn’t accept diabetes', '', 0, 'no', 'Declined']], ([n, d, p, w, c, t]) => `<div class="${c}"><div><b>${n}</b><span>${d}</span></div><u>${w ? `<s style="width:${w}%"></s>` : ''}</u><strong>${p || t}</strong></div>`)}<p>$10,000 of coverage, per month. Estimates.</p></div>`;
+export const apply = () => `<div class="ap"><svg viewBox="0 0 120 120" width="150" height="150"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a2b4b" stroke-width="7"/><circle cx="60" cy="60" r="52" fill="none" stroke="#dcbd82" stroke-width="7" stroke-linecap="round" stroke-dasharray="327" class="arc" transform="rotate(-90 60 60)"/><path d="M40 61l14 14 27-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>Application submitted</h4><ol>${map([['Submitted', 'on'], ['Issued', ''], ['In force', ''], ['Commission paid', '']], ([n, c]) => `<li class="${c}">${n}</li>`)}</ol><p>Ruth Bennett, $10,000, $51.83 a month</p></div></div>`;
+export const coach = (src) => `<div class="co"><img src="${src}" width="1000" height="563" alt="Morgan, NetEnroll’s AI sales coach, on a video call"><div class="c-g"><b>A−</b><span>Call graded</span></div><p>“You asked about her daughter before you gave the price. That’s why she said yes. Do it on the next one.”</p></div>`;
+export const paid = () => `<div class="pd">${map([['Expected', '$559.76', 100, ''], ['Carrier paid', '$386.25', 69, 'plum'], ['Still owed to you', '$173.51', 31, 'gold']], ([n, v, w, c]) => `<div class="${c}"><span>${n}</span><u><s style="width:${w}%"></s></u><b>${v}</b></div>`)}<p>Matched to the policy from the carrier’s statement.</p></div>`;
+
+/* ── Three offers ── */
+export const vPlatform = () => `<div class="v v1" aria-hidden="true">${map(['Phones', 'CRM', 'Quotes', 'AI voice', 'Coaching', 'Texts', 'Reports', 'Payouts', 'Hiring'], (x, i) => `<span class="k${i}">${x}</span>`)}</div>`;
+export const vCalls = () => `<div class="v v2" aria-hidden="true">${map(['Not interested', 'Didn’t qualify', 'Will think about it', 'Not ready'], (x) => `<div><span>${x}</span><b>$0</b></div>`)}<div class="on"><span>Application submitted</span><b>You pay</b></div></div>`;
+export const vAgents = () => `<div class="v v3" aria-hidden="true">${map(['TA', 'JB', 'SO', 'DR', 'CP'], (x) => `<i>${x}</i>`)}<p><b>5 of 5</b> signed to your agency</p></div>`;
+
+/* ── AI ── */
+const calls = [1, 0, 0, 0, 1, 1, 2, 3, 4, 6, 7, 7, 5, 6, 7, 6, 6, 5, 5, 4, 4, 3, 2, 1];
+export const allDay = () => `<svg class="day" viewBox="0 0 480 176" role="img" aria-label="Calls across 24 hours: your agents answer from 9 to 6, AI voice agents answer the rest"><rect x="180" y="6" width="180" height="140" rx="6" fill="#ffffff0d"/>${map(calls, (n, h) => map(Array.from({ length: n }), (_, i) => `<circle cx="${h * 20 + 10}" cy="${136 - i * 18}" r="6.5" fill="${h >= 9 && h < 18 ? '#a483cc' : '#dcbd82'}"/>`))}<g fill="#cfc6da" font-size="12"><text x="2" y="168">Midnight</text><text x="180" y="168">9 AM</text><text x="360" y="168" text-anchor="end">6 PM</text><text x="478" y="168" text-anchor="end">Midnight</text></g></svg><p class="key"><i></i>Your agents<i class="g"></i>AI voice agents</p>`;
+export const quantum = () => `<div class="qu"><div class="orb"><i></i><i></i><i></i></div><p>“Move Ruth to Friday at ten and text her the quote.”</p><ul><li><b>Move appointment</b><span>Fri, 10:00 AM</span></li><li><b>Text the quote</b><span>Ruth Bennett</span></li></ul><u>Approve both</u></div>`;
+
+/* ── Money: where every dollar of call spend went ── */
+export const sankey = () => {
+  const L = [['Final Expense TV', 9120, '#7a56a8'], ['Final Expense inbound', 6480, '#9477bd'], ['Final Expense Spanish', 4560, '#b7a1d3']];
+  const R = [['Became an application', 3024, '#c79a45', '96 calls'], ['Price or budget', 5135, '#a48dc2', '163 calls'], ['Wanted to think about it', 4284, '#b6a3ce', '136 calls'], ['Didn’t qualify', 3433, '#c5b7d8', '109 calls'], ['Didn’t know why they called', 2583, '#d2c7e0', '82 calls'], ['Everything else', 1701, '#ded6e8', '54 calls']];
+  const S = 300 / 20160, usd = (n) => '$' + n.toLocaleString('en-US'); let out = '', y = 44, m = 60;
+  const band = (x1, a, x2, b, h, c, o) => { const k = (x1 + x2) / 2; return `<path d="M${x1} ${a}C${k} ${a} ${k} ${b} ${x2} ${b}V${b + h}C${k} ${b + h} ${k} ${a + h} ${x1} ${a + h}Z" fill="${c}" opacity="${o}"/>`; };
+  for (const [n, v, c] of L) { const h = v * S; out += band(196, y, 520, m, h, c, .55) + `<rect x="188" y="${y}" width="8" height="${h}" fill="${c}"/><text x="176" y="${y + h / 2 - 3}" text-anchor="end" class="b">${n}</text><text x="176" y="${y + h / 2 + 14}" text-anchor="end">${usd(v)}</text>`; y += h + 16; m += h; }
+  out += '<rect x="520" y="60" width="10" height="300" fill="#2a1e38"/><text x="525" y="46" text-anchor="middle" class="b">640 answered calls</text>'; y = 10; m = 60;
+  R.forEach(([n, v, c, q], i) => { const h = v * S; out += band(530, m, 836, y, h, c, i ? .5 : .9) + `<rect x="836" y="${y}" width="8" height="${h}" fill="${c}"/><text x="856" y="${y + h / 2 - 3}" class="b${i ? '' : ' g'}">${n}</text><text x="856" y="${y + h / 2 + 14}">${usd(v)}, ${q}</text>`; m += h; y += h + 20; });
+  const list = (l) => map(l, ([n, v]) => `<li><span>${n}</span><i style="--w:${v / 5135 * 100}%"></i><b>${usd(v)}</b></li>`);
+  return `<div class="sk"><svg viewBox="0 0 1100 420" role="img" aria-label="$20,160 of call spend followed from three call sources to outcomes. $3,024 became 96 applications. The rest is split by the reason each call did not sell.">${out}</svg><ul class="sk-m">${list(R)}</ul></div>`;
+};
+
+/* ── Network ── */
+export const hub = () => {
+  const V = [['TV vendor', 900], ['Direct mail', 505], ['Web leads', 468]], O = [['Your agents', 980], ['Your downline agencies', 420], ['Other agencies, who pay you', 473]];
+  const y = [60, 170, 280], line = (x1, a, x2, b, w, c) => `<path d="M${x1} ${a}C${(x1 + x2) / 2} ${a} ${(x1 + x2) / 2} ${b} ${x2} ${b}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity=".32"/><path d="M${x1} ${a}C${(x1 + x2) / 2} ${a} ${(x1 + x2) / 2} ${b} ${x2} ${b}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="2 13" stroke-linecap="round" class="flow"/>`;
+  return `<div class="hub"><svg viewBox="0 0 1100 340" role="img" aria-label="1,873 calls come in from three vendors, pass through your agency, and go out to your agents, your downline agencies and other agencies who pay you">${map(V, ([n, v], i) => line(214, y[i], 476, 170, v / 45, '#7a56a8') + `<text x="198" y="${y[i] - 2}" text-anchor="end" class="b">${n}</text><text x="198" y="${y[i] + 16}" text-anchor="end">${v} calls</text>`)}${map(O, ([n, v], i) => line(624, 170, 850, y[i], v / 45, i === 2 ? '#c79a45' : '#7a56a8') + `<text x="872" y="${y[i] - 2}" class="b${i === 2 ? ' g' : ''}">${n}</text><text x="872" y="${y[i] + 16}">${v} calls</text>`)}<circle cx="550" cy="170" r="80" fill="#2a1e38"/><text x="550" y="164" text-anchor="middle" fill="#fff" class="b" style="fill:#fff;font-size:18px">Your agency</text><text x="550" y="186" text-anchor="middle" style="fill:#cfc6da">1,873 calls</text></svg><div class="hub-m" aria-hidden="true"><ul>${map(V, ([n, v]) => `<li><b>${n}</b><span>${v}</span></li>`)}</ul><p><b>Your agency</b><span>1,873 calls</span></p><ul>${map(O, ([n, v], i) => `<li class="${i === 2 ? 'g' : ''}"><b>${n}</b><span>${v}</span></li>`)}</ul></div></div>`;
+};
+
+/* ── Team ── */
+export const podium = () => `<div class="po" aria-hidden="true">${map([['PN', 'Priya', 21, 96, 2], ['MB', 'Marcus', 23, 128, 1], ['AC', 'Andre', 17, 72, 3]], ([i, n, v, h, p]) => `<div class="p${p}"><i>${i}</i><b>${n}</b><u style="height:${h}px"><strong>${v}</strong></u></div>`)}</div>`;
+export const cert = () => `<div class="ce" aria-hidden="true">${map([['Lesson', 1], ['Quiz', 1], ['Practice with an AI customer', 1], ['A whole practice sale', 2], ['Certified for TV calls', 0]], ([n, s]) => `<div class="${['', 'done', 'now'][s]}"><i></i><span>${n}</span></div>`)}</div>`;
+export const seats = () => `<div class="se" aria-hidden="true">${map([['Applied', 9], ['AI phone interview', 5], ['Your interview', 3], ['Hired', 1]], ([n, k]) => `<div><span>${n}</span><p>${map(Array.from({ length: k }), () => '<i></i>')}</p></div>`)}</div>`;
+export const tv = () => `<div class="tb" aria-hidden="true"><p>“Make me a TV board for the floor.”</p><div><small>Applications today</small>${map([['Priya', 3], ['Andre', 2], ['Marcus', 1]], ([n, v]) => `<span><em>${n}</em><u style="width:${v * 27}%"></u><b>${v}</b></span>`)}</div></div>`;

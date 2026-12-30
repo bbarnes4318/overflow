@@ -20,17 +20,35 @@
   addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const d = drops.find((x) => x.classList.contains('open')); if (d) { set(d, false); $('button', d).focus(); } else if (nav.classList.contains('open')) { setNav(false); burger.focus(); } });
   wide.addEventListener('change', () => { shut(); setNav(false); });
 
-  /* Role tabs on the homepage */
+  /* "Follow one call": tabs that play by themselves until somebody touches them. */
   $$('[data-tabs]').forEach((root) => {
-    const tabs = $$('[role=tab]', root);
-    const pick = (b) => tabs.forEach((x) => { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    const tabs = $$('[role=tab]', root), pause = $('[data-pause]', root), still = matchMedia('(prefers-reduced-motion:reduce)');
+    let at = 0, playing = false, seen = false, t = 0;
+    const pick = (i) => { at = i; tabs.forEach((x, n) => { const on = n === i; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); const b = tabs[i], r = b.parentElement; if (r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - 20, behavior: still.matches ? 'auto' : 'smooth' }); };
+    const next = () => { clearTimeout(t); root.classList.toggle('playing', playing && seen); if (playing && seen) t = setTimeout(() => { pick((at + 1) % tabs.length); next(); }, 7000); };
+    const play = (on) => { playing = on; pause.textContent = on ? 'Pause' : 'Play'; next(); };
     tabs.forEach((b, i) => {
-      b.addEventListener('click', () => pick(b));
+      b.addEventListener('click', () => { play(false); pick(i); });
       b.addEventListener('keydown', (e) => {
         const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (n === undefined) return; e.preventDefault(); const t = tabs[(n + tabs.length) % tabs.length]; pick(t); t.focus();
+        if (n === undefined) return; e.preventDefault(); play(false); const k = (n + tabs.length) % tabs.length; pick(k); tabs[k].focus();
       });
     });
+    pause.hidden = false; pause.addEventListener('click', () => play(!playing));
+    $$('.st', root).forEach((p) => p.addEventListener('pointerdown', () => play(false)));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; next(); }, { threshold: .35 }).observe(root);
+    play(!still.matches);
+  });
+
+  /* The map: who does a call from this state ring? */
+  $$('[data-map]').forEach((root) => {
+    const states = $$('button[data-s]', root), agents = $$('li', root);
+    states.forEach((b) => b.addEventListener('click', () => {
+      const s = b.dataset.s, win = agents.find((a) => !a.dataset.busy && a.dataset.st.split(' ').includes(s)), mine = win ? win.dataset.st.split(' ') : [];
+      states.forEach((x) => { x.className = x === b ? 'hit' : mine.includes(x.dataset.s) ? 'lit' : ''; x.setAttribute('aria-pressed', String(x === b)); });
+      agents.forEach((a) => { const ok = a.dataset.st.split(' ').includes(s); a.className = a === win ? 'win' : ''; $('span', a).textContent = a === win ? 'Ringing' : !ok ? 'Not licensed here' : a.dataset.busy ? 'On a call' : 'Next in line'; });
+      $('[data-state]', root).textContent = b.dataset.n; $('[data-say]', root).textContent = ' rings ' + (win ? $('b', win).textContent : 'voicemail');
+    }));
   });
 
   /* "Your brand": the visitor's name and color on the portal. textContent only. */

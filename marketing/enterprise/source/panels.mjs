@@ -8,20 +8,7 @@ const kpis = (list) => `<div class="p-kpis">${list.map(([l, v, s, c = '']) => `<
 const tag = (t, c = '') => `<i class="tag ${c}">${t}</i>`;
 const table = (heads, rows, cls = '') => `<table class="p-table ${cls}"><thead><tr>${heads.map(([h, c = '']) => `<th class="${c}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.cls || ''}">${r.c.map((x, i) => `<td class="${heads[i][1] || ''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
-const NAV = { owner: ['Today', 'Reports', 'Calls', 'Call Audit', 'CRM', 'Applications', 'Carrier Commissions', 'Team', 'Call Network', 'Agencies', 'Hiring', 'Studio'], manager: ['Today', 'Live Floor', 'Calls', 'Call Audit', 'CRM', 'Follow-ups', 'Automations', 'AI Agents', 'Sales Playbook', 'Performance', 'Live Coaching', 'Sales Arena'], agent: ['Work', 'Customers', 'Calls', 'Performance'] };
-const shell = (role, on, title, body) => `<div class="app"><div class="a-side"><div class="a-brand">Your Agency</div>${NAV[role].map((n) => `<span class="${n === on ? 'on' : ''}">${n}</span>`).join('')}</div><div class="a-main"><div class="a-top"><b>${title}</b><span class="a-search">Search customers, calls, policies</span></div><div class="a-body">${body}</div></div></div>`;
-
-const bars = [[3,3],[4,5],[4,4],[5,6],[4,6],[6,6],[4,5],[6,8],[6,7],[7,9],[6,9],[7,7],[8,10],[8,11]];
-const chart = `<div class="chart">${bars.map(([a, b]) => `<i style="--a:${a / 12 * 100}%;--b:${b / 12 * 100}%"></i>`).join('')}</div><div class="axis"><span>Dec 1</span><span>Dec 7</span><span>Dec 14</span><span>Dec 21</span><span>Dec 28</span></div>`;
 const funnel = (rows) => `<div class="funnel">${rows.map(([l, n, w]) => `<div><span>${l}</span><i><u style="width:${w}%"></u></i><b>${n}</b></div>`).join('')}</div>`;
-
-const reports = () => shell('owner', 'Reports', 'Reports and analytics', `
- ${kpis([['Applications', '96', '78 the period before'], ['Annual premium submitted', '$118,560', '$1,235 per application'], ['Inbound closing', '15.0%', '96 of 640 answered'], ['Call spend', '$20,160', '640 answered calls'], ['Cost per application', '$210', '$252 the period before', 'gold']])}
- <div class="a-two"><div class="box">${head('Submitted applications', 'Solid: this period')}${chart}</div><div class="box">${head('From call to application')}${funnel([['Offered', '960', 100], ['Answered', '640', 66.7], ['Quoted', '224', 23.3], ['Submitted', '96', 10]])}</div></div>
- <div class="box">${table([['Where the calls came from'], ['Answered', 'n opt'], ['Applications', 'n'], ['Closing', 'n opt'], ['Spend', 'n opt'], ['Cost per application', 'n']], [
-  { c: ['Final Expense TV', '300', '48', '16.0%', '$9,120', '<b>$190</b>'] },
-  { c: ['Final Expense inbound', '200', '30', '15.0%', '$6,480', '<b>$216</b>'] },
-  { c: ['Final Expense Spanish', '140', '18', '12.9%', '$4,560', '<b>$253</b>'] }])}</div>`);
 
 const floorRows = [
   { c: ['Andre Coleman', tag('On call 8:14', 'gold'), 'Final Expense TV, Texas', '<em>Listen</em> <em>Whisper</em> <em>Join</em>', '9', '2'] },
@@ -30,23 +17,16 @@ const floorRows = [
   { c: ['Priya Nair', tag('Available', 'ok'), 'Ready for a call', '', '12', '3'] },
   { c: ['Keisha Grant', tag('Blocked', 'bad'), 'No licensed states recorded', '<em>Fix</em>', '0', '0'] },
   { c: ['Heather Lane', tag('Away'), 'Marked away for 12 minutes', '', '6', '1'] }];
-const floor = () => shell('manager', 'Live Floor', 'Live floor', `
- ${kpis([['Agents', '6', 'signed in'], ['On a call', '2', 'right now'], ['Available', '2', 'can take a call'], ['Calls taken', '46', 'today'], ['Applications', '8', '17.4% of calls today', 'gold']])}
- <div class="box">${table([['Agent'], ['Status'], ['Now', 'opt'], ['', 'opt'], ['Calls', 'n'], ['Applications', 'n']], floorRows)}</div>`);
-
-const agentCall = () => shell('agent', 'Work', 'Live call', `
- <div class="callbar"><b>Ruth Bennett</b>${tag('On call 4:38', 'ok')}<span class="opt">Final Expense TV, Tennessee</span><span class="ctl"><em>Mute</em><em>Hold</em><em class="opt">Keypad</em><em class="opt">Add person</em><em class="end">Hang up</em></span></div>
- <ol class="steps"><li class="done">Greeting</li><li class="done">Discovery</li><li class="on">Health</li><li>Options</li><li>Close</li><li>Application</li></ol>
- <div class="a-two wide"><div class="box pad"><small>Say this</small><p class="say">“I want to find you something you’ll qualify for, so I have a few health questions. Are you taking any prescription medications?”</p><div class="fields"><div><span>Medications</span><b>Lisinopril</b></div><div><span>Taken for</span><b>Blood pressure</b></div><div><span>Tobacco, last 12 months</span><b>No</b></div><div><span>Coverage wanted</span><b>$10,000</b></div></div><div class="next"><span>Answers saved</span><u>Compare plans</u></div></div>
- <div class="box pad"><small>Customer</small><dl class="rec"><div><dt>Age</dt><dd>70</dd></div><div><dt>Monthly budget</dt><dd>$50 to $75</dd></div><div><dt>Beneficiary</dt><dd>Daughter</dd></div><div><dt>Last contact</dt><dd>Dec 18, missed</dd></div></dl><small>If they say</small><ul class="obj"><li>“I need to think about it”</li><li>“I already have coverage”</li><li>“That’s more than I expected”</li></ul></div></div>`);
-
-export const hero = { owner: reports, manager: floor, agent: agentCall };
-
 export const routing = () => fig('How a call from Texas finds an agent: three agents are passed over for a stated reason and the call rings Marcus Bell', `
  ${head('Incoming call', '(214) 555-0160')}
  <div class="caller"><b>Texas</b><span>Final Expense TV campaign, 2:14 PM Central</span></div>
  <ul class="route"><li><b>Andre Coleman</b><span>On another call</span>${tag('Passed')}</li><li><b>Keisha Grant</b><span>Not licensed in Texas</span>${tag('Passed')}</li><li><b>Heather Lane</b><span>Shift starts at 3:00 PM</span>${tag('Passed')}</li><li class="win"><b>Marcus Bell</b><span>Licensed in Texas, on shift, phone connected, free</span>${tag('Ringing', 'ok')}</li></ul>
  <div class="p-foot">No one free? Send it to a menu, voicemail, an AI agent or an outside buyer.</div>`);
+
+export const dialers = () => fig('Predictive dialer pacing: seven agents, two about to be free, dialing five numbers', `
+ ${head('Predictive Dialer', 'Final expense callbacks')}
+ ${kpis([['Agents', '7', 'on this campaign'], ['Talking', '5', 'right now'], ['Free soon', '2', 'in the next 20 seconds'], ['Dialing', '5', 'to reach 2 people', 'gold']])}
+ <div class="lanes">${[['Priya Nair', 88, 'Talking 6:12'], ['Andre Coleman', 64, 'Talking 4:20'], ['Lauren Mitchell', 41, 'Talking 2:47'], ['Marcus Bell', 12, 'Wrapping up']].map(([n, w, s], i) => `<div><b>${n}</b><i><u style="width:${w}%" class="${i === 3 ? 'g' : ''}"></u></i><span>${s}</span></div>`).join('')}</div>`);
 
 export const quote = () => fig('Final expense quote: plans ranked by monthly price with the benefit type, and the plans that declined with the reason', `
  ${head('Final expense quote', 'Age 70, Tennessee, $10,000')}
@@ -71,7 +51,7 @@ export const followups = () => fig('Automatic follow-up sequences: new lead, mis
 export const aiAgent = () => fig('An AI agent returns a missed call, qualifies the caller and transfers her to a licensed agent', `
  ${head('AI Callback Recovery', 'Missed at 6:52 PM, returned at 6:53 PM')}
  <ul class="chat"><li><b>AI agent</b><p>Hi, this is Alex with Your Agency. You called us a moment ago about final expense coverage. Is now still a good time?</p></li><li class="r"><b>Caller</b><p>Yes, it is.</p></li><li><b>AI agent</b><p>What state do you live in, and how old are you?</p></li><li class="r"><b>Caller</b><p>Georgia. I’m sixty-eight.</p></li><li><b>AI agent</b><p>Thank you. I have a licensed agent for Georgia free now. I’ll connect you.</p></li></ul>
- <div class="handoff"><span>Checked before dialing</span><b>Consent, do-not-call, litigator list, calling hours</b><span>Transferred to</span><b>Priya Nair, licensed in Georgia</b></div>`);
+ <div class="handoff"><span>Checked before dialing</span><b>Consent, do-not-call, calling hours</b><span>Transferred to</span><b>Priya Nair, licensed in Georgia</b></div>`);
 
 export const review = () => fig('A graded sales call: a B minus, with the exact words that cost points and the coaching suggested', `
  ${head('Call review', 'Marcus Bell, 12:48')}
