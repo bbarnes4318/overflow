@@ -10,20 +10,15 @@ export const SITE = {
   address: '2800 N 6th Street, Suite 796, Saint Augustine, FL 32084',
 };
 
+/* `at` is where the product is shown on the homepage until its own page exists. */
 export const PRODUCTS = [
-  { key: 'live-floor', name: 'Live Floor', does: 'Phones, routing and every agent, live', pitch: 'Every paid call reaches someone licensed to take it.' },
-  { key: 'closing-room', name: 'Closing Room', does: 'Script, quote and application on the call', pitch: 'The agent works the customer, not five browser tabs.' },
-  { key: 'proving-ground', name: 'Proving Ground', does: 'Call grading, AI coaching and practice', pitch: 'Coaching that has to show up on real calls.' },
-  { key: 'callback-recovery', name: 'Callback Recovery', does: 'Missed calls, follow-up and AI voice', pitch: 'A second chance at business you already paid for.' },
-  { key: 'net-return', name: 'Net Return', does: 'Spend, applications, premium and commission', pitch: 'What you spent, what it wrote, what you were paid.' },
-  { key: 'call-network', name: 'Call Network', does: 'Vendors, campaigns, buyers and payouts', pitch: 'Buy, route and resell calls on one set of rules.' },
+  { name: 'Live Floor', at: '/#live-floor', does: 'Phones, routing and every call as it happens' },
+  { name: 'Closing Room', at: '/#closing-room', does: 'Script, quote and application on the call' },
+  { name: 'Proving Ground', at: '/#proving-ground', does: 'Call grading, coaching and practice' },
+  { name: 'Net Return', at: '/#net-return', does: 'Spend, premium and carrier commission' },
+  { name: 'Callback Recovery', at: '/#callback-recovery', does: 'Missed calls and after-hours AI voice' },
+  { name: 'Call Network', at: '/#call-network', does: 'Vendors, buyers, caps and payouts' },
+  { name: 'Private Label', at: '/#private-label', does: 'The platform under your own brand' },
 ];
 
-export const AUDIENCES = [
-  { key: 'growing', name: 'Growing agencies', does: 'Two to ten agents' },
-  { key: 'established', name: 'Established agencies', does: 'A full floor and a manager or two' },
-  { key: 'multi-agency', name: 'Multi-agency organizations', does: 'Downlines, branches and your own brand' },
-  { key: 'contact-centers', name: 'Contact centers and call sellers', does: 'High volume, many buyers' },
-];
-
-export const DEMO = { href: '/demo', short: 'Get a demo', long: 'See it on your numbers' };
+export const DEMO = { href: '/demo', short: 'Get a demo', long: 'Get a demo' };

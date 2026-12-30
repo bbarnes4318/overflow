@@ -9,7 +9,7 @@ export default {
   path: '/demo', title: 'Get a NetEnroll demo built around your agency',
   description: 'Tell NetEnroll how many agents you have, where your calls come from and what you want to fix. The demonstration is set up around your answers.',
   body: `
-<section class="demo"><div class="night d-left"><div class="d-in"><h1>See it on your numbers.</h1><p class="lead">Four quick choices tell us which part of the platform to open first. Bring last month’s spend and application count if you have them.</p>
+<section class="demo"><div class="night d-left"><div class="d-in"><h1>See it set up around your agency.</h1><p class="lead">Four quick choices tell us which part of the platform to open first. Bring last month’s spend and application count if you have them.</p>
   <ol class="after"><li><b>You send this</b><span>It goes to a person at NetEnroll.</span></li><li><b>We contact you to agree a time</b><span>Nothing is on the calendar until you’ve said yes to it.</span></li><li><b>You see your agency’s version</b><span>Your floor size, your sources, your biggest leak first.</span></li></ol>
   <p>Rather talk now? <a href="${SITE.phoneHref}">${SITE.phone}</a></p></div></div>
   <div class="d-right"><div class="d-in">

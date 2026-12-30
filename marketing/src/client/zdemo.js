@@ -9,7 +9,9 @@
     const bad = (k, v) => !v || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (k === 'phone' && v.replace(/\D/g, '').length < 10);
     const show = (k, on) => { const e = by('e-' + k); e.hidden = !on; e.textContent = on ? ask[k] : ''; f.querySelectorAll(`[name="${k}"]`).forEach((x) => x.setAttribute('aria-invalid', String(on))); };
     const check = (k) => { const on = bad(k, String(new FormData(f).get(k) || '').trim()); show(k, on); return !on; };
-    f.addEventListener('change', (e) => { if (ask[e.target.name] && !by('e-' + e.target.name).hidden) check(e.target.name); });
+    /* On input, not change: a message that clears as the field loses focus moves the
+       button out from under the click that is about to land on it. */
+    f.addEventListener('input', (e) => { if (ask[e.target.name] && !by('e-' + e.target.name).hidden) check(e.target.name); });
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); by('f-fail').hidden = true;
       const wrong = Object.keys(ask).filter((k) => !check(k));

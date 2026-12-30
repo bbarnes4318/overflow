@@ -1,86 +1,64 @@
-import { button, more, icon, demoNote, map } from '../components/ui.mjs';
+import { button, map } from '../components/ui.mjs';
 import { closing } from '../components/layout.mjs';
-import { DEMO, SITE } from '../site.mjs';
-import { netReturn, commissions } from '../visuals/net-return.mjs';
-import { hundred } from '../visuals/hundred.mjs';
-import { closingRoom } from '../visuals/closing-room.mjs';
-import { loop } from '../visuals/proving-ground.mjs';
-import { recovery, stateMap } from '../visuals/ops.mjs';
+import { DEMO, SITE, PRODUCTS } from '../site.mjs';
+import { floor, review, owed, network, brands } from '../visuals/home.mjs';
 
-const ASKS = [
-  ['Which lead source do I cut this week?', 'Vendor invoices, a dialer export and the application list', 'Cost per application by source, with the reasons its calls didn’t sell', 'net-return', 'Net Return'],
-  ['Is Marcus closing badly, or getting bad calls?', 'A few recordings and a feeling', 'Each lost call marked as lead fit or agent handling', 'net-return', 'Net Return'],
-  ['Did last month’s training do anything?', 'Nobody checks', 'The same skill, graded on real calls before and after', 'proving-ground', 'Proving Ground'],
-  ['Why did Ohio callers hear nothing but ringing?', 'The phone company, then the schedule, then the license list', 'Who could take a call, by state, right now', 'live-floor', 'Live Floor'],
-  ['Which carrier owes me money?', 'Every carrier portal, one at a time', 'Expected against paid, policy by policy', 'net-return', 'Net Return'],
-];
+const scene = (name, w, h, mw, mh, alt, eager = false) => `<picture><source media="(max-width:860px)" srcset="/assets/img/${name}-m.webp" width="${mw}" height="${mh}"><img src="/assets/img/${name}.webp" width="${w}" height="${h}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>`;
+const head = (h, p) => `<div class="head"><h2>${h}</h2><p class="lead">${p}</p></div>`;
 
 export default {
   path: '/',
-  title: 'NetEnroll | The operating platform for insurance agencies',
-  description: 'NetEnroll ties every call an insurance agency pays for to the agent who took it, the policy it became and the commission that came back, so owners can grow premium faster than overhead.',
+  title: 'NetEnroll | The platform for insurance agencies that sell by phone',
+  description: 'NetEnroll is the phone system, agent workspace, quoting, coaching and commission tracking for insurance agencies, in one platform. See it set up around your agency.',
   schema: { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': SITE.url + '/#org', name: 'NetEnroll', legalName: 'PVN LLC', url: SITE.url + '/', logo: SITE.url + '/assets/netenroll-logo.svg', telephone: '+1-904-512-8487', address: { '@type': 'PostalAddress', streetAddress: '2800 N 6th Street, Suite 796', addressLocality: 'Saint Augustine', addressRegion: 'FL', postalCode: '32084', addressCountry: 'US' } },
     { '@type': 'SoftwareApplication', name: 'NetEnroll', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': SITE.url + '/#org' }, description: 'Operating platform for insurance agencies that sell by phone: calls, scripts, quoting, coaching, follow-up and commissions on one record.' },
   ] },
   body: `
-<section class="hero night"><div class="wrap">
-  <h1>Grow premium <br>faster than overhead.</h1>
-  <div class="hero-row">
-    <p class="lead">NetEnroll is the operating platform for insurance agencies that sell by phone. It ties every call you pay for to the agent, the policy and the commission that came back, so you can fix the leak instead of hiring around it.</p>
-    <div class="acts2">${button(DEMO.href, DEMO.long, 'gold')}<a class="more" href="#hundred">Follow one hundred calls${icon('arrow')}</a></div>
-  </div>
-</div></section>
-<section class="hero-shot"><div class="wrap">${netReturn('transfer')}${demoNote('Demonstration data. Choose a source to see why its calls didn’t sell.')}</div></section>
+<section class="scene hero night"><div class="wrap"><div class="say">
+  <h1>Write more policies from the calls you already buy.</h1>
+  <p class="lead">NetEnroll is the phone system, agent workspace, quoting, coaching and commission tracking for insurance agencies. All in one platform.</p>
+  ${button(DEMO.href, DEMO.long, 'gold')}
+</div></div>${scene('hero', 2880, 1520, 1050, 850, 'A monitor showing an agency’s month in NetEnroll: premium written, call spend, commission received and the agents on calls.', true)}</section>
 
-<section class="sec porc" id="hundred"><div class="wrap">
-  <div class="stack wide"><h2>You know what your calls cost. <br class="lg">Do you know what they bought?</h2>
-  <p class="lead">Take one hundred calls from a TV campaign that works out to $45 a ring. Every bar is a call, and its height is how long the conversation lasted. Choose a group to see where the money went.</p></div>
-  ${hundred('price')}
-  ${demoNote('An illustrative mix, not an industry average or a forecast.')}
+<nav class="covers" aria-label="What NetEnroll covers"><div class="wrap"><ul>${map(PRODUCTS.slice(0, 6), (p) => `<li><a href="${p.at}"><b>${p.name}</b><span>${p.does}</span></a></li>`)}</ul></div></nav>
+
+<section class="sec" id="live-floor"><div class="wrap">
+  ${head('See every call while you can still save it.', 'Calls ring only agents who are free and licensed in the caller’s state. You see who’s talking, for how long and which campaign paid for it. Listen in, coach the agent privately, or join the call.')}
+  ${floor()}<p class="note">Demonstration data</p>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="stack"><h2>Put your best closer’s call in front of every agent.</h2>
-  <p class="lead">When the phone rings, the customer, your script and the plans she can qualify for are already on one screen. Nobody is digging through a rater and a carrier PDF while a seventy-year-old waits. Less hunting, more time on the question that decides the sale.</p></div>
-  ${closingRoom('price')}
-  <div class="under">${demoNote('Demonstration data. Carriers and plans are made up. Try the Health and Objection steps.')}${more('/closing-room', 'See the Closing Room')}</div>
+<section class="scene bench por" id="closing-room"><div class="wrap"><div class="say">
+  <h2>Give every agent your best closer’s call.</h2>
+  <p class="lead">Your script, the customer’s answers and the plans they qualify for sit on one screen. Agents stop hunting through carrier PDFs and stay in the conversation.</p>
+</div></div>${scene('closing', 2560, 1446, 840, 610, 'A laptop and headset. The screen shows the words to say next beside three plans the customer qualifies for, with monthly prices.')}</section>
+
+<section class="sec night" id="proving-ground"><div class="wrap">
+  ${head('Find the moment the sale was lost.', 'NetEnroll grades recorded calls against your script and takes you to the line that cost you the sale. Then it checks the agent’s later calls to see if coaching worked.')}
+  ${review()}<p class="note">Demonstration data</p>
 </div></section>
 
-<section class="sec night"><div class="wrap">
-  <div class="two"><h2>Every lost call should make the next one cheaper.</h2>
-  <div><p class="lead">NetEnroll grades recorded calls against your script and shows the agent the moment the sale turned. An AI coach works through it with them on video. Then the platform watches their real calls to see whether the habit changed, so you stop paying for the same mistake twice.</p>${more('/proving-ground', 'See the Proving Ground')}</div></div>
-  ${loop()}
-  ${demoNote('Demonstration data. The coach is an illustration. Owners switch video coaching on, agent by agent.')}
+<section class="sec" id="net-return"><div class="wrap">
+  ${head('Collect every dollar the carrier owes you.', 'Load the carrier’s statement. NetEnroll matches each payment to a policy and shows what was paid short, what’s late and what was charged back.')}
+  ${owed()}<p class="note">Demonstration data</p>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="side-head"><div><h2>Get paid for everything you write.</h2></div>
-  <div><p class="lead">An issued policy isn’t income until the carrier pays it. Load the carrier’s statement and NetEnroll matches each line to a policy, then shows what was paid short, what never arrived and what was charged back. You call the carrier with a list.</p>${more('/net-return', 'See Net Return')}</div></div>
-  ${commissions()}
-  ${demoNote()}
+<section class="scene after-hours night" id="callback-recovery"><div class="wrap"><div class="say">
+  <h2>Your ad runs at night. Now somebody answers.</h2>
+  <p class="lead">An AI voice agent picks up when your agents are off, asks your questions and sets a callback with someone licensed in that state. It never quotes, gives advice or claims to hold a license.</p>
+</div></div>${scene('night', 2560, 1400, 660, 810, 'A phone showing an after-hours call answered by an AI voice agent, ending with a callback set for 10:15 the next morning.')}</section>
+
+<section class="sec por"><div class="wrap pair">
+  <div class="half" id="call-network"><div class="txt"><h2>Sell the calls you can’t take.</h2><p>Your agents come first. Overflow goes to approved buyers at your price and within their caps, and you see the margin on every call.</p></div><div class="pic">${network()}</div></div>
+  <div class="half" id="private-label"><div class="txt"><h2>Put your own name on it.</h2><p>Your logo, colors and web address for your agents and every agency under you. You see across all of them.</p></div><div class="pic">${brands()}</div></div>
 </div></section>
 
-<section class="sec porc"><div class="wrap">
-  <div class="two"><h2>Your ad ran at 9:47 at night. Somebody should answer.</h2>
-  <div><p class="lead">An AI voice agent picks up when nobody is on shift and rings back the callers you missed. It asks your questions, then hands the customer to an agent who is licensed and free. It never quotes, never gives advice and never claims to hold a license.</p>${more('/callback-recovery', 'See Callback Recovery')}</div></div>
-  ${recovery()}
-  ${demoNote()}
+<section class="sec" id="control"><div class="wrap control">
+  <h2>You decide who sees what.</h2>
+  <dl><div><dt>Access by role</dt><dd>Owners, managers, agents, vendors and buyers each get their own login and see only their part.</dd></div>
+  <div><dt>Agencies kept apart</dt><dd>Every agency’s customers, calls and money stay separate, even under one parent.</dd></div>
+  <div><dt>Licenses checked first</dt><dd>A call won’t ring an agent who isn’t licensed in the caller’s state.</dd></div>
+  <div><dt>Grades with evidence</dt><dd>Every score points to the words on the recording, so an agent can check it.</dd></div></dl>
 </div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="stack"><h2>Five good tools still can’t answer one good question.</h2>
-  <p class="lead">The dialer knows the call. The rater knows the price. The vendor knows the invoice and the carrier knows the commission. On Sunday night you’re the one joining them in a spreadsheet.</p></div>
-  <table class="asks"><thead><tr><th scope="col">What you want to know</th><th scope="col">Where you look today</th><th scope="col">What NetEnroll shows you</th></tr></thead>
-  <tbody>${map(ASKS, ([q, now, ne, href, name]) => `<tr><th scope="row">${q}</th><td data-l="Today">${now}</td><td data-l="NetEnroll">${ne}<a href="/${href}">${name}</a></td></tr>`)}</tbody></table>
-</div></section>
-
-<section class="sec night rest"><div class="wrap">
-  <div class="mapbox">${stateMap()}<p class="note">Who could take a call right now, by state. Demonstration data.</p></div>
-  <div><h2>The rest of the floor.</h2>
-    <ul class="rows"><li><a href="/live-floor"><h3>Live Floor</h3><p>A call only rings an agent who is licensed in that state, connected and free. Listen in, whisper to the agent, or join the call.</p>${icon('arrow')}</a></li>
-    <li><a href="/call-network"><h3>Call Network</h3><p>Hold vendors to your terms, send overflow to buyers inside their caps, and see the margin on every call.</p>${icon('arrow')}</a></li>
-    <li><a href="/private-label"><h3>Private Label</h3><p>Your name, logo, colors and web address, for your own agents and every agency under you.</p>${icon('arrow')}</a></li></ul></div>
-</div></section>
-${closing({ title: 'Bring last month’s numbers.', text: 'What you spent on calls, how many agents you have, how many applications they wrote. We’ll set the demonstration up around them, so you’re looking at your agency and not ours.' })}`,
+${closing({ title: 'See it set up around your agency.', text: 'Tell us how many agents you have and where your calls come from. We’ll build the demonstration on that.' })}`,
 };

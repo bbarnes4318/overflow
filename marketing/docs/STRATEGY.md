@@ -20,6 +20,10 @@ Why not the obvious claims (checked December 2026):
 
 ## Headline
 
+**Now used:** Write more policies from the calls you already buy. The first choice,
+below, was dropped after the owner rejected the first design: it never said what
+NetEnroll is.
+
 Sixteen were weighed against the brief's ten criteria. The six that led, with an
 overall judgement out of 50:
 
