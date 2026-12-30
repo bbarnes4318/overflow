@@ -1,18 +1,18 @@
-// Publish only the recovered marketing pages and namespaced assets.
+// Publish the marketing pages and their assets. Called by release-site.sh.
+//   publish-enterprise.mjs <built site> <web root> <backups> <known release>...
 // No service, repository checkout, configuration, database, or unrelated page changes.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-const [stage, old, prior, web, backups] = process.argv.slice(2);
-if(!backups || !stage || !old || !prior || !web) throw Error('Missing deployment paths');
-const expected = [
-  'assets/enterprise/favicon.png','assets/enterprise/morgan-coaching-concept.png',
-  'assets/enterprise/product-visuals.css','assets/enterprise/script.js','assets/enterprise/styles.css',
-  'performance/index.html','platform/index.html','solutions/agencies/index.html',
-  'solutions/call-centers/index.html','solutions/networks/index.html','sitemap.xml','index.html',
-];
-const retained = ['/demo','/insurance-calls','/aca-agent-recruiting','/licensing-value','/agency-planner/','/a2p-registration','/terms','/privacy','/tcpa-compliance'];
+const [stage, web, backups, ...known] = process.argv.slice(2);
+if(!stage || !web || !backups || !known.length) throw Error('Missing deployment paths');
+const assets='assets/enterprise/';
+const pages = ['demo.html','performance/index.html','platform/index.html','solutions/agencies/index.html',
+  'solutions/call-centers/index.html','solutions/networks/index.html','sitemap.xml','index.html'];
+// Assets first, home page last: nobody gets a new page with an old stylesheet.
+const expected = [...['SchibstedGrotesk-LICENSE.txt','SchibstedGrotesk.woff2','favicon.png','morgan.webp','script.js','styles.css'].map(f=>assets+f), ...pages];
+const retained = ['/insurance-calls','/aca-agent-recruiting','/licensing-value','/agency-planner/','/a2p-registration','/terms','/privacy','/tcpa-compliance'];
 const tree=(dir,prefix='')=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
   if(e.isDirectory()) return tree(path.join(dir,e.name),prefix+e.name+'/');
   if(!e.isFile()) throw Error('Unexpected release file: '+e.name);
@@ -43,13 +43,15 @@ function atomic(src,dest,mode=0o644,uid=process.getuid(),gid=process.getgid()){
   try{fs.copyFileSync(src,tmp);fs.chmodSync(tmp,mode);fs.chownSync(tmp,uid,gid);fs.renameSync(tmp,dest);}
   finally{fs.rmSync(tmp,{force:true});}
 }
+// SITE_TEST_ORIGIN lets the test below run against a local server.
+const origin=process.env.SITE_TEST_ORIGIN||'https://netenroll.com';
 const curlArgs=['-fsS','--max-time','15','--connect-timeout','3','--noproxy','*','--resolve','netenroll.com:443:127.0.0.1'];
-const get=url=>execFileSync('curl',[...curlArgs,'https://netenroll.com'+url],{maxBuffer:10*1024*1024});
+const get=url=>execFileSync('curl',[...curlArgs,origin+url],{maxBuffer:10*1024*1024});
 function verifyDemo(){
- const response=execFileSync('curl',['-sS','--max-time','15','--connect-timeout','3','--noproxy','*','--resolve','netenroll.com:443:127.0.0.1','-X','POST','-H','Content-Type: application/json','-d','{}','-w','\n%{http_code}','https://netenroll.com/api/demo-request'],{maxBuffer:100*1024}).toString();
+ const response=execFileSync('curl',['-sS','--max-time','15','--connect-timeout','3','--noproxy','*','--resolve','netenroll.com:443:127.0.0.1','-X','POST','-H','Content-Type: application/json','-d','{}','-w','\n%{http_code}',origin+'/api/demo-request'],{maxBuffer:100*1024}).toString();
  if(!response.endsWith('\n400')||!response.includes('agents is required'))throw Error('Demo API validation probe failed; no valid request sent.');
 }
-function url(f){return f==='index.html'?'/':f.endsWith('/index.html')?'/'+f.slice(0,-'index.html'.length):'/'+f;}
+function url(f){return f==='index.html'?'/':f==='demo.html'?'/demo':f.endsWith('/index.html')?'/'+f.slice(0,-'index.html'.length):'/'+f;}
 function restore(r){
  if(r.existed) atomic(path.join(backup,'files',r.f),r.dest,r.mode,r.uid,r.gid);
  else fs.rmSync(r.dest,{force:true});
@@ -59,7 +61,7 @@ try {
     const dest=safe(f), st=statOrNull(dest), content=read(stage,f), original=st?fs.readFileSync(dest):null;
     const already=!!original&&original.equals(content);
     if(st&&!already){
-      if(!['index.html','sitemap.xml'].includes(f)||![old,prior].some(dir=>read(dir,f).equals(original)))throw Error('Live file is not a known previous release (refusing overwrite): '+f);
+      if(!known.some(dir=>fs.existsSync(path.join(dir,f))&&read(dir,f).equals(original)))throw Error('Live file is not a known previous release (refusing overwrite): '+f);
     }
     if(!st&&['index.html','sitemap.xml'].includes(f))throw Error('Expected live file is missing: '+f);
     return {f,dest,existed:!!st,already,mode:st?st.mode&0o777:0o644,uid:st?st.uid:process.getuid(),gid:st?st.gid:process.getgid(),before:original?digest(original):null,after:digest(content)};
@@ -90,6 +92,6 @@ try {
   }else{
     for(const r of records)if(!get(url(r.f)).equals(read(stage,r.f)))throw Error('Served file differs from release: '+url(r.f));
   }
-  console.log('SUCCESS: ORIGINAL NETENROLL ENTERPRISE WEBSITE LIVE');
+  console.log('SUCCESS: the new netenroll.com is live');
   console.log(backup?'Rollback backup: '+backup:'Already published; no changes.');
 }finally{fs.rmdirSync(lock);}

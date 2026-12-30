@@ -1,16 +1,19 @@
-# NetEnroll product concept illustrations
+# Product pictures on netenroll.com
 
-The marketing site uses six original HTML/CSS software interface concepts, maintained in
-`product_visuals.py` and `dist/product-visuals.css`. The new application shell, purpose-built
-workspaces, task-specific tools, and visual hierarchy are unified by the NetEnroll midnight
-aubergine, graphite, imperial purple, porcelain, and champagne palette.
+`source/panels.mjs` draws every product picture in HTML, modeled on a real
+screen of the NetEnroll platform (`bbarnes4318/hoppwhistle`, read at `cc177a5`).
+People, companies and figures are made up, and totals add up. No client brand
+appears. Morgan's portrait is AI-generated.
 
-- Results: comparable-period application trend, conversion funnel, campaign economics and acquisition spend.
-- Sales Desk: live call controls, guided eligibility conversation, prospect record, activity and configurable live assistance.
-- Quote & Apply: fictional plan comparisons, entered applicant details and selected illustration.
-- Ready: illustrative video coaching, evidence from a fabricated conversation, skill assessment and targeted practice.
-- Agent workspace: daily goals, prioritized work queue and next action.
-- Network: campaign routing concept, fictional agency capacity and distribution results.
+Before adding a claim, check it in the platform's code. Left off on purpose:
 
-The portrait in `dist/assets/morgan-coaching-concept.png` is an AI-generated illustrative representation, not a real employee, vendor avatar or captured video meeting. No actual production application screenshots, real customer records, or white-label agency identities are used.
-All records, estimates, performance measurements, grades and controls shown in the visuals are fictional and non-interactive. Feature availability depends on configuration and implementation readiness. The website's real navigation and product tabs remain functional.
+| Not claimed | Why |
+| --- | --- |
+| AI help during a live call (Agent Assist) | Missed its accuracy gates; off everywhere |
+| Transferring a live call between agents | Not shipped (`docs/telephony/call-transfer-design.md`) |
+| Number of carriers quoted | Many rate tables are marked to verify |
+| Submitting an application to the carrier | The agent does that on the carrier's site |
+| Customer names, results, certifications | None supplied |
+
+Marked "add-on" or "per agency": dialers, AI voice, AI texting, payroll, hiring,
+phone carrier routing, and video coaching with Morgan.

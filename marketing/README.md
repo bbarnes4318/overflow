@@ -1,3 +1,22 @@
+# NetEnroll marketing site
+
+The live site is `marketing/enterprise`: home, platform, coaching, three
+audience pages and `/demo`. Words and layout are in `source/site.mjs`, product
+pictures in `source/panels.mjs`, plus one stylesheet and one script.
+
+```sh
+node marketing/build-enterprise.mjs /tmp/site   # build
+node --test marketing/test-enterprise.mjs       # pages, links, release and rollback
+```
+
+Release: run `deploy/release-site.sh <commit>` on the server. It changes only
+those pages and `/assets/enterprise/`.
+
+**`deploy.sh` still publishes the older V2 homepage below.** Running it would
+replace this site's home and demo pages.
+
+---
+
 # NetEnroll V2 marketing site and retained public services
 
 This integration uses the approved V2 homepage and demonstration request page
