@@ -12,30 +12,39 @@ DB=/var/lib/netenroll-messaging/database.sqlite
 OLD=c3ee65c13284ab38128bc5669871e6f43276f624
 RELEASE=b25f36e1355ffc29caecd03674fbd2b31a9cc73f
 ROOT=/var/backups/netenroll-marketing
+ENV_FILE=/etc/netenroll-messaging.env
+DEMO_RECIPIENT=${1:-}
 say(){ printf '\n==> %s\n' "$*"; }
 fail(){ printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
+[[ $DEMO_RECIPIENT =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]] || fail 'Pass the approved demo notification email as the first argument.'
 [[ $(id -u) == 0 && $(hostname -s) == ubuntu-2gb-ash-3 ]] || fail 'Unexpected host or user.'
 [[ -d $REPO/.git && -d $WEB && -f $VHOST && -f $DB ]] || fail 'Expected Overflow paths are missing.'
 [[ $(realpath "$WEB") == "$WEB" && $(realpath "$VHOST") == "$VHOST" ]] || fail 'Unexpected symlink paths.'
 [[ $(git -C "$REPO" remote get-url origin) =~ ^(git@github\.com:|ssh://git@github\.com/|https://github\.com/)bbarnes4318/overflow(\.git)?$ ]] || fail 'Unexpected repository origin.'
 [[ $(git -C "$REPO" rev-parse HEAD) == "$OLD" && -z $(git -C "$REPO" status --porcelain) ]] || fail 'Expected original clean production revision not present.'
 [[ $(systemctl show -p WorkingDirectory --value "$UNIT") == "$REPO/messaging" ]] || fail 'Unexpected messaging working directory.'
+systemctl show -p EnvironmentFiles --value "$UNIT" | grep -qF "$ENV_FILE" || fail 'Expected Overflow environment file is not configured.'
+[[ ! -L $ENV_FILE && ( ! -e $ENV_FILE || -f $ENV_FILE ) ]] || fail 'Unexpected environment file type.'
 systemctl is-active --quiet nginx && systemctl is-active --quiet "$UNIT" || fail 'Existing services not healthy.'
 nginx -t
 mkdir -p -m 700 "$ROOT"
 exec 9>"$ROOT/.overflow-rollout.lock"
 flock -n 9 || fail 'A deployment is already running.'
 STAGE=$(mktemp -d /opt/netenroll-marketing-stage.XXXXXXXX)
-CUTOVER=0; CONFIG=0; RESTARTED=0; PUBLISHED=0; ROLLBACK=''; BACKUP=''
+CUTOVER=0; CONFIG=0; RESTARTED=0; PUBLISHED=0; ENV_CHANGED=0; ENV_EXISTED=0; ROLLBACK=''; BACKUP=''
 cleanup(){
   rc=$?; trap - EXIT; set +e
   if ((rc != 0)); then
     say 'Rollout did not complete. Restoring changes if any were made.'
     if ((PUBLISHED)); then (umask 022; node "$STAGE/checkout/deploy/publish-marketing.mjs" --web-root "$WEB" --rollback "$ROLLBACK") || echo 'WARNING: static rollback needs manual attention!'; fi
     if ((CONFIG)); then cp -a "$BACKUP/nginx.conf" "$VHOST" && nginx -t && systemctl reload nginx || echo 'WARNING: nginx rollback needs manual attention!'; fi
+    if ((ENV_CHANGED)); then
+      if ((ENV_EXISTED)); then cp -a "$BACKUP/messaging.env" "$ENV_FILE" || echo 'WARNING: environment rollback needs manual attention!';
+      else rm -f -- "$ENV_FILE" || echo 'WARNING: environment rollback needs manual attention!'; fi
+    fi
     if ((CUTOVER)); then
       if [[ $(git -C "$REPO" rev-parse HEAD) == "$RELEASE" ]] && [[ -z $(git -C "$REPO" status --porcelain) ]]; then
-        git -C "$REPO" reset --keep "$OLD" || echo 'WARNING: checkout rollback needs manual attention!'
+        (umask 022; git -C "$REPO" reset --keep "$OLD") || echo 'WARNING: checkout rollback needs manual attention!'
         if ((RESTARTED)); then systemctl restart "$UNIT" && systemctl is-active --quiet "$UNIT" || echo 'WARNING: messaging rollback needs manual attention!'; fi
       else echo 'WARNING: checkout changed independently; refusing to overwrite it.'; fi
     fi
@@ -56,28 +65,40 @@ if sum(counts.values()): sys.exit('Active or queued SMS present; no service rest
 PY
 }
 verify_env(){
-  python3 - "$1" "$DB" <<'PY'
+  python3 - "$1" "$DB" "$2" "$DEMO_RECIPIENT" <<'PY'
 import sys
+from pathlib import Path
 with open('/proc/'+sys.argv[1]+'/environ','rb') as f:
     env=dict(v.split(b'=',1) for v in f.read().split(b'\0') if b'=' in v)
 if env.get(b'SMS_DB_PATH',b'').decode()!=sys.argv[2]: sys.exit('Unexpected live database path.')
-if not (env.get(b'DEMO_REQUEST_EMAIL') or env.get(b'RECRUITING_INQUIRY_EMAIL')):
-    # Dotenv can load values from a local file after exec; verify key presence without printing values.
-    from pathlib import Path
-    p=Path('/opt/netenroll/messaging/.env')
-    if not p.is_file() or not any(line.strip().startswith(('DEMO_REQUEST_EMAIL=','RECRUITING_INQUIRY_EMAIL=')) and line.partition('=')[2].strip().strip('"\'') for line in p.read_text().splitlines()):
-        sys.exit('No demo/recruiting notification recipient configured. Not publishing a silent demo form.')
-print('Live database path and notification configuration verified.')
+if sys.argv[3]=='after':
+    if env.get(b'DEMO_REQUEST_EMAIL',b'').decode()!=sys.argv[4]: sys.exit('Demo recipient was not applied in the live service.')
+    print('Approved demo notification recipient is active.')
+    # Dotenv may load SMTP settings separately. Only report presence, never values.
+    local=Path('/opt/netenroll/messaging/.env')
+    parsed={}
+    if local.is_file():
+        for line in local.read_text().splitlines():
+            key,sep,value=line.strip().partition('=')
+            if sep: parsed[key.strip().removeprefix('export ')] = value.strip().strip('"\'')
+    keys=['SMTP_HOST','SMTP_USER','SMTP_PASS']
+    missing=[k for k in keys if not env.get(k.encode()) and not parsed.get(k)]
+    if missing:
+        print('WARNING: SMTP configuration incomplete. Demo requests WILL be saved in the database; email delivery is not configured. Missing keys: '+', '.join(missing))
+    else:
+        print('SMTP settings present. Actual notification delivery has not yet been verified.')
+else:
+    print('Live database path verified.')
 PY
 }
-verify_env "$(systemctl show -p MainPID --value "$UNIT")"
+verify_env "$(systemctl show -p MainPID --value "$UNIT")" before
 queue_empty
 say 'Fetching exact approved release (no live file changes)'
 git -C "$REPO" fetch origin main
 [[ $(git -C "$REPO" rev-parse FETCH_HEAD) == "$RELEASE" ]] || fail 'Main has changed since release approval.'
 mapfile -t changed < <(git -C "$REPO" diff --name-only "$OLD" "$RELEASE" -- messaging/ | grep -v '^messaging/tests/' | sort)
 [[ ${changed[*]} == 'messaging/database.js messaging/demo.js messaging/server.js' ]] || fail 'Unexpected messaging runtime changes.'
-git -C "$REPO" worktree add --detach "$STAGE/checkout" "$RELEASE"
+(umask 022; git -C "$REPO" worktree add --detach "$STAGE/checkout" "$RELEASE")
 cd "$STAGE/checkout"
 say 'Building and validating website away from production'
 (
@@ -114,6 +135,7 @@ PY
 say 'Backing up existing Overflow files and database'
 BACKUP=$(mktemp -d "$ROOT/rollout-XXXXXXXX")
 cp -a "$VHOST" "$BACKUP/nginx.conf"
+if [[ -f $ENV_FILE ]]; then cp -a "$ENV_FILE" "$BACKUP/messaging.env"; ENV_EXISTED=1; fi
 python3 - "$DB" "$BACKUP/messaging.sqlite" <<'PY'
 import sqlite3,sys
 source=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True,timeout=10)
@@ -124,9 +146,32 @@ PY
 queue_empty
 [[ $(git -C "$REPO" rev-parse HEAD) == "$OLD" && -z $(git -C "$REPO" status --porcelain) ]] || fail 'Production checkout changed during build.'
 say 'Activating only the additive Overflow demo handler'
-git -C "$REPO" merge --ff-only "$RELEASE"
+(umask 022; git -C "$REPO" merge --ff-only "$RELEASE")
 CUTOVER=1
 queue_empty
+say 'Configuring approved demo notification address only'
+ENV_CHANGED=1
+python3 - "$ENV_FILE" "$DEMO_RECIPIENT" <<'PY'
+import os,sys,tempfile,stat
+from pathlib import Path
+p=Path(sys.argv[1]); address=sys.argv[2].encode('ascii')
+if p.is_symlink(): sys.exit('Refusing symlink environment file')
+original=p.read_bytes() if p.is_file() else b''
+old_stat=p.stat() if p.is_file() else None
+# Append one overriding systemd assignment; preserve every other byte and setting.
+new=original+(b'\n' if original and not original.endswith(b'\n') else b'')+b'DEMO_REQUEST_EMAIL='+address+b'\n'
+fd,name=tempfile.mkstemp(prefix='.netenroll-demo-',dir=str(p.parent))
+try:
+    with os.fdopen(fd,'wb') as f:
+        f.write(new); f.flush(); os.fsync(f.fileno())
+        if old_stat:
+            os.fchown(f.fileno(),old_stat.st_uid,old_stat.st_gid)
+            os.fchmod(f.fileno(),stat.S_IMODE(old_stat.st_mode))
+        else: os.fchmod(f.fileno(),0o600)
+    os.replace(name,p)
+finally:
+    if os.path.exists(name): os.unlink(name)
+PY
 RESTARTED=1
 systemctl restart "$UNIT"
 for attempt in $(seq 1 15); do
@@ -136,6 +181,7 @@ done
 systemctl is-active --quiet "$UNIT"
 [[ $(cat "$STAGE/demo-code") == 400 ]] && grep -qF 'agents is required' "$STAGE/demo-response.json" || fail 'New demo handler failed its harmless validation probe.'
 curl --max-time 10 -fsS -o /dev/null http://127.0.0.1:3100/login
+verify_env "$(systemctl show -p MainPID --value "$UNIT")" after
 say 'Adding four website routes, preserving existing HTTPS configuration'
 if ! cmp -s "$STAGE/vhost.new" "$VHOST"; then
   CONFIG=1
