@@ -189,8 +189,26 @@ if ! cmp -s "$STAGE/vhost.new" "$VHOST"; then
   nginx -t
   systemctl reload nginx
 fi
-CURL=(curl --max-time 15 --resolve netenroll.com:443:127.0.0.1 -sS)
-[[ $("${CURL[@]}" -o "$STAGE/proxy-response.json" -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' https://netenroll.com/api/demo-request) == 400 ]] && grep -qF 'agents is required' "$STAGE/proxy-response.json" || fail 'HTTPS demo proxy failed its harmless validation probe.'
+CURL=(curl --max-time 15 --connect-timeout 3 --noproxy '*' --resolve netenroll.com:443:127.0.0.1 -sS)
+# nginx reload signals the master but returns before replacement workers have
+# necessarily accepted new connections. The previous rollout saw HTTP 405 from
+# the old static location within the same second as reload. Do not interpret
+# a transient old-worker response as a permanently broken route.
+say 'Waiting for nginx to serve the new HTTPS demo route'
+proxy_ready=0
+proxy_code=000
+for attempt in $(seq 1 25); do
+  if proxy_code=$("${CURL[@]}" -o "$STAGE/proxy-response.json" -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' https://netenroll.com/api/demo-request); then
+    if [[ $proxy_code == 400 ]] && grep -qF 'agents is required' "$STAGE/proxy-response.json"; then
+      proxy_ready=1
+      echo "HTTPS demo proxy verified (attempt $attempt, HTTP $proxy_code)."
+      break
+    fi
+  fi
+  echo "HTTPS demo probe attempt $attempt: HTTP $proxy_code; waiting for nginx."
+  sleep 1
+done
+((proxy_ready)) || fail "HTTPS demo proxy did not reach the verified backend after 25 attempts (last status: $proxy_code)."
 say 'Publishing the verified website (existing homepage backed up)'
 (umask 022; node deploy/publish-marketing.mjs --web-root "$WEB") | tee "$STAGE/publish.log"
 ROLLBACK=$(sed -n 's/^.*Rollback directory: //p' "$STAGE/publish.log" | tail -1)
