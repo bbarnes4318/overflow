@@ -25,7 +25,7 @@ for (const f of readdirSync(join(here, 'src/pages')).sort()) pages.push((await i
 
 const file = (path) => (path === '/' ? 'index' : path.slice(1)) + '.html';
 const toRelative = (html) => html
-  .replace(/(href|src)="\/assets\//g, '$1="assets/')
+  .replace(/(href|src|srcset)="\/assets\//g, '$1="assets/')
   .replace(/href="(\/[a-z-]*)(#[a-z-]+)?"/g, (_, p, h = '') => `href="${LIVE_ONLY.includes(p) ? SITE.url + p : file(p)}${h}"`);
 for (const p of pages) {
   const html = page(p);
