@@ -13,8 +13,11 @@ const exists = (name) => existsSync(join(dist,name)) && statSync(join(dist,name)
 const paths = ['index.html','demo.html','insurance-calls.html','aca-agent-recruiting.html','licensing-value.html','a2p-registration.html','agency-planner/index.html','terms.html','privacy.html','tcpa-compliance.html','cpa-model.html','licensing-fees.json','assets/retained-brand.css','assets/netenroll-logo.svg','assets/netenroll-logo-light.svg','assets/fonts/SchibstedGrotesk.woff2','site.js','site.css','legal.css','robots.txt','sitemap.xml'];
 for(const name of paths) assert.ok(exists(name), 'missing '+name);
 const home = read('index.html');
+for (const file of ['platform/index.html','performance/index.html','solutions/agencies/index.html','solutions/call-centers/index.html','solutions/networks/index.html','assets/enterprise/styles.css','assets/enterprise/product-visuals.css','assets/enterprise/script.js','assets/enterprise/favicon.png','assets/enterprise/morgan-coaching-concept.png']) { assert.ok(exists(file), 'missing restored '+file); paths.push(file); }
+assert.match(home,/Grow your agency’s revenue\.<\/span><span>Not its overhead\./);
+assert.match(home,/Don't pay for the same sales mistake twice\./);
 for(const page of [home, read('demo.html')]) {
-  for(const item of [...SERVICES,...LEGAL]) assert.ok(page.includes('href="'+item.href+'"'), 'missing destination '+item.href);
+  for(const item of [...SERVICES,...LEGAL]) { const href = page === home && item.href === '/#pricing' ? '/insurance-calls#pricing' : item.href; assert.ok(page.includes('href="'+href+'"'), 'missing destination '+href); }
   for(const href of [SITE.signIn,SITE.producerAccount,SITE.phoneHref]) assert.ok(page.includes('href="'+href+'"'), 'missing '+href);
 }
 assert.match(home,/id="pricing"/);
@@ -54,3 +57,4 @@ for(const file of pages) {
   }
 }
 console.log('Release verified: '+pages.length+' public HTML pages, '+links+' local routes/assets, all requested destinations; exact legal bodies, A2P/recruiting forms, scripts, licensing data and gated page.');
+

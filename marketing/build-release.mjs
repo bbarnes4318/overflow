@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { buildEnterprise } from './build-enterprise.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(here);
@@ -77,4 +78,6 @@ for (const name of ['terms','privacy','tcpa-compliance']) write(name + '.html', 
 copy('src/data/licensing-fees.json', 'licensing-fees.json');
 copy('apps/agency-planner/dist', 'agency-planner');
 copy('protected/cpa-model.html', 'cpa-model.html');
+buildEnterprise(out); // Restore approved enterprise release after legacy generation.
 console.log('Complete public release: ' + out);
+
