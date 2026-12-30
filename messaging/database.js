@@ -636,6 +636,24 @@ function initDatabase() {
     )
   `).run();
 
+  // Demo requests from netenroll.com/demo (demo.js).
+  db.prepare(`
+    CREATE TABLE IF NOT EXISTS demo_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      agency TEXT NOT NULL,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      agents TEXT NOT NULL,
+      calls TEXT NOT NULL,
+      goal TEXT NOT NULL,
+      reach_when TEXT NOT NULL,
+      notes TEXT,
+      client_ip TEXT,
+      created_at TEXT DEFAULT (datetime('now'))
+    )
+  `).run();
+
   // Custom inbox tabs, one set per tenant. Conversations point at a tab through
   // conversations.tab_id; deleting a tab sends its threads back to the
   // built-in folders.
@@ -694,6 +712,13 @@ function insertRecruitingInquiry(row) {
       (source, agency_name, contact_name, email, phone, states, agent_count, offer, timing, notes, client_ip)
     VALUES
       (@source, @agency_name, @contact_name, @email, @phone, @states, @agent_count, @offer, @timing, @notes, @client_ip)
+  `).run(row).lastInsertRowid;
+}
+
+function insertDemoRequest(row) {
+  return db.prepare(`
+    INSERT INTO demo_requests (agency, name, email, phone, agents, calls, goal, reach_when, notes, client_ip)
+    VALUES (@agency, @name, @email, @phone, @agents, @calls, @goal, @when, @notes, @client_ip)
   `).run(row).lastInsertRowid;
 }
 
@@ -2795,6 +2820,7 @@ module.exports = {
   initDatabase,
   requireTenant,
   insertRecruitingInquiry,
+  insertDemoRequest,
   insertA2pRegistration,
   listA2pRegistrations,
   getA2pRegistration,
