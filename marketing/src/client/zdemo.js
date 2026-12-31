@@ -5,7 +5,7 @@
   const f = document.getElementById('demo-form');
   if (f) {
     const by = (id) => document.getElementById(id), btn = f.querySelector('button[type=submit]'), label = btn.textContent;
-    const productNames = {'live-calls':'NetEnroll Live Calls','producer-desk':'NetEnroll Producer Desk','crm':'NetEnroll Insurance CRM','connect':'NetEnroll Connect','quote':'NetEnroll Quote','policy-center':'NetEnroll Policy Center'};
+    const productNames = {'live-calls':'NetEnroll Live Calls','producer-desk':'NetEnroll Producer Desk','crm':'NetEnroll Insurance CRM','connect':'NetEnroll Connect','quote':'NetEnroll Quote','policy-center':'NetEnroll Policy Center','commissions':'NetEnroll Commissions','coaching':'NetEnroll Coaching','recruiting':'NetEnroll Recruiting','call-network':'NetEnroll Call Network'};
     const source = new URLSearchParams(location.search).get('product');
     const product = Object.hasOwn(productNames, source) ? productNames[source] : '';
     if (product && by('product-context')) {

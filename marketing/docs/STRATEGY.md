@@ -1,107 +1,115 @@
-# Positioning, names and evidence
+# NetEnroll website: positioning, copy and identity
 
-## Position
+## What went wrong before
 
-**The operating platform for insurance agencies that sell by phone.**
+| Version | What the owner said | Why it failed |
+|---|---|---|
+| Plum and gold rebuilds (V2 to V4) | Too busy, dull colours, flat visuals, every page the same format | Drawn, simplified dashboards made a deep product look thin. Six product pages shared one template. |
+| V5 | Reverted within minutes | Generated photographs, sage and gold. It still did not show the product. |
 
-What we say that others don't: the return on a call can be traced, and then
-worked on. Spend, the agent, the policy, the commission and the chargeback sit
-on one record, so an owner can tell a bad lead source from a badly handled call
-and act on the right one.
+The common cause: no version ever showed the software. The platform is far
+better than its pictures were. This version is built from the product itself.
 
-Why not the obvious claims (checked December 2026):
+## Positioning
 
-| Claim | Already used by | What we do instead |
-| --- | --- | --- |
-| "First call to commission payout" | AgentTech 360, unLocked CRM | Lead with what the owner kept, not how much the software covers |
-| "One platform for everything" | AgentTech, Rippling, most insurance CRMs | Show questions five systems can't answer together |
-| "AI contact center", live AI cues | AgentTech, Convoso, Gong | Coaching judged by later real calls |
-| A percentage saved or gained | AgentTech and others, from customers | A calculator on the visitor's own numbers. We have no published customer results |
+**NetEnroll is the operating platform for life and final expense agencies.**
+It follows one record from the call an agency paid for to the commission the
+carrier owes. That is what separates it from what an owner already has:
 
-## Headline
+| Alternative | What it can't do |
+|---|---|
+| CRM | Doesn't know what the call cost or what the carrier paid |
+| Dialer or phone system | Ends when the call ends |
+| Lead or call vendor | Can't show what its calls produced against your other sources |
+| Quoting tool | Isn't connected to the caller, the script or the application |
+| Agency management system | Starts after the sale |
 
-**Now used:** Write more policies from the calls you already buy. The first choice,
-below, was dropped after the owner rejected the first design: it never said what
-NetEnroll is.
+### Problems worth money, and where the product answers them
 
-Sixteen were weighed against the brief's ten criteria. The six that led, with an
-overall judgement out of 50:
+1. **Call spend that produces nothing.** Call Audit ranks sources by cost per application and names the expensive one.
+2. **Calls nobody could take.** Routing checks license, schedule, connection and current call before ringing.
+3. **Commission that never arrives.** Expected against received, policy by policy.
+4. **Chargebacks.** Policies at risk of lapse get their own work list.
+5. **Two good closers carrying the rest.** Every agent gets a graded call, a named step to fix and a practice call.
+6. **Forgotten follow-up.** Overdue callbacks come first, with a dial button.
+7. **Too many systems.** Eight separate tools in one record.
 
-| Headline | /50 | Why it won or lost |
-| --- | --- | --- |
-| **Grow premium faster than overhead.** | 45 | Revenue and cost in five words, in an owner's language. Two balanced lines |
-| More policies from the calls you already pay for. | 42 | Clear and credible, but makes the platform about calls |
-| Write more premium. Carry less overhead. | 40 | Same idea, reads like two slogans |
-| Every call has a P&L. | 39 | Memorable, needs a moment to land |
-| Know what every call cost. Know what it paid. | 38 | Strong on tracking, silent on growth |
-| Your best month, on the payroll you already have. | 35 | Many agents are paid on commission, so "payroll" sounds like an outsider |
+## Headline: alternatives considered
 
-The other ten: Grow premium faster than payroll. / Run your agency on what each
-call is worth. / Stop buying calls your agents can't close. / The margin was in
-your agency all along. / What if your average agent sold like your best one? /
-Every dollar of spend, traced to a policy. / Own the whole sale. / Write more.
-Waste less. Know why. / Built for agencies that count policies, not dials. /
-Turn the agency you have into the agency you planned.
+| Option | Verdict |
+|---|---|
+| Run your insurance agency on one system. | Clear, but any competitor could say it, and nobody buys "one system" for its own sake |
+| Know what every call cost and what it earned. | Specific and true. Says nothing about growth. Used in the supporting line |
+| Sell more insurance. Run a stronger business. | The V4 headline. Vague in both halves |
+| The calls, the phones, the quotes and the commissions. | A list, with no outcome |
+| **Write more policies. Account for every dollar.** | **Chosen.** Growth first, then control. Both are owner's words, and the page proves the second half in its first section |
 
-## Names
+## Copy rules
 
-Two plain words each, named for the place or result an agency already knows.
-Each always appears with a one-line description.
+- State what the product does and what it changes. No clever lines.
+- Numbers in copy come from the code (35 products, 181 conditions, 1,017 drug ingredients, from the quote engine's data file) or from a screen marked as sample data.
+- No customer counts, testimonials, performance claims or guarantees.
+- Add-ons say they are add-ons. Nothing is left out because it is switched off.
+- The words "booked", "desk" (for a sales floor) and internal project names never appear. "Producer Desk" is the product's name.
+- Pay per application is not promoted. The older program page still exists at `/insurance-calls`; new pages link to it only from the footer.
+- CTV call prices are not published.
 
-| Name | Covers | Also considered |
-| --- | --- | --- |
-| Live Floor | phones, routing, monitoring | Command Floor, Switchboard |
-| Closing Room | script, quote, application | Callside, Point of Sale, Close |
-| Proving Ground | grading, coaching, practice | Playback, Sharpen, Coaching Loop |
-| Callback Recovery | missed calls, follow-up, AI voice | Second Ring, Comeback |
-| Net Return | spend to commission | True Margin, Agency Ledger |
-| Call Network | vendors, buyers, payouts | Exchange, Supply |
-| Private Label | an agency's own brand | White Label, Your Brand |
+## Identity
 
-Preliminary conflict search, not legal clearance:
+Three genuinely different directions were rendered with the same headline and a real screen:
 
-- **Second Ring** was dropped: an AI answering service already uses it.
-- **True Margin** was dropped: several e-commerce profit apps use it.
-- **Exchange** was dropped: it reads as a health insurance exchange.
-- Nothing directly competing turned up for the seven chosen names. They use
-  common words and may be hard to protect.
-- **NetEnroll itself:** Netchex sells a benefits enrollment service called
-  NetEnroll (netchex.com/netenroll). That is close enough to insurance to need
-  a trademark attorney's view before money goes into this brand.
+1. **Emerald, vermilion and near-black green on white.** Chosen.
+2. Yellow and petrol. Most energy, but it read as a contractor or delivery brand.
+3. Navy and orange. Safe, and indistinguishable from other insurance software.
 
-Sales Arena, Agency Studio and the AI coach's name stay secondary.
+Why the first: the emerald is the "Enroll" green in the NetEnroll logo that
+agents already see at sign-in, so the site and the product now look like one
+company. Used as large flat fields it has the energy the muted palettes lacked.
+Vermilion is kept for the one action we want (request a demo), so it is never
+competing with anything. Red and amber inside screens are the product's own
+status colours and mean something there.
 
-## Capability matrix
+| Token | Value | Use |
+|---|---|---|
+| Ink | `#06231B` | Text, dark sections |
+| Emerald | `#0BB27C` | Fields, logo. Always with ink text (never white) |
+| Pine | `#004F37` | Money pages |
+| Vermilion | `#FF5A2B` | Primary action only, with dark text |
+| Mist | `#EDF4F1` | Quiet sections |
 
-From the platform code and its release records at `fdfc020`. "On" means
-included and in use. "Switch" means built and off until an agency turns it on.
-"Add-on" means a paid upgrade.
+Type is Mona Sans, one variable family: slightly expanded and bold for
+headings, normal width for text. Corners are 4 to 6px. No shadows on content,
+no gradients, no icon grids, no labels above headings.
 
-| Capability | Owner's problem | What NetEnroll does | Worth | Different because | Status |
-| --- | --- | --- | --- | --- | --- |
-| Routing by license, shift, phone and current call | Calls ring agents who can't take them | Checks before ringing; holds an agent for a confirmed transfer | Fewer wasted calls | Reads the phone system, not a status light | On |
-| Listen, whisper, join | Managers hear about lost sales later | One click from the floor | Saves live sales | Whisper and join are policy-controlled | On / Switch |
-| Guided script by campaign | Every agent sells differently | Script, objections and next step on the call | Steadier closing | The same script grades the call | On |
-| Final expense quoting | Agents hunt for plans and guess at health | Ranks plans; gives the reason for each decline | Shorter calls, fewer bad submissions | Flags rates that need checking | On |
-| Call grading | Managers hear a sliver of calls | Grades eligible recordings with quoted evidence | Coaching time goes where it pays | Scores are computed by rule, not chosen by AI | On |
-| Coaching measured on later calls | Nobody knows if training worked | Same step, before and after, real calls only | Money spent on training is checked | Practice never counts as proof | On |
-| AI video coach, AI practice customers | No time to coach every agent | Review the moment, talk it through, practice | Manager hours | Built on the agent's own call | Switch |
-| Reasons calls didn't sell | Vendor or agent? | Reason and cause from each transcript, with its cost | Cut the right thing | Separates lead fit from handling | On |
-| Net return | Premium looks like profit | Spend, premium and commission kept apart, chargebacks out | Real margin | Premium is never counted as revenue | On |
-| Carrier statements | Short and missing commission goes unseen | Line-by-line match, with exceptions | Commission recovered | Re-importing changes nothing | On |
-| Follow-up queue and sequences | Callbacks and applications slip | One queue; five sequences | More from calls already bought | Tied to the policy, not only the lead | On |
-| AI voice agents | Nights, weekends, missed calls | Answer, qualify, transfer or schedule | Calls saved | Can't quote or advise; enforced by the system | Add-on |
-| Vendors, buyers, payouts, returns | Overflow goes to voicemail | Own logins, exact caps, margin by vendor | A second revenue line | Buyer confirms before the ring | On |
-| Private label, downline agencies | Branches report their own way | Own brand and address; one view across agencies | Recruiting and control | Each agency's data stays apart | On |
-| Agency Studio | Waiting on a vendor for a screen | Built from a plain request, previewed, undoable | No custom development | Inside the agency's own data | On |
+## The pictures
 
-**Left off the site on purpose**
+Every screen is the real NetEnroll application, run on an isolated computer
+with its own demo data and captured at double resolution. Nothing was drawn.
+For the captures only, the brand colours and logo were set the way the
+platform's white-label themes set them, an unconnected-phone notice was hidden,
+and fictional names replaced test labels. A few images were then retouched: an
+old logo in the phone header and internal demo account codes were removed. The
+agencies, customers and figures are fictional and the pages say so. Phones get
+phone captures where the screen has a phone layout, and a readable crop of the
+desktop screen where it doesn't. Finished pages are in `docs/screens/`.
 
-| Not claimed | Why |
-| --- | --- |
-| Live AI help during a call (Agent Assist) | Missed its own accuracy gates; off everywhere |
-| Predictive dialing | Still running in shadow mode. Only the power dialer is mentioned |
-| Number of carriers or plans quoted | Many rate tables are marked for verification |
-| Automatic submission to a carrier | Agents submit through the carrier |
-| AI phone interviews for hiring | Never run on a live phone line |
-| Customer names, results, certifications | None supplied |
+## Each page has its own idea
+
+| Page | How it tells its story |
+|---|---|
+| Live Calls | A working example: pick the caller's state and see whose phone rings |
+| Producer Desk | The full call screen, then the nine parts of a sale |
+| CRM | A walk down one agent's overdue follow-ups |
+| Connect | Three states of the phone itself |
+| Quote | The same applicant with and without COPD |
+| Policy Center | The five stages between yes and paid |
+| Commissions | A statement that ends in "still owed to you" |
+| Coaching | The four lines of a call where the sale was lost |
+| Recruiting | The hiring board, edge to edge |
+| Call Network | An equation: billed, owed, kept |
+
+## Research used
+
+- Final expense operators write about chargebacks, persistency by lead source, cost per sale and agent attrition as agency-level problems: agenttech.io (chargeback prevention, persistency, attrition), thinkadvisor.com (numbers to track), insurance-forums.com threads on TV calls.
+- Competing suites (AgencyBloc and others on G2 and Software Advice) lead with CRM, commissions and quoting. None leads with the call.
+- Enterprise homepage guidance agrees on showing the working product and stating who it is for in the first screen (exitfive.com, articulatemarketing.com, webstacks.com).

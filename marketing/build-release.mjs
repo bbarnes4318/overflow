@@ -17,18 +17,18 @@ const copy = (source, target = source) => cpSync(join(repo, source), join(out, t
 // Exact existing brand colors, not application data or arbitrary color
 // replacement. Positive/negative status colors outside this palette are kept.
 const palette = {
-  '0c5c43':'5b2e8c','094a36':'47216f','073b2c':'281a35','052a1f':'1b1024',
-  '2ed18e':'e2bc74','10b981':'8c6bb5','087f5b':'5b2e8c','064e3b':'47216f','34d399':'d3a552',
-  'e6f3ec':'f3edf9','cbe7d8':'d9cbe7','ecfdf5':'f3edf9','a7f3d0':'d9cbe7','d1fae5':'e8d9f4',
-  'f4f6f4':'f7f2ef','f5f7f6':'f7f2ef','f8faf9':'f7f2ef','f6f4ee':'f7f2ef','eeebe2':'eee7e2',
-  '0e1512':'1a141f','2b342f':'443b4c','5a6660':'6a6172','e1e6e2':'e7e0e8','c9d1cc':'cfc5d3',
-  '101411':'1a141f','2e332f':'443b4c','626a64':'6a6172','d8d3c6':'e7e0e8','c4beae':'cfc5d3',
-  '0f1412':'1b1024','171e1a':'281a35','0a0f1a':'1b1024','111827':'1a141f','0b1220':'1a141f',
-  '1f2937':'443b4c','667085':'6a6172','5b6472':'6a6172','e6e9ed':'e7e0e8','e4e7eb':'e7e0e8',
-  'cbd1d8':'cfc5d3','c5ddd1':'cfc4d9','6f9c87':'b8a5c9','24302a':'281a35',
+  '0c5c43':'004f37','094a36':'003d2b','073b2c':'06231b','052a1f':'06231b',
+  '2ed18e':'0bb27c','10b981':'0bb27c','087f5b':'006b49','064e3b':'004f37','34d399':'0bb27c',
+  'e6f3ec':'e3f5ee','cbe7d8':'bfe6d7','ecfdf5':'e3f5ee','a7f3d0':'bfe6d7','d1fae5':'d3efe4',
+  'f4f6f4':'edf4f1','f5f7f6':'edf4f1','f8faf9':'f5f9f7','f6f4ee':'edf4f1','eeebe2':'e3ece8',
+  '0e1512':'06231b','2b342f':'2b463d','5a6660':'48605a','e1e6e2':'d3deda','c9d1cc':'b5c7c0',
+  '101411':'06231b','2e332f':'2b463d','626a64':'48605a','d8d3c6':'d3deda','c4beae':'b5c7c0',
+  '0f1412':'06231b','171e1a':'0d3a2d','0a0f1a':'06231b','111827':'06231b','0b1220':'06231b',
+  '1f2937':'2b463d','667085':'48605a','6a6172':'48605a','5b6472':'48605a','e6e9ed':'d3deda','e4e7eb':'d3deda',
+  'cbd1d8':'b5c7c0','c5ddd1':'b5d6c9','6f9c87':'6f9c87','24302a':'0d3a2d',
 };
 const recolor = (s) => s.replace(/#([0-9a-f]{6})(?![0-9a-f])/gi, (m, k) => palette[k.toLowerCase()] ? '#' + palette[k.toLowerCase()] : m)
-  .replace(/16 185 129/g, '140 107 181');
+  .replace(/16 185 129/g, '11 178 124');
 
 const logo = (s, light = false) => s.replace(/(<img\b[^>]*\bsrc=")\/(?:net-?enroll-logo(?:-tagline|-dark|-dark-mode)?)\.png"([^>]*>)/gi,
   (_, prefix, suffix) => prefix + '/assets/netenroll-logo' + (light ? '-light' : '') + '.svg"' + suffix.replace(/\bwidth="\d+"/g, 'width="235"').replace(/\bheight="\d+"/g, 'height="50"').replace(/alt="NetEnroll[^"]*"/g, 'alt="NetEnroll"'));
