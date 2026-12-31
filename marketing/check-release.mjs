@@ -18,7 +18,7 @@ const exists = (name) => existsSync(join(dist,name)) && statSync(join(dist,name)
 const paths = ['index.html','demo.html','insurance-calls.html','aca-agent-recruiting.html','licensing-value.html','a2p-registration.html','agency-planner/index.html','terms.html','privacy.html','tcpa-compliance.html','cpa-model.html','licensing-fees.json','assets/retained-brand.css','assets/netenroll-logo.svg','assets/netenroll-logo-light.svg','assets/fonts/SchibstedGrotesk.woff2','site.js','site.css','legal.css','robots.txt','sitemap.xml'];
 for(const name of paths) assert.ok(exists(name), 'missing '+name);
 const home = read('index.html');
-for (const file of [...enterprisePages,'assets/enterprise-v5/styles.css','assets/enterprise-v5/site.js','assets/enterprise-v5/demo.js','assets/enterprise-v5/og.jpg']) {
+for (const file of [...enterprisePages,'assets/enterprise-v4/styles.css','assets/enterprise-v4/site.js','assets/enterprise-v4/demo.js','assets/enterprise-v4/og.jpg']) {
   assert.ok(exists(file), 'missing enterprise release file '+file);
   if(!paths.includes(file)) paths.push(file);
 }
@@ -38,7 +38,7 @@ for(const file of enterprisePages) {
   const title=page.match(/<title>([^<]+)<\/title>/)?.[1], desc=page.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(title&&desc&&!titles.has(title)&&!descriptions.has(desc),file+': missing or repeated metadata');
   titles.add(title);descriptions.add(desc);
-  const og=page.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/enterprise-v5\/[a-z-]+\.jpg)"/)?.[1]; assert.ok(og&&exists(og),file+': missing OG asset');
+  const og=page.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/enterprise-v4\/[a-z-]+\.jpg)"/)?.[1]; assert.ok(og&&exists(og),file+': missing OG asset');
   const json=page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); assert.ok(json,file+': missing structured data'); JSON.parse(json[1]);
   const route=file==='index.html'?'/':file.endsWith('/index.html')?'/'+file.replace(/index\.html$/,''):'/'+file.replace(/\.html$/,'');
   assert.ok(page.includes('rel="canonical" href="https://netenroll.com'+route+'"'),file+': canonical');
@@ -55,7 +55,7 @@ for(const p of products){
  assert.ok(html.includes('href="/demo?product='+p.slug+'"'),route+': missing product attribution');
  assert.ok(html.includes('id="workflow"')&&html.includes('id="capabilities"')&&html.includes('id="in-practice"'),route+': missing workflow sections');
  assert.ok(read('platform/index.html').includes('href="/products/'+p.slug+'/"'),route+': missing platform link');
- const image=html.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/enterprise-v5\/[a-z-]+\.jpg)"/)?.[1];
+ const image=html.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/enterprise-v4\/[a-z-]+\.jpg)"/)?.[1];
  assert.ok(image&&!productSocial.has(image));productSocial.add(image);
 }
 assert.ok(read('products/live-calls/index.html').includes('href="/ctv-preview"'));
@@ -67,7 +67,7 @@ for(const [name, options] of Object.entries(DEMO_OPTIONS)) {
   assert.deepEqual(actual,options,'Demo choices changed: '+name);
 }
 for(const name of ['name','agency','email','phone','notes','website']) assert.ok(demo.includes('name="'+name+'"'),'Missing demo input '+name);
-assert.equal(read('assets/enterprise-v5/demo.js'),original('marketing/src/client/zdemo.js'),'Demo request client changed');
+assert.equal(read('assets/enterprise-v4/demo.js'),original('marketing/src/client/zdemo.js'),'Demo request client changed');
 assert.match(home,/id="pricing"/);
 assert.match(home,/Final Expense CTV inbound calls/);
 assert.match(home,/href="\/insurance-calls#pricing"/);
