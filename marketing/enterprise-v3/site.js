@@ -15,3 +15,23 @@ for(const button of views)button.addEventListener('click',()=>{
  for(const b of views)b.setAttribute('aria-pressed',String(b===button));
  for(const panel of document.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==button.dataset.view;
 });
+
+
+const calculator = document.querySelector('.ncalc');
+if (calculator) {
+  const inputs = [...calculator.querySelectorAll('input')];
+  const dollars = value => value.toLocaleString('en-US',{style:'currency', currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+  function calculate() {
+    const [calls, price, rate] = inputs.map(input => input.valueAsNumber);
+    const applications = calls * rate / 100;
+    const spend = calls * price;
+    inputs.forEach((input,i)=>{
+      const value = [calls.toLocaleString('en-US'), dollars(price), rate+'%'][i];
+      input.previousElementSibling.textContent=value;
+      input.setAttribute('aria-valuetext', value);
+    });
+    calculator.querySelector('output').innerHTML = '<strong>'+dollars(spend/applications)+'</strong> per submitted application<br>'+dollars(spend)+' spent · '+applications+' applications';
+  }
+  calculator.addEventListener('input',calculate);
+  calculate();
+}
