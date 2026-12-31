@@ -38,7 +38,7 @@ npm --prefix apps/agency-planner test
 node tools/check-site.mjs
 node marketing/build-release.mjs
 node marketing/check-release.mjs
-node --test marketing/test-publish.mjs
+node --test marketing/test-product-inquiry.mjs marketing/test-publish.mjs
 node marketing/serve.mjs --release
 ```
 
@@ -51,8 +51,7 @@ release preview is running. If Playwright is installed elsewhere, set
 a separately installed Chromium. Browser QA intercepts demo requests locally
 and never contacts the production application.
 
-Review screenshots: [desktop](docs/enterprise-v3-desktop.jpg),
-[mobile](docs/enterprise-v3-mobile.jpg). The social sharing card source is
+Review the [V4 full-page product screenshots and acceptance report](docs/product-pages/README.md). V3 historical screenshots remain available separately. The social sharing card source is
 `enterprise-v3/social-card.html` and its rendered JPEG is bundled as a static
 asset. The screenshots and card source are not served by the release.
 
