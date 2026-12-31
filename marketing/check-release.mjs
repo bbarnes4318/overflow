@@ -5,8 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SERVICES, LEGAL, SITE } from './src/site.mjs';
 import { enterprisePages } from './build-enterprise.mjs';
-import { productHref, products } from './enterprise-v3/products.mjs';
-import { groups } from './enterprise-v3/content.mjs';
+import { hrefOf, products, groups, demoFor } from './site/products.mjs';
 import { createRequire } from 'node:module';
 const { DEMO_OPTIONS } = createRequire(import.meta.url)('../messaging/demo.js');
 
@@ -18,7 +17,7 @@ const exists = (name) => existsSync(join(dist,name)) && statSync(join(dist,name)
 const paths = ['index.html','demo.html','insurance-calls.html','aca-agent-recruiting.html','licensing-value.html','a2p-registration.html','agency-planner/index.html','terms.html','privacy.html','tcpa-compliance.html','cpa-model.html','licensing-fees.json','assets/retained-brand.css','assets/netenroll-logo.svg','assets/netenroll-logo-light.svg','assets/fonts/SchibstedGrotesk.woff2','site.js','site.css','legal.css','robots.txt','sitemap.xml'];
 for(const name of paths) assert.ok(exists(name), 'missing '+name);
 const home = read('index.html');
-for (const file of [...enterprisePages,'assets/enterprise-v4/styles.css','assets/enterprise-v4/site.js','assets/enterprise-v4/demo.js','assets/enterprise-v4/og.jpg']) {
+for (const file of [...enterprisePages,'assets/ne6/site.css','assets/ne6/site.js','assets/ne6/demo.js','assets/ne6/og/home.jpg','assets/ne6/fonts/MonaSans.woff2']) {
   assert.ok(exists(file), 'missing enterprise release file '+file);
   if(!paths.includes(file)) paths.push(file);
 }
@@ -38,24 +37,22 @@ for(const file of enterprisePages) {
   const title=page.match(/<title>([^<]+)<\/title>/)?.[1], desc=page.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(title&&desc&&!titles.has(title)&&!descriptions.has(desc),file+': missing or repeated metadata');
   titles.add(title);descriptions.add(desc);
-  const og=page.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/enterprise-v4\/[a-z-]+\.jpg)"/)?.[1]; assert.ok(og&&exists(og),file+': missing OG asset');
+  const og=page.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/ne6\/og\/[a-z-]+\.jpg)"/)?.[1]; assert.ok(og&&exists(og),file+': missing OG asset');
   const json=page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); assert.ok(json,file+': missing structured data'); JSON.parse(json[1]);
   const route=file==='index.html'?'/':file.endsWith('/index.html')?'/'+file.replace(/index\.html$/,''):'/'+file.replace(/\.html$/,'');
   assert.ok(page.includes('rel="canonical" href="https://netenroll.com'+route+'"'),file+': canonical');
-  assert.ok(!/hoppwhistle|dograh|guaranteed results|SOC ?2|HIPAA/i.test(page),file+': unsupported public claim or internal name');
+  const said=page.replace(/<(script|style)[\s\S]*?<\/\1>/g,' ').replace(/<[^>]+>/g,' ');
+  for(const no of [/hop+whistle/i,/dograh/i,/guarantee/i,/SOC ?2/i,/HIPAA/i,/\bbooked\b/i,/pay[- ]per[- ]application/i,/life leads plus/i,/senior solutions/i,/powerhouse/i,/seamless/i,/\bempower/i,/game-chang/i,/\bunlock/i,/revolutioni/i,/future of insurance/i]) assert.ok(!no.test(said),file+': contains '+no);
+  for(const [,alt] of page.matchAll(/<img [^>]*alt="([^"]*)"/g)) assert.ok(alt.length>3,file+': picture without a description');
 }
-for(const group of groups) for(const [name] of group.products) {
-  const id=name.toLowerCase().replaceAll(' ','-');
-  assert.ok(read('platform/index.html').includes('id="'+id+'"'),'Missing product '+name);
-  assert.ok(home.includes('href="'+productHref(name)+'"'),'Missing homepage product '+name);
-}
+for(const group of groups) for(const p of group.products) assert.ok(read('platform/index.html').includes('href="'+hrefOf(p)+'"')&&home.includes('href="'+hrefOf(p)+'"'),'Missing product '+p.name);
 const productSocial=new Set();
 for(const p of products){
  const route='products/'+p.slug+'/index.html', html=read(route);
- assert.ok(html.includes('href="/demo?product='+p.slug+'"'),route+': missing product attribution');
+ assert.ok(html.includes('href="'+demoFor(p.slug)+'"'),route+': missing product attribution');
  assert.ok(html.includes('id="workflow"')&&html.includes('id="capabilities"')&&html.includes('id="in-practice"'),route+': missing workflow sections');
- assert.ok(read('platform/index.html').includes('href="/products/'+p.slug+'/"'),route+': missing platform link');
- const image=html.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/enterprise-v4\/[a-z-]+\.jpg)"/)?.[1];
+ assert.ok(original('marketing/src/client/zdemo.js').includes("'"+p.slug+"':"),p.slug+': the demo form does not know this product');
+ const image=html.match(/property="og:image" content="https:\/\/netenroll\.com\/(assets\/ne6\/og\/[a-z-]+\.jpg)"/)?.[1];
  assert.ok(image&&!productSocial.has(image));productSocial.add(image);
 }
 assert.ok(read('products/live-calls/index.html').includes('href="/ctv-preview"'));
@@ -67,7 +64,7 @@ for(const [name, options] of Object.entries(DEMO_OPTIONS)) {
   assert.deepEqual(actual,options,'Demo choices changed: '+name);
 }
 for(const name of ['name','agency','email','phone','notes','website']) assert.ok(demo.includes('name="'+name+'"'),'Missing demo input '+name);
-assert.equal(read('assets/enterprise-v4/demo.js'),original('marketing/src/client/zdemo.js'),'Demo request client changed');
+assert.equal(read('assets/ne6/demo.js'),original('marketing/src/client/zdemo.js'),'Demo request client changed');
 assert.match(home,/id="pricing"/);
 assert.match(home,/Final Expense CTV inbound calls/);
 assert.match(home,/href="\/insurance-calls#pricing"/);
@@ -92,7 +89,8 @@ const pages=paths.filter(x=>x.endsWith('.html')&&x!=='cpa-model.html');
 let links=0;
 for(const file of pages) {
   const content=read(file);
-  for(const [,raw] of content.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
+  const addresses=[...content.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]).concat([...content.matchAll(/srcset="([^"]+)"/g)].flatMap(m=>m[1].split(',').map(x=>x.trim().split(' ')[0])));
+  for(const raw of addresses) {
     if(raw.startsWith('#')&&enterprisePages.includes(file)){ assert.ok(content.includes('id="'+raw.slice(1)+'"'),file+': broken fragment '+raw); continue; }
     if(!raw.startsWith('/')||raw.startsWith('//')||raw.includes('${')) continue;
     const [target,hash] = raw.split('#');
