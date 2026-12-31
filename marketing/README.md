@@ -51,9 +51,7 @@ release preview is running. If Playwright is installed elsewhere, set
 a separately installed Chromium. Browser QA intercepts demo requests locally
 and never contacts the production application.
 
-Review the [V4 full-page product screenshots and acceptance report](docs/product-pages/README.md). V3 historical screenshots remain available separately. The social sharing card source is
-`enterprise-v3/social-card.html` and its rendered JPEG is bundled as a static
-asset. The screenshots and card source are not served by the release.
+Review the [V5 visual review and acceptance report](docs/v5/README.md). V4 and V3 screenshots remain archived. The V5 capture script (`capture-v5.cjs`) creates full-page review images and renders the share cards from the new pages. The review images are not served by the release.
 
 ## Launch and rollback
 
