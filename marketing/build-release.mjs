@@ -1,4 +1,4 @@
-// Assemble a complete public-site release from V2 and the existing live routes.
+// Assemble the current enterprise marketing release and existing live routes.
 // The original root sources remain intact for audit/rollback. No backend files,
 // .env, source maps or private plaintext are copied into the web root.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -78,6 +78,6 @@ for (const name of ['terms','privacy','tcpa-compliance']) write(name + '.html', 
 copy('src/data/licensing-fees.json', 'licensing-fees.json');
 copy('apps/agency-planner/dist', 'agency-planner');
 copy('protected/cpa-model.html', 'cpa-model.html');
-buildEnterprise(out); // Restore approved enterprise release after legacy generation.
+buildEnterprise(out); // Current enterprise pages supersede the retained V2 preview.
 console.log('Complete public release: ' + out);
 
