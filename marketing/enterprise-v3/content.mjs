@@ -10,7 +10,7 @@ export const groups = [
  ]},
  { id:'performance', label:'Improve performance', title:'Management with measurable results', intro:'See what is happening on the floor, where production breaks down and which investments generate submitted business.', products:[
   ['Command','Agency operations & live visibility','Manage campaigns, agent availability, routing, permissions and daily operations from the agency owner workspace.'],
-  ['Coach','AI coaching & quality assurance','Review recordings, transcripts and evaluations. Identify coaching priorities, practice sales skills and use AI video coaching where enabled.'],
+  ['Coach','AI coaching & quality assurance','Review actual sales conversations and practice better openings, objection handling and closing with AI video coaching where enabled.'],
   ['Production','Analytics & reporting','Analyze agents, campaigns and publishers, compare conversion and acquisition costs, and export reports for review.'],
   ['Commissions','Commission & financial visibility','Track commission records, producer compensation and production against acquisition spending.']
  ]},

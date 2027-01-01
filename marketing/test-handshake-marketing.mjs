@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { pages, render } from './enterprise-v3/site.mjs';
-import { HANDSHAKE_QUESTION } from './enterprise-v3/handshake.mjs';
+import { HANDSHAKE_QUESTION, HANDSHAKE_INTRODUCTION } from './enterprise-v3/handshake.mjs';
 import { products, productHref } from './enterprise-v3/products.mjs';
 import { groups } from './enterprise-v3/content.mjs';
 
@@ -42,4 +42,28 @@ test('Existing editable vector marks use the Obsidian and Emerald brand colors',
   for(const color of ['#101916','#16856B','#173C32']) assert.ok(light.includes(color));
   for(const color of ['#F5F7F3','#B9D8CB','#50C9A4']) assert.ok(dark.includes(color));
   assert.doesNotMatch(light,/#5B2E8C|#C08F3C/i);
+});
+
+test('Handshake introduction establishes agent credibility and confirms the prospect’s intent',()=>{
+  assert.match(HANDSHAKE_INTRODUCTION,/licensed Final Expense agent/);
+  assert.match(HANDSHAKE_INTRODUCTION,/Dorothy has confirmed she has 15 minutes and is ready to complete a quote application/);
+  for(const path of ['/','/inbound-calls/','/products/live-calls/']){
+    assert.ok(routes[path].includes(HANDSHAKE_INTRODUCTION),path);
+    assert.match(routes[path],/Illustrative agent introduction/);
+  }
+});
+test('Quote and coaching examples communicate the actual sales workflows',()=>{
+  const quote=routes['/products/quote/'];
+  assert.match(quote,/health conditions, medications/);
+  assert.match(quote,/Health &amp; medication details added/);
+  assert.match(quote,/Carrier A<\/span><b>\$42/);
+  assert.match(quote,/Carrier B<\/span><b>\$48/);
+  assert.match(quote,/Carrier B<\/span><b>\$50/);
+  assert.match(quote,/Carrier A<\/span><b>Review/);
+  assert.match(quote,/Illustrative carriers and prices only/);
+  assert.match(quote,/Final rates and eligibility are subject to carrier confirmation/);
+  const performance=routes['/performance/'];
+  assert.match(performance,/Morgan · Illustrative coaching session/);
+  assert.match(performance,/premium feels too high/);
+  assert.match(performance,/Listen to their answer/);
 });

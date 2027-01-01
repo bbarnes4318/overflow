@@ -4,6 +4,14 @@ import { heroScene, conversation, handshakeFlow } from './handshake.mjs';
 const button=(href,text,kind='primary')=>`<a class="button ${kind}" href="${href}">${text}</a>`;
 const arrow=(href,text)=>`<a class="arrow-link" href="${href}">${text} <span aria-hidden="true">→</span></a>`;
 const productCards=ps=>ps.map(p=>`<a class="related-product" href="${productPath(p)}"><span class="rp-accent ${p.tone}"></span><p>${p.category}</p><h3>NetEnroll ${p.name}</h3><span>${p.sub}</span><b>Explore product →</b></a>`).join('');
+// Fictional carrier labels and prices illustrate re-quoting and re-ranking only; no underlying carrier rules or rates are implied.
+const quoteComparison=()=>`<div class="ne-quote-comparison" aria-label="Illustrative carrier comparison before and after new applicant information">
+ <div class="art-heading"><small>NetEnroll Quote</small><h2>New information. New comparison.</h2><p>Compare premium and eligibility together.</p></div>
+ <div class="quote-comparison-grid">
+  <div class="quote-scenario"><h3>Initial applicant facts</h3><div class="quote-line"><span>Carrier A</span><b>$42</b><small>per month · first listed</small></div><div class="quote-line"><span>Carrier B</span><b>$48</b><small>per month</small></div></div>
+  <div class="quote-scenario updated"><h3>Health &amp; medication details added</h3><div class="quote-line"><span>Carrier B</span><b>$50</b><small>per month · first listed</small></div><div class="quote-line review"><span>Carrier A</span><b>Review</b><small>Eligibility needs clarification</small></div></div>
+ </div><p class="art-disclaimer">Illustrative carriers and prices only. Not an insurance quote or actual underwriting rule. Actual options, rates and eligibility depend on the applicant, configuration and carrier.</p>
+ </div>`;
 const productArt=p=>{
  const content={
  'producer-desk': ['The active sales conversation',[['Connected call','Speak with the consumer'],['Prospect context','Review the record and script'],['Quote & underwriting','Compare configured coverage'],['Next commitment','Disposition, application or callback']]],
@@ -19,7 +27,7 @@ export function productPage(p){
  const action=calls?demoHref(p):demoHref(p);
  return `<div class="product-page tone-${p.tone}">
  <section class="product-hero"><div class="frame"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/platform/">Platform</a><span aria-hidden="true">/</span><span aria-current="page">${p.name}</span></nav>
- <div class="product-hero-grid"><div class="product-hero-copy"><p class="product-label"><span></span> NetEnroll ${p.name}</p><h1>${p.headline}</h1><p class="lead">${p.lead}</p><div class="actions">${button(action,calls?p.primary:'Request a personalized demo')}${button(calls?'/ctv-preview':'#workflow',calls?p.secondary:'Explore the workflow','secondary')}</div></div>${calls?heroScene():productArt(p)}</div></div></section>
+ <div class="product-hero-grid"><div class="product-hero-copy"><p class="product-label"><span></span> NetEnroll ${p.name}</p><h1>${p.headline}</h1><p class="lead">${p.lead}</p><div class="actions">${button(action,calls?p.primary:'Request a personalized demo')}${button(calls?'/ctv-preview':'#workflow',calls?p.secondary:'Explore the workflow','secondary')}</div></div>${calls?heroScene():p.slug==='quote'?quoteComparison():productArt(p)}</div></div></section>
  <div class="product-value"><div class="frame">${p.value.map(v=>'<div><span class="value-mark" aria-hidden="true">✓</span>'+v+'</div>').join('')}</div></div>
  <nav class="product-nav" aria-label="On this page"><div class="frame"><a href="#workflow">How it works</a><a href="#capabilities">Capabilities</a><a href="#in-practice">In practice</a>${calls?'<a href="#commercials">TV commercials</a><a href="#faq">FAQ</a>':''}<a href="#related">Related products</a></div></nav>
  <section class="section product-workflow" id="workflow"><div class="frame"><div class="product-section-head"><p class="kicker">The workflow</p><h2>${p.intro}</h2><p>${p.introBody}</p></div>${calls?`<div class='hs-product-grid'>${handshakeFlow()}${conversation()}</div>`:`<div class='step-grid'>${p.steps.map(([title,body],i)=>`<article><h3>${title}</h3><p>${body}</p></article>`).join('')}</div>`}</div></section>

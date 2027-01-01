@@ -42,12 +42,21 @@ or production data in visual or automated QA.
 - Existing utility pages inherit the new brand skin; the planner theme changes
   only visual brand tokens, not calculation logic or chart series semantics.
 - New typography-led social cards; no generated human photos.
+- Clarified the Handshake with an illustrative introduction that establishes the
+  licensed producer’s role and communicates the caller’s confirmed readiness.
+- Demonstrated applicant-informed re-quoting: carrier order, premium and review
+  status can change when health and medication details are added. The comparison
+  uses fictional carriers and rates; it is not an insurance quote.
+- Morgan's illustrative sales coaching focuses on handling a premium objection
+  and understanding the prospect’s goals rather than answering a medical question.
+- These are website communication changes, not modifications to the video,
+  audio, voice-engine configuration, live coaching engine or quote runtime.
 
 ## Verification in development
 
 - PASS: node marketing/build-enterprise.mjs <stage> (16 HTML pages).
 - PASS: node --test marketing/test-handshake-marketing.mjs marketing/test-product-inquiry.mjs
-  (four tests including a mocked demo notification; no actual email sent).
+  (six tests including a mocked demo notification; no actual email sent).
 - PASS: parsed generated pages and checked local links, fragments, asset paths
   and duplicate IDs; the retained live service paths were treated as known,
   separately generated routes.
