@@ -17,18 +17,18 @@ const copy = (source, target = source) => cpSync(join(repo, source), join(out, t
 // Exact existing brand colors, not application data or arbitrary color
 // replacement. Positive/negative status colors outside this palette are kept.
 const palette = {
-  '0c5c43':'5b2e8c','094a36':'47216f','073b2c':'281a35','052a1f':'1b1024',
-  '2ed18e':'e2bc74','10b981':'8c6bb5','087f5b':'5b2e8c','064e3b':'47216f','34d399':'d3a552',
-  'e6f3ec':'f3edf9','cbe7d8':'d9cbe7','ecfdf5':'f3edf9','a7f3d0':'d9cbe7','d1fae5':'e8d9f4',
-  'f4f6f4':'f7f2ef','f5f7f6':'f7f2ef','f8faf9':'f7f2ef','f6f4ee':'f7f2ef','eeebe2':'eee7e2',
-  '0e1512':'1a141f','2b342f':'443b4c','5a6660':'6a6172','e1e6e2':'e7e0e8','c9d1cc':'cfc5d3',
-  '101411':'1a141f','2e332f':'443b4c','626a64':'6a6172','d8d3c6':'e7e0e8','c4beae':'cfc5d3',
-  '0f1412':'1b1024','171e1a':'281a35','0a0f1a':'1b1024','111827':'1a141f','0b1220':'1a141f',
-  '1f2937':'443b4c','667085':'6a6172','5b6472':'6a6172','e6e9ed':'e7e0e8','e4e7eb':'e7e0e8',
-  'cbd1d8':'cfc5d3','c5ddd1':'cfc4d9','6f9c87':'b8a5c9','24302a':'281a35',
+  '0c5c43':'126c53','094a36':'0e503d','073b2c':'173c32','052a1f':'101916',
+  '2ed18e':'50c9a4','10b981':'16856b','087f5b':'126c53','064e3b':'0e503d','34d399':'50c9a4',
+  'e6f3ec':'e5f0eb','cbe7d8':'b9d8cb','ecfdf5':'e5f0eb','a7f3d0':'b9d8cb','d1fae5':'e2eee7',
+  'f4f6f4':'f5f7f3','f5f7f6':'f5f7f3','f8faf9':'f5f7f3','f6f4ee':'f5f7f3','eeebe2':'e9f0ec',
+  '0e1512':'101916','2b342f':'293d35','5a6660':'52665d','e1e6e2':'dfe7e1','c9d1cc':'cadbd0',
+  '101411':'101916','2e332f':'293d35','626a64':'52665d','d8d3c6':'dfe7e1','c4beae':'cadbd0',
+  '0f1412':'101916','171e1a':'173c32','0a0f1a':'101916','111827':'101916','0b1220':'101916',
+  '1f2937':'293d35','667085':'52665d','5b6472':'52665d','e6e9ed':'dfe7e1','e4e7eb':'dfe7e1',
+  'cbd1d8':'cadbd0','c5ddd1':'b9d8cb','6f9c87':'9ec9b9','24302a':'173c32',
 };
 const recolor = (s) => s.replace(/#([0-9a-f]{6})(?![0-9a-f])/gi, (m, k) => palette[k.toLowerCase()] ? '#' + palette[k.toLowerCase()] : m)
-  .replace(/16 185 129/g, '140 107 181');
+  .replace(/16 185 129/g, '22 133 107');
 
 const logo = (s, light = false) => s.replace(/(<img\b[^>]*\bsrc=")\/(?:net-?enroll-logo(?:-tagline|-dark|-dark-mode)?)\.png"([^>]*>)/gi,
   (_, prefix, suffix) => prefix + '/assets/netenroll-logo' + (light ? '-light' : '') + '.svg"' + suffix.replace(/\bwidth="\d+"/g, 'width="235"').replace(/\bheight="\d+"/g, 'height="50"').replace(/alt="NetEnroll[^"]*"/g, 'alt="NetEnroll"'));
@@ -46,6 +46,9 @@ function brand(html, { calls = false, legal = false, tool = false } = {}) {
   html = redirectOldLinks(html);
   html = html.replace(/<a href="\/">Insurance calls<\/a>/g, '<a href="/#pricing">Insurance calls</a>');
   html = html.replace(/<\/head>/, '<link rel="stylesheet" href="/assets/retained-brand.css">\n</head>');
+  // Share previews use the same current brand assets as the marketing pages.
+  html = html.replace(/https:\/\/netenroll\.com\/og-final-expense\.png/g, 'https://netenroll.com/assets/enterprise-v4/live-calls.jpg')
+    .replace(/https:\/\/netenroll\.com\/og-home\.png/g, 'https://netenroll.com/assets/enterprise-v4/og.jpg');
   // Preserve old icon filenames as compatibility assets; switch the HTML
   // to the V2 icon so there is no mixed branding in the tab.
   html = html.replace(/<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/g, '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">')
@@ -80,4 +83,5 @@ copy('apps/agency-planner/dist', 'agency-planner');
 copy('protected/cpa-model.html', 'cpa-model.html');
 buildEnterprise(out); // Current enterprise pages supersede the retained V2 preview.
 console.log('Complete public release: ' + out);
+
 

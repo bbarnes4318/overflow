@@ -1,7 +1,7 @@
 /* Single source of truth for public-facing product names and descriptions. */
 export const groups = [
  { id:'sell', label:'Sell more', title:'The complete producer workspace', intro:'Give licensed agents a single place to handle opportunities, speak with prospects, quote coverage and manage their business.', products:[
-  ['Live Calls','Final Expense CTV inbound calls','Connect with consumers who call in response to television advertising. Buy available call volume directly and route it to eligible agents.'],
+  ['Live Calls','Final Expense CTV inbound calls','Connect with consumers responding to television advertising. NetEnroll Handshake confirms affirmative intent before introducing the prospect to an eligible licensed agent.'],
   ['Producer Desk','Insurance sales workspace','Keep scripts, prospect details, call controls, quoting and follow-up in one place while the producer works.'],
   ['Insurance CRM','Contacts and pipeline management','Maintain organized prospect and client records, dispositions, notes, activity, tasks and callbacks.'],
   ['Connect','Business phone, dialer & messaging','Handle inbound and outbound calls, power dialing, voicemail, SMS and call history from the sales workflow.'],
@@ -10,7 +10,7 @@ export const groups = [
  ]},
  { id:'performance', label:'Improve performance', title:'Management with measurable results', intro:'See what is happening on the floor, where production breaks down and which investments generate submitted business.', products:[
   ['Command','Agency operations & live visibility','Manage campaigns, agent availability, routing, permissions and daily operations from the agency owner workspace.'],
-  ['Coach','AI coaching & quality assurance','Review recordings, transcripts and evaluation scores. Identify coaching priorities, practice sales skills and track progress.'],
+  ['Coach','AI coaching & quality assurance','Review recordings, transcripts and evaluations. Identify coaching priorities, practice sales skills and use AI video coaching where enabled.'],
   ['Production','Analytics & reporting','Analyze agents, campaigns and publishers, compare conversion and acquisition costs, and export reports for review.'],
   ['Commissions','Commission & financial visibility','Track commission records, producer compensation and production against acquisition spending.']
  ]},
@@ -48,3 +48,4 @@ export const solutions = [
  ['Understand performance','Review production and operational reporting across the organizational scope available to your role.']
  ],cta:'Discuss your distribution model'}
 ];
+
