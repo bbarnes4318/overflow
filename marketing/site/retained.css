@@ -1,10 +1,8 @@
 /* Type and a few brand details for the service pages and legal documents. Their
    layouts, forms, IDs and scripts are their own. */
-:root{--display:"Mona Sans","Helvetica Neue",Arial,sans-serif;--text:"Mona Sans","Helvetica Neue",Arial,sans-serif;--font-display:"Mona Sans","Helvetica Neue",Arial,sans-serif;--font-text:"Mona Sans","Helvetica Neue",Arial,sans-serif;--font-body:"Mona Sans","Helvetica Neue",Arial,sans-serif}
+:root{--display:"Inter Tight",Inter,Arial,sans-serif;--text:Inter,"Helvetica Neue",Arial,sans-serif;--font-display:"Inter Tight",Inter,Arial,sans-serif;--font-text:Inter,"Helvetica Neue",Arial,sans-serif;--font-body:Inter,"Helvetica Neue",Arial,sans-serif}
 body{font-family:var(--text)}
-/* This typeface draws its fixed-width zero with a slash, which reads badly in prices. */
-body,body *{font-variant-numeric:normal!important}
 /* State license tool: the value tint was never defined where the table reads it,
    and the tool fills the screen below the header. */
-:root{--lv-ramp:14 116 144}
+:root{--lv-ramp:43 59 255}
 @media(min-width:1280px){.lv-shell{height:calc(100vh - 77px)!important}}

@@ -70,17 +70,18 @@ const COST = 65;
 export const ledger = () => {
   const bad = calls.filter((c) => c[4]), pub = ['A', 'B', 'C'].map((p) => { const a = calls.filter((c) => c[1] === p), g = a.filter((c) => !c[4]).length; return [p, g, a.length]; });
   return `<div class="ledger" data-ledger>
-<div class="l-main"><div class="l-tabs" role="group" aria-label="Which calls to show"><button type="button" aria-pressed="true" data-show="all">All calls</button><button type="button" aria-pressed="false" data-show="bad">Calls to refund</button></div>
+<div class="l-main"><div class="l-tabs" role="group" aria-label="Which calls to show"><button type="button" aria-pressed="true" data-show="all">All calls</button><button type="button" aria-pressed="false" data-show="bad">Your money back</button></div>
 <div class="l-scroll" tabindex="0" role="region" aria-label="Calls this morning"><table><thead><tr><th scope="col">Time</th><th scope="col">Publisher</th><th scope="col">Length</th><th scope="col">What we found</th><th scope="col">You paid</th></tr></thead><tbody>${calls.map(([t, p, l, w, b]) => `<tr${b ? ' class="bad"' : ''}><td>${t}</td><td>Publisher ${p}</td><td>${l}</td><td>${b ? '<span class="flag">Refund</span>' : ''}${w}</td><td>$${COST}.00</td></tr>`).join('')}</tbody></table></div></div>
-<div class="l-side"><p class="l-total"><span>Ask for back</span><b>$${(bad.length * COST).toFixed(2)}</b>${bad.length} of ${calls.length} calls broke your rules this morning</p>
-<ul>${pub.map(([p, g, n]) => `<li><div><b>Publisher ${p}</b><span>${g === n ? 'Buy more' : g === 0 ? 'Cut' : 'Keep watching'}</span></div><meter min="0" max="${n}" value="${g}">${g} of ${n}</meter><p>${g} of ${n} calls were good</p></li>`).join('')}</ul></div>
+<div class="l-side"><p class="l-total"><span>Your money back</span><b>$${(bad.length * COST).toFixed(2)}</b>${bad.length} of ${calls.length} calls this morning weren’t what you paid for</p>
+<ul>${pub.map(([p, g, n]) => `<li><div><b>Publisher ${p}</b><span>${g === n ? 'Buy more' : g === 0 ? 'Stop buying' : 'Keep watching'}</span></div><meter min="0" max="${n}" value="${g}">${g} of ${n}</meter><p>${g} of ${n} calls were good</p></li>`).join('')}</ul></div>
 </div><p class="small">Example calls and prices.</p>`;
 };
 
 /* 6. Morgan. The footage is the product; the question is a voiced line. */
-export const morgan = () => `<div class="morgan" data-morgan>
-<div class="m-video"><video src="/assets/media/morgan-coaching.mp4" poster="/assets/media/morgan-poster.jpg" preload="none" playsinline width="720" height="648" aria-label="Morgan plays a customer, then coaches the agent"></video>
-<button type="button" class="m-play"><span>${play}</span>Watch Morgan coach</button><p class="m-tag">Playing the customer</p></div>
+export const morgan = () => `<div class="lost"><h3>The call your agent keeps losing</h3><p class="lost-c"><b>Customer</b>“I already have life insurance.”</p><p class="lost-a"><b>Your agent</b>“Okay, no problem. Have a good day.”</p></div>
+<div class="morgan" data-morgan>
+<div class="m-video"><video src="/assets/media/morgan-coaching.mp4" poster="/assets/media/morgan-poster.jpg" preload="none" playsinline width="720" height="648" aria-label="Morgan explains the objection, plays the customer, then coaches the agent"></video>
+<button type="button" class="m-play"><span>${play}</span>Watch Morgan fix it</button><p class="m-tag coach">Coaching your agent</p></div>
 <ol class="m-script">${data.coach.map((c) => `<li class="${c.who === 'Your agent' ? 'us' : /coaching/.test(c.who) ? 'coach' : 'them'}"><button type="button" data-at="${c.t0}" data-end="${c.t1}"><b>${c.who}</b>${c.say}</button></li>`).join('')}</ol>
 </div>`;
 
@@ -96,7 +97,7 @@ const seats = [['Marcus Bell', 'talk', 'Quoting Dorothy H.', 412], ['Tasha Reed'
 export const floor = () => `<div class="floor" data-floor><div class="f-top"><p><b data-n="talk">4</b> talking</p><p><b data-n="open">2</b> ready</p><p><b data-n="notes">1</b> finishing up</p><p><b data-n="away">1</b> away</p></div><ul>${seats.map(([n, s, w, t]) => `<li class="${s}" data-t="${t}"><b>${n}</b><span>${w}</span><time>${clock(t)}</time></li>`).join('')}</ul></div><p class="small">Example team.</p>`;
 
 /* 9. The same portal under another name, for IMOs and FMOs. */
-export const brands = () => `<div class="brands" data-brands><div class="b-pick"><div role="group" aria-label="Choose an example brand">${[['Harbor Life Group', '#0E7490', 'H'], ['Redstone Benefits', '#A6481F', 'R'], ['Evergreen Senior Partners', '#2F6B3C', 'E']].map(([n, c, l], i) => `<button type="button" aria-pressed="${!i}" data-name="${n}" data-c="${c}" data-l="${l}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
+export const brands = () => `<div class="brands" data-brands><div class="b-pick"><div role="group" aria-label="Choose an example brand">${[['Harbor Life Group', '#2B3BFF', 'H'], ['Redstone Benefits', '#A8251F', 'R'], ['Evergreen Senior Partners', '#14683D', 'E']].map(([n, c, l], i) => `<button type="button" aria-pressed="${!i}" data-name="${n}" data-c="${c}" data-l="${l}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
 <div class="b-app" aria-hidden="true"><div class="b-side"><p class="b-logo"><i>H</i><span>Harbor Life Group</span></p><ol><li class="on">Today</li><li>Live calls</li><li>Customers</li><li>Quotes</li><li>Applications</li><li>Coaching</li></ol></div><div class="b-main"><p class="b-hi">Good morning, Marcus</p><div class="b-call"><p>Dorothy Henson is on the line</p><span>Answer</span></div><ul><li><b>3</b>callbacks due today</li><li><b>2</b>applications need a signature</li><li><b>1</b>practice session with Morgan</li></ul></div></div></div><p class="small">Example brands.</p>`;
 
 export const film = () => `<section class="film" id="film"><div class="wrap"><h2>See the whole thing in two minutes</h2><div class="film-box"><video src="/assets/media/netenroll-film.mp4" poster="/assets/media/film-poster.jpg" preload="none" playsinline width="1920" height="1080" aria-label="NetEnroll film"></video><button type="button" class="film-play"><span>${play}</span>Watch the film</button></div></div></section>`;

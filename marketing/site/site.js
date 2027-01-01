@@ -8,8 +8,8 @@
   // Sound or picture that will not play must say so, not sit there.
   const start = (m, fail) => m.play().catch((e) => { if (e.name !== 'AbortError') fail(); });
 
-  /* The example call. Bars are the loudness of the recording itself: teal is
-     Alex, copper is Dorothy, pale is what has not played yet. */
+  /* The example call. Bars are the loudness of the recording itself: ember is
+     Alex, periwinkle is Dorothy, dim is what has not played yet. */
   const call = $('.call');
   if (call) {
     const d = JSON.parse($('#call-data').textContent), a = $('audio', call), cv = $('canvas', call), x = cv.getContext('2d');
@@ -25,10 +25,10 @@
       for (let i = 0; i < n; i++) {
         const t = (i + .5) / n * d.dur, p = Math.max(...all.slice(i * every, i * every + every)), grow = Math.min(1, Math.max(0, intro * 1.6 - i / n * .6));
         const bh = Math.max(r * 3, (.05 + p * .95) * h * (1 - Math.pow(1 - grow, 3))), done = t <= now || !call.classList.contains('touched');
-        x.fillStyle = speaker(t) ? (done ? '#D97343' : '#EBC9B6') : (done ? '#0E7490' : '#B5D3DD');
+        x.fillStyle = speaker(t) ? (done ? '#B9C4FF' : '#3A4180') : (done ? '#FFB48F' : '#6B4F5A');
         x.beginPath(); x.roundRect(i * step + (step - bw) / 2, (h - bh) / 2, bw, bh, bw / 2); x.fill();
       }
-      if (call.classList.contains('touched')) { x.fillStyle = '#0F1F2E'; x.fillRect(Math.min(w - 2 * r, now / d.dur * w), 0, 2 * r, h); }
+      if (call.classList.contains('touched')) { x.fillStyle = '#FFFFFF'; x.fillRect(Math.min(w - 2 * r, now / d.dur * w), 0, 2 * r, h); }
     };
     const say = () => {
       const i = d.lines.findLastIndex((l) => now >= l.t0 - .1); if (i === shown || i < 0) return; shown = i;

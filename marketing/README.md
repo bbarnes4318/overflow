@@ -13,8 +13,10 @@ and JavaScript, with no framework.
 | `site/chrome.css`, `site/chrome.js` | header, menu and footer, shared with every page |
 | `site/media` | call recording, coaching clip, film, carrier logos |
 
-Colours: navy `#0F1F2E`, rust `#A6481F`, copper `#D97343`, teal `#0E7490`.
-Type: Mona Sans (SIL Open Font License, included).
+Brand: Cobalt Ember. Cobalt `#2B3BFF` is the brand and the button on light, ember
+`#FFB48F` is the action on dark, `#070A26` is the dark field. Ember is never text or
+a button on a light ground. Type: Inter Tight for headlines, Inter for the rest
+(SIL Open Font License, included).
 
 `build-release.mjs` also brings in the pages that keep their own content: agent
 recruiting, A2P registration, the state license tool, the agency planner and the

@@ -7,7 +7,7 @@ const menu = (id, name, body) => `<li class="nx-has"><button type="button" aria-
 
 export const header = () => `<header class="nx-header" data-nx-header>
 <div class="nx-bar">
-<a class="nx-brand" href="/" aria-label="NetEnroll home"><img src="/assets/netenroll-logo.svg" width="235" height="50" alt="NetEnroll"></a>
+<a class="nx-brand" href="/" aria-label="NetEnroll home"><img src="/assets/netenroll-logo.svg" width="918" height="179" alt="NetEnroll"></a>
 <button class="nx-burger" type="button" aria-expanded="false" aria-controls="nx-nav"><span class="nx-burger-open">Menu</span><span class="nx-burger-close">Close</span></button>
 <nav class="nx-nav" id="nx-nav" aria-label="Main">
 <ul class="nx-links">
@@ -23,7 +23,7 @@ ${menu('services', 'Services and tools', `<ul>${SERVICES.map(item).join('')}</ul
 
 export const footer = () => `<footer class="nx-footer">
 <div class="nx-foot">
-<div class="nx-foot-lead"><img src="/assets/netenroll-logo-light.svg" width="235" height="50" alt="NetEnroll"><p>Run your whole insurance agency from one place.</p>
+<div class="nx-foot-lead"><img src="/assets/netenroll-logo-light.svg" width="918" height="179" alt="NetEnroll"><p>Run your whole insurance agency from one place.</p>
 <p><a href="${SITE.phoneHref}">${SITE.phone}</a></p><address>${SITE.address}</address></div>
 <div><h2>Platform</h2><ul>${PRODUCTS.map(plain).join('')}<li><a href="/platform/">All features</a></li></ul></div>
 <div><h2>Who it’s for</h2><ul>${SOLUTIONS.map(plain).join('')}</ul></div>
@@ -36,7 +36,7 @@ export const footer = () => `<footer class="nx-footer">
 
 export const headLinks = `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/chrome.css">`;
 
 export function page(p) {

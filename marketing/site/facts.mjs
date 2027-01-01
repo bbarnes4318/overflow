@@ -13,7 +13,7 @@ export const PRODUCTS = [
   { name: 'The Handshake', href: '/handshake/', does: 'AI qualifies the caller and introduces your agent' },
   { name: 'Agent Assist', href: '/agent-assist/', does: 'The form fills in and answers appear during the call' },
   { name: 'Quoting', href: '/quoting/', does: 'Carriers and prices that match the caller’s health' },
-  { name: 'Call Quality', href: '/call-quality/', does: 'Find the calls your publishers should refund' },
+  { name: 'Call Quality', href: '/call-quality/', does: 'Get your money back on bad calls' },
   { name: 'Coaching', href: '/coaching/', does: 'Agents practice and get coached by Morgan' },
   { name: 'Insurance calls', href: '/insurance-calls', does: 'Final Expense callers from television ads' },
 ];

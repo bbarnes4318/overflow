@@ -219,13 +219,13 @@ const Btn = ({ onClick, children, outline }: { onClick: () => void; children: Re
 
 const SIGNUP = 'https://agents.netenroll.com/login?mode=create';
 const SignupBtn = ({ className = '' }: { className?: string }) => (
-  <a href={SIGNUP} className={`inline-flex items-center justify-center rounded-md bg-brand px-3.5 font-semibold text-white transition-colors hover:bg-[#8a3a17] ${className}`}>
+  <a href={SIGNUP} className={`inline-flex items-center justify-center rounded-md bg-brand px-3.5 font-semibold text-white transition-colors hover:bg-[#1f2cd6] ${className}`}>
     Open my producer account
   </a>
 );
 const Logo = ({ className = '' }: { className?: string }) => (
   <a href="https://netenroll.com/" aria-label="NetEnroll home" className="shrink-0">
-    <img src="/assets/netenroll-logo.svg" width={235} height={50} alt="NetEnroll" className={`w-auto ${className}`} />
+    <img src="/assets/netenroll-logo.svg" width={918} height={179} alt="NetEnroll" className={`w-auto ${className}`} />
   </a>
 );
 
@@ -444,12 +444,12 @@ export default function App() {
   if (narrow && !openAnyway) return (
     <div className="flex h-full w-full items-center justify-center overflow-y-auto bg-surface p-4">
       <div className="w-full max-w-[420px] rounded-2xl bg-white p-6 ring-1 ring-line">
-        <Logo className="h-7" />
+        <Logo className="h-5" />
         <h1 className="mt-5 font-display text-[26px] font-semibold tracking-tight">Agency Planner</h1>
         <p className="mt-1.5 text-[15px] leading-[22px] text-sub">Plan agents, applications, profit and what your agency would sell for.</p>
         <p className="mt-3 text-[13px] text-muted">Built for a laptop or desktop screen.</p>
         <div className="mt-5 flex flex-col gap-2.5">
-          <button onClick={() => setOpenAnyway(true)} className="h-11 rounded-md bg-brand text-[15px] font-semibold text-white hover:bg-[#8a3a17]">Open anyway</button>
+          <button onClick={() => setOpenAnyway(true)} className="h-11 rounded-md bg-brand text-[15px] font-semibold text-white hover:bg-[#1f2cd6]">Open anyway</button>
           <a href={SIGNUP} className="flex h-11 items-center justify-center rounded-md bg-white text-[15px] font-semibold text-ink ring-1 ring-line hover:bg-surface2">Open my producer account</a>
         </div>
       </div>
@@ -460,7 +460,7 @@ export default function App() {
     <div className="h-full w-full bg-canvas">
       <div className="relative flex flex-col overflow-hidden bg-canvas text-ink" style={{ width: box.w, height: box.h, transform: `scale(${box.s})`, transformOrigin: 'top left' }}>
         <header className="flex h-14 shrink-0 items-center gap-3 border-b border-line px-6">
-          <Logo className="h-6" />
+          <Logo className="h-[18px]" />
           <span className="h-7 w-px bg-line" aria-hidden />
           <div className="leading-tight">
             <h1 className="font-display text-[16px] font-semibold tracking-tight">Agency Planner</h1>

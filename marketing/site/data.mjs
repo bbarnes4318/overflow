@@ -290,43 +290,43 @@ export default {
   ]
  },
  "coach": [
-  {
-   "who": "Morgan",
-   "t0": 0.15,
-   "t1": 4.66,
-   "say": "I’m the customer, and this time I’m going to hand you something small and see if you pick it up."
-  },
-  {
-   "who": "Morgan, as the customer",
-   "t0": 4.8,
-   "t1": 9.69,
-   "say": "I’ve got a policy through my old job, but honestly my wife’s the one who’s been after me about this stuff."
-  },
-  {
-   "who": "Your agent",
-   "t0": 9.9,
-   "t1": 12.83,
-   "say": "And what happens to her if you lose that policy?"
-  },
-  {
-   "who": "Morgan, as the customer",
-   "t0": 13.05,
-   "t1": 16.67,
-   "say": "I don’t know. I guess she’d have to figure it out. That’s what keeps me up, honestly."
-  },
-  {
-   "who": "Morgan, coaching",
-   "t0": 16.9,
-   "t1": 21.54,
-   "say": "Notice what just happened. He told you the real reason he is on this call."
-  },
-  {
-   "who": "Morgan, coaching",
-   "t0": 21.7,
-   "t1": 26.7,
-   "say": "You don’t have to be clever. You just have to stay one question longer than feels comfortable."
-  }
- ],
+ {
+  "who": "Morgan, coaching",
+  "t0": 0.15,
+  "t1": 4.25,
+  "say": "“I already have insurance” isn’t a wall. It’s a door."
+ },
+ {
+  "who": "Customer, played by Morgan",
+  "t0": 4.65,
+  "t1": 9.54,
+  "say": "I’ve got a policy through my old job, but honestly my wife’s the one who’s been after me about this stuff."
+ },
+ {
+  "who": "Your agent",
+  "t0": 9.79,
+  "t1": 12.65,
+  "say": "And what happens to her if you lose that policy?"
+ },
+ {
+  "who": "Customer, played by Morgan",
+  "t0": 12.8,
+  "t1": 16.42,
+  "say": "I don’t know. I guess she’d have to figure it out. That’s what keeps me up, honestly."
+ },
+ {
+  "who": "Morgan, coaching",
+  "t0": 16.62,
+  "t1": 21.26,
+  "say": "Notice what just happened. He told you the real reason he is on this call."
+ },
+ {
+  "who": "Morgan, coaching",
+  "t0": 21.41,
+  "t1": 26.41,
+  "say": "You don’t have to be clever. You just have to stay one question longer than feels comfortable."
+ }
+],
  "carriers": {
   "trinity": {
    "name": "Trinity Life Insurance Company",
