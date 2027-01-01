@@ -35,14 +35,16 @@ node marketing/serve.mjs            # http://localhost:4180
 
 ## Publish
 
-On the web server, from a checkout of `main` that has been built and checked:
+On the web server:
 
 ```bash
-node deploy/publish-marketing.mjs --web-root /var/www/netenroll.com
+cd /opt/netenroll && git fetch origin main && git show FETCH_HEAD:deploy/go-live.sh > /root/go-live.sh && bash /root/go-live.sh main
 ```
 
-It backs up every file it replaces, leaves unrelated files alone, does not touch
-the messaging app and prints the folder to use for a rollback:
+That builds and checks the branch, then runs `deploy/publish-marketing.mjs`. It backs
+up every file it replaces, leaves unrelated files alone, does not touch
+the messaging app and prints the folder to use for a rollback, run from the release
+folder it names at the end:
 
 ```bash
 node deploy/publish-marketing.mjs --web-root /var/www/netenroll.com --rollback <that folder>
