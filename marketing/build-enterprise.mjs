@@ -12,7 +12,7 @@ export function buildEnterprise(out){
  mkdirSync(out,{recursive:true});
  const assets=join(out,'assets/enterprise-v4');
  mkdirSync(assets,{recursive:true});
- for(const name of ['styles.css','site.js','og.jpg',...new Set(pages.flatMap(p=>p.og?[p.og]:[]))])cpSync(join(here,'enterprise-v3',name),join(assets,name));
+ for(const name of ['styles.css','site.js','og.jpg','handshake-ai.webp',...new Set(pages.flatMap(p=>p.og?[p.og]:[]))])cpSync(join(here,'enterprise-v3',name),join(assets,name));
  cpSync(join(here,'src/client/zdemo.js'),join(assets,'demo.js'));
  for(const p of pages){const dest=join(out,file(p.path));mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,render(p));}
  writeFileSync(join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...new Set([...pages.map(p=>p.path),...RETAINED])].map(p=>'  <url><loc>https://netenroll.com'+p+'</loc></url>').join('\n')+'\n</urlset>\n');
@@ -22,3 +22,4 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(!process.argv[2])throw Error('Pass a staged output directory');
  buildEnterprise(resolve(process.argv[2]));
 }
+

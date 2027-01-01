@@ -67,3 +67,23 @@ test('Quote and coaching examples communicate the actual sales workflows',()=>{
   assert.match(performance,/premium feels too high/);
   assert.match(performance,/Listen to their answer/);
 });
+
+test('Enterprise experience uses software-specific visual and interactive story components',()=>{
+  const home=routes['/'];
+  assert.match(home,/Sell more insurance/);
+  assert.match(home,/handshake-ai\.webp/);
+  assert.match(home,/enterprise-ai-visual/);
+  assert.match(home,/handoff-console/);
+  assert.match(home,/production-map/);
+  assert.match(home,/coach-studio/);
+  assert.match(home,/quote-view-control/);
+  assert.match(home,/data-quote-state="initial"/);
+  assert.match(home,/data-quote-state="updated"/);
+  assert.match(routes['/performance/'],/id="coaching"/);
+  assert.match(routes['/products/live-calls/'],/handshake-ai\.webp/);
+  assert.match(routes['/products/quote/'],/data-quote-panel="updated"/);
+  for(const slug of ['producer-desk','crm','connect','policy-center']){
+    assert.match(routes['/products/'+slug+'/'],/pv-visual pv-/);
+  }
+  assert.ok(readFileSync(new URL('./enterprise-v3/handshake-ai.webp',import.meta.url)).length>10000);
+});

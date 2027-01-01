@@ -75,3 +75,20 @@ full-release command sequence in marketing/README.md and the browser suite,
 review screenshots at 1440, 820, and 390px, verify the live commercial offering
 and notification configuration, and obtain the owner's approval before
 publishing. No production system was changed by this marketing work.
+
+## Enterprise AI software presentation refinement
+
+- Replaced the prototype home narrative with a compact business-first acquisition,
+  conversion and optimization story. No staged office photography or generated people.
+- Introduced an original conceptual AI handoff render (television response, AI
+  processing, licensed producer) with accessible live text identifying each stage.
+- Designed readable, product-specific handoff, quotation, coaching and production
+  components. The quote comparison includes a keyboard-operable selection of two
+  clearly fictional profiles. Morgan's example focuses on actual sales skills.
+- Reworked hero and supporting copy across the six product pages, inbound calls,
+  performance, platform and solutions. Product interface representations remain
+  clearly illustrative, not screenshots or claims of actual customer performance.
+- Retained all routes, app logic, demo inquiry API and commercial/legal content.
+- Focused generator and static tests pass; full release validation and real
+  browser acceptance must be completed before publication. No telephony, quote
+  logic, coaching, or production data has been changed in this website revision.
