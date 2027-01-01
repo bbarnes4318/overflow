@@ -1,37 +1,25 @@
-// Builds the NetEnroll marketing site. No dependencies.
-//   node marketing/build.mjs             -> marketing/dist, addresses as nginx serves them (/net-return)
-//   node marketing/build.mjs --relative  -> marketing/dist-preview, plain files that open anywhere
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// Writes the site's own pages and their assets. build-release.mjs adds the
+// service pages, legal documents and tools around them.
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SITE, RETAINED } from './src/site.mjs';
-import { page } from './src/components/layout.mjs';
+import { fileURLToPath } from 'node:url';
+import { pages } from './site/pages.mjs';
+import { page } from './site/layout.mjs';
+import { MOVED, SERVICES, LEGAL, SITE } from './site/facts.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const relative = process.argv.includes('--relative');
-const out = join(here, relative ? 'dist-preview' : 'dist');
-const LIVE_ONLY = RETAINED;
-
-rmSync(out, { recursive: true, force: true });
-mkdirSync(join(out, 'assets'), { recursive: true });
-cpSync(join(here, 'public'), join(out, 'assets'), { recursive: true });
-const styles = readdirSync(join(here, 'src/styles')).sort();
-writeFileSync(join(out, 'assets/site.css'), styles.map((f) => readFileSync(join(here, 'src/styles', f), 'utf8')).join('\n'));
-const client = readdirSync(join(here, 'src/client')).sort();
-writeFileSync(join(out, 'assets/site.js'), client.map((f) => readFileSync(join(here, 'src/client', f), 'utf8')).join('\n'));
-
-const pages = [];
-for (const f of readdirSync(join(here, 'src/pages')).sort()) pages.push((await import(pathToFileURL(join(here, 'src/pages', f)))).default);
-
-const file = (path) => (path === '/' ? 'index' : path.slice(1)) + '.html';
-const toRelative = (html) => html
-  .replace(/(href|src|srcset)="\/assets\//g, '$1="assets/')
-  .replace(/href="(\/[a-z-]*)(#[a-z-]+)?"/g, (_, p, h = '') => `href="${LIVE_ONLY.includes(p) ? SITE.url + p : file(p)}${h}"`);
-for (const p of pages) {
-  const html = page(p);
-  writeFileSync(join(out, file(p.path)), relative ? toRelative(html) : html);
+const here = join(dirname(fileURLToPath(import.meta.url)), 'site');
+export const fileFor = (p) => p === '/' ? 'index.html' : p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1) + '.html';
+export const sitePages = pages.map((p) => ({ file: fileFor(p.path), path: p.path }));
+export function buildSite(out) {
+  const put = (file, body) => { const to = join(out, file); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, body); };
+  cpSync(join(here, 'public'), join(out, 'assets'), { recursive: true });
+  cpSync(join(here, 'media'), join(out, 'assets/media'), { recursive: true, filter: (s) => !s.endsWith('carriers') });
+  cpSync(join(here, 'media/carriers'), join(out, 'assets/carriers'), { recursive: true });
+  for (const f of ['chrome.css', 'chrome.js', 'site.css', 'site.js', 'demo.js']) cpSync(join(here, f), join(out, 'assets', f));
+  for (const p of pages) put(fileFor(p.path), p.path === '/demo' ? page(p).replace('</body>', '<script src="/assets/demo.js" defer></script>\n</body>') : page(p));
+  for (const [from, to] of Object.entries(MOVED)) put(fileFor(from), `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This page has moved | NetEnroll</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE.url}${to.split('#')[0]}"><meta http-equiv="refresh" content="0;url=${to}"></head><body><p>This page has moved. <a href="${to}">Go to the new page</a>.</p></body></html>
+`);
+  const map = [...pages.map((p) => p.path), ...SERVICES.map((s) => s.href), ...LEGAL.map((l) => l.href)];
+  put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${map.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
-const listed = pages.filter((p) => !p.noindex).map((p) => p.path).concat(LIVE_ONLY);
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
-console.log(`built ${pages.length} pages -> ${out}`);

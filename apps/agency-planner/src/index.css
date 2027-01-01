@@ -2,31 +2,31 @@
 
 /* NetEnroll light theme. Green means money: profit and sale value are emerald, buttons are NetEnroll green.
    The two product lines are cool blues: Final Expense indigo, Medicare sky. Keep in sync with C in Charts.tsx. */
-@font-face{font-family:"Schibsted Grotesk";src:url("../../../marketing/public/fonts/SchibstedGrotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url("../../../marketing/site/public/mona-sans.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 
 @theme {
   --color-bg: #ffffff;
-  --color-canvas: #f7f2ef;
+  --color-canvas: #f4f8fa;
   --color-surface: #ffffff;
-  --color-surface2: #f3edf9;
-  --color-line: #e7e0e8;
-  --color-ink: #1a141f;
-  --color-sub: #443b4c;
-  --color-muted: #6a6172;
-  --color-brand: #5b2e8c; /* NetEnroll plum: buttons, sliders and focus */
-  --color-fe: #4f46e5;
-  --color-md: #0ea5e9;
+  --color-surface2: #edf4f7;
+  --color-line: #d5e1e8;
+  --color-ink: #0f1f2e;
+  --color-sub: #2b4257;
+  --color-muted: #475d6e;
+  --color-brand: #a6481f; /* NetEnroll rust: buttons, sliders and focus */
+  --color-fe: #0e7490;
+  --color-md: #1d93b3;
   --color-net: #059669;
   --color-netink: #047857; /* net green for small text on tinted backgrounds */
-  --color-gold: #d3a552;
+  --color-gold: #d97343;
   --color-cost: #b42318;
-  --font-sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-display: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 html, body, #root { height: 100%; margin: 0; overflow: hidden; }
 body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-.tnum, table, input { font-variant-numeric: tabular-nums; }
+.tnum, table, input { font-variant-numeric: normal; }
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
 
@@ -34,33 +34,33 @@ input[type="number"] { -moz-appearance: textfield; }
 input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
 input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; height: 18px; }
-input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), #e1e6e2 var(--fill)); }
-input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), #e1e6e2 var(--fill)); }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), #d5e1e8 var(--fill)); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), #d5e1e8 var(--fill)); }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px var(--accent), 0 1px 3px rgba(15,23,42,.2); }
 input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 1.5px solid var(--accent); border-radius: 50%; background: #fff; }
 .recharts-wrapper *:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 
 /* Income goal view */
-.goal-grad { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); -webkit-background-clip: text; background-clip: text; color: transparent; caret-color: #5b2e8c; }
-.goal-input:focus-within { box-shadow: 0 0 0 2px #5b2e8c; }
-.goal-tab { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); }
+.goal-grad { background: linear-gradient(90deg, #a6481f, #0e7490); -webkit-background-clip: text; background-clip: text; color: transparent; caret-color: #a6481f; }
+.goal-input:focus-within { box-shadow: 0 0 0 2px #a6481f; }
+.goal-tab { background: linear-gradient(90deg, #a6481f, #0e7490); }
 .goal-dot { animation: goal-pop .35s ease-out both; }
 @keyframes goal-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .goal-me { background-image: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%) !important; background-size: 200% 100%; animation: goal-shine 2.8s linear infinite; }
 @keyframes goal-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 .goal-steps { counter-reset: s; }
 .goal-steps li { counter-increment: s; position: relative; padding-left: 34px; }
-.goal-steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #5b2e8c, #8c6bb5); }
+.goal-steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #a6481f, #0e7490); }
 /* Exit value view */
-.exit-grad { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.exit-tab { background: linear-gradient(90deg, #5b2e8c, #8c6bb5); }
-.scroll-y { scrollbar-width: thin; scrollbar-color: #cbd1cc transparent; }
+.exit-grad { background: linear-gradient(90deg, #a6481f, #0e7490); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.exit-tab { background: linear-gradient(90deg, #a6481f, #0e7490); }
+.scroll-y { scrollbar-width: thin; scrollbar-color: #b9cbd7 transparent; }
 .scroll-y::-webkit-scrollbar { display: block; width: 6px; }
-.scroll-y::-webkit-scrollbar-thumb { background: #cbd1cc; border-radius: 3px; }
+.scroll-y::-webkit-scrollbar-thumb { background: #b9cbd7; border-radius: 3px; }
 /* Intro slider on the dark hero */
-.intro-range::-webkit-slider-runnable-track { background: linear-gradient(to right, #34d399 var(--fill), rgba(255,255,255,.15) var(--fill)) !important; height: 6px !important; border-radius: 3px; }
-.intro-range::-moz-range-track { background: linear-gradient(to right, #34d399 var(--fill), rgba(255,255,255,.15) var(--fill)) !important; height: 6px !important; border-radius: 3px; }
+.intro-range::-webkit-slider-runnable-track { background: linear-gradient(to right, #4fb6d0 var(--fill), rgba(255,255,255,.15) var(--fill)) !important; height: 6px !important; border-radius: 3px; }
+.intro-range::-moz-range-track { background: linear-gradient(to right, #4fb6d0 var(--fill), rgba(255,255,255,.15) var(--fill)) !important; height: 6px !important; border-radius: 3px; }
 .intro-range::-webkit-slider-thumb { width: 24px !important; height: 24px !important; margin-top: -9px !important; box-shadow: 0 0 0 4px rgba(52,211,153,.35) !important; }
 .intro-range::-moz-range-thumb { width: 22px !important; height: 22px !important; border: 0 !important; box-shadow: 0 0 0 4px rgba(52,211,153,.35); }
 /* Intro cards */
