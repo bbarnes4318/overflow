@@ -15,3 +15,21 @@ for(const button of views)button.addEventListener('click',()=>{
  for(const b of views)b.setAttribute('aria-pressed',String(b===button));
  for(const panel of document.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==button.dataset.view;
 });
+
+
+// A comparison of two fictional quote states, not a live insurance calculator.
+for (const comparison of document.querySelectorAll('.ne-quote-comparison')) {
+ const controls=comparison.querySelector('.quote-view-control');
+ const feedback=comparison.querySelector('.quote-feedback');
+ const buttons=[...comparison.querySelectorAll('[data-quote-state]')];
+ if(!controls||!feedback||!buttons.length)continue;
+ controls.hidden=false;feedback.hidden=false;
+ const descriptions={initial:'Carrier A is the lowest-priced option in the initial example.',updated:'The updated comparison moves Carrier B to the first position and flags Carrier A for review.'};
+ function select(state){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.quoteState===state));
+  for(const panel of comparison.querySelectorAll('[data-quote-panel]'))panel.classList.toggle('quote-selected',panel.dataset.quotePanel===state);
+  feedback.textContent=descriptions[state];
+ }
+ for(const b of buttons)b.addEventListener('click',()=>select(b.dataset.quoteState));
+ select('initial');
+}
