@@ -1,5 +1,5 @@
 // Small pieces every page shares.
-import { seal } from './engrave.mjs';
+import { own, seal } from './engrave.mjs';
 import { SITE, product } from './facts.mjs';
 import data from './data.mjs';
 export { seal, data };
@@ -16,6 +16,6 @@ export const wave = (from = 0, to = 200, h = 40, step = 4) => {
 };
 /* Two products that pick up where this one stops. */
 export const next = (h, list) => `<section class="next"><div class="w"><h2>${h}</h2><ul>${map(list, ([slug, why]) => { const p = product(slug); return `<li><a href="${p.href}"><b>${p.name}</b><span>${why}</span></a></li>`; })}</ul></div></section>`;
-export const ask = (h, p, slug = '', label = 'Request a demo') => `<section class="ask dk">${seal()}<div class="w"><h2>${h}</h2><div><p class="lead">${p}</p><p class="acts">${demo(slug, label)}<button class="btn line" type="button" data-film>Watch the film</button><a class="tel" href="${SITE.phoneHref}">${SITE.phone}</a></p></div></div></section>`;
+export const ask = (h, p, slug = '', label = 'Request a demo') => `<section class="ask dk"><div class="w"><div><h2>${h}</h2><p class="lead">${p}</p><p class="acts">${demo(slug, label)}<button class="btn line" type="button" data-film>Watch the film</button><a class="tel" href="${SITE.phoneHref}">${SITE.phone}</a></p></div>${own(slug || h)}</div></section>`;
 export const faq = (list) => `<section class="faq" id="faq"><div class="w"><h2>Before you ask</h2><div>${map(list, ([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)}</div></div></section>`;
 export const note = (t) => `<p class="note">${t}</p>`;

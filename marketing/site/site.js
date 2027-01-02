@@ -86,4 +86,16 @@
     const show = (b, quick) => { clearInterval(tm); $$('button', stu).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const s = b.dataset.ask; $$('[data-out]', stu).forEach((o) => { o.hidden = o.dataset.out !== b.dataset.to; o.classList.remove('in'); }); const out = $(`[data-out="${b.dataset.to}"]`, stu); if (quick || calm) { type.textContent = s; out.classList.add('in'); return; } let n = 0; tm = setInterval(() => { type.textContent = s.slice(0, ++n); if (n >= s.length) { clearInterval(tm); out.classList.add('in'); } }, 22); };
     $$('button', stu).forEach((b) => b.addEventListener('click', () => show(b))); show($('button', stu), true);
   }
+
+  /* The Handshake, played on its own waveform */
+  const pl = $('[data-player]');
+  if (pl) {
+    const a = $('audio', pl), b = $('button', pl), w = $('.hs-w', pl), t = $('b', pl), len = 33.65;
+    b.addEventListener('click', () => a.paused ? a.play().catch(() => { t.textContent = 'Didn’t load.'; }) : a.pause());
+    for (const e of ['play', 'pause', 'ended']) a.addEventListener(e, () => { const on = !a.paused && !a.ended; pl.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Pause' : 'Play the whole introduction'); });
+    a.addEventListener('timeupdate', () => { w.style.setProperty('--p', a.currentTime / len * 100 + '%'); t.textContent = '0:' + String(Math.floor(a.currentTime)).padStart(2, '0'); });
+    w.addEventListener('click', (e) => { const r = w.getBoundingClientRect(), to = (e.clientX - r.left) / r.width * len; const go = () => { a.currentTime = to; }; a.readyState ? go() : a.addEventListener('loadedmetadata', go, { once: true }); a.play().catch(() => {}); });
+  }
+  const nm = $('[data-names]');
+  if (nm) { nm.addEventListener('submit', (e) => e.preventDefault()); nm.addEventListener('input', (e) => { const k = e.target.name; if (k) $$(`[data-n="${k}"]`).forEach((x) => { x.textContent = e.target.value.trim() || (k === 'agency' ? 'your agency' : 'your agent'); }); }); }
 }

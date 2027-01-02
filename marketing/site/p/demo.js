@@ -26,13 +26,20 @@
     const bad = (k, v) => !v || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (k === 'phone' && v.replace(/\D/g, '').length < 10);
     const show = (k, on) => { const e = by('e-' + k); e.hidden = !on; e.textContent = on ? ask[k] : ''; f.querySelectorAll(`[name="${k}"]`).forEach((x) => x.setAttribute('aria-invalid', String(on))); };
     const check = (k) => { const on = bad(k, String(new FormData(f).get(k) || '').trim()); show(k, on); return !on; };
+    /* Two short steps. Without this script the form is simply one page. */
+    const first = ['name', 'agency', 'email', 'phone', 'when'], next = f.querySelector('[data-next]'), back = f.querySelector('[data-back]');
+    const go = (n) => { f.classList.remove('step1', 'step2'); f.classList.add('step' + n); };
+    next.hidden = back.hidden = false; go(1);
+    const ahead = () => { const no = first.filter((k) => !check(k)); if (no.length) return f.querySelector(`[name="${no[0]}"]`).focus(); go(2); f.querySelector('[name=agents]').focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); };
+    next.addEventListener('click', ahead); back.addEventListener('click', () => go(1));
     /* On input, not change: a message that clears as the field loses focus moves the
        button out from under the click that is about to land on it. */
     f.addEventListener('input', (e) => { if (ask[e.target.name] && !by('e-' + e.target.name).hidden) check(e.target.name); });
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); by('f-fail').hidden = true;
+      if (f.classList.contains('step1')) return ahead();
       const wrong = Object.keys(ask).filter((k) => !check(k));
-      if (wrong.length) { f.querySelector(`[name="${wrong[0]}"]`).focus(); return; }
+      if (wrong.length) { if (first.includes(wrong[0])) go(1); f.querySelector(`[name="${wrong[0]}"]`).focus(); return; }
       btn.disabled = true; btn.textContent = 'Sending';
       const fail = (why) => { by('f-why').textContent = why; by('f-fail').hidden = false; };
       try {
