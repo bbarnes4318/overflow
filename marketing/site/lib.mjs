@@ -36,3 +36,7 @@ export const note = (t) => `<p class="note">${t}</p>`;
 
 /* A real customer. Add a result or a quote here only when they have given one. */
 export const client = (c = '') => c ? `<p class="client ${c}"><b>Senior Solutions Insurance</b> in Denver, Colorado is a NetEnroll customer.</p>` : `<section class="client"><div class="w"><p>NetEnroll customer</p><p><b>Senior Solutions Insurance</b></p><p>Denver, Colorado</p></div></section>`;
+
+/* The second, smaller step beside each product's demo button. */
+const ALSO = { 'producer-desk': ['/products/quote/', 'Try a quote'], command: ['#step-in', 'Try whisper and barge'], connect: ['/handshake/', 'Hear a call answered'], crm: ['#follow-up', 'See a follow-up run'], 'policy-center': ['#lapse', 'See what a lapse costs'], production: ['/agency-planner/', 'Plan your numbers'], commissions: ['#statement', 'Check a statement'], recruit: ['/aca-agent-recruiting', 'Have us recruit for you'], studio: ['#try', 'Try it'], 'call-quality': ['/insurance-calls', 'See our TV calls'], owners: ['/agency-planner/', 'Plan your numbers'] };
+export const also = (k) => ALSO[k] ? `<a class="btn line" href="${ALSO[k][0]}">${ALSO[k][1]}</a>` : '<button class="btn line" type="button" data-film>Watch the film</button>';
