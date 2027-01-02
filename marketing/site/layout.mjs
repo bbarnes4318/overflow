@@ -4,7 +4,7 @@ const item = (x) => `<li><a href="${x.href}"><b>${x.name}</b><span>${x.does}</sp
 const plain = (x) => `<li><a href="${x.href}">${x.name}</a></li>`;
 const chev = '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const menu = (id, name, body) => `<li class="nx-has nx-has-${id}"><button type="button" aria-expanded="false" aria-controls="nx-${id}">${name}${chev}</button><div class="nx-panel nx-panel-${id}" id="nx-${id}">${body}</div></li>`;
-const LW = 272;
+const LW = 256;
 
 export const header = (dark = false) => `<header class="nx-header${dark ? ' nx-dark' : ''}" data-nx-header>
 <div class="nx-bar">
@@ -38,7 +38,7 @@ export const footer = () => `<footer class="nx-footer">
 
 export const headLinks = `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/chrome.css">`;
 
 export function page(p) {
@@ -56,7 +56,7 @@ export function page(p) {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="${p.dark ? '#03201A' : '#F1F2EC'}">
+<meta name="theme-color" content="${p.dark ? '#070A26' : '#F6F7FC'}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NetEnroll">
 <meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${SITE.url}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

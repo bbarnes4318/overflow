@@ -64,8 +64,8 @@ function Team({ n, color }: { n: number; color: string }) {
 function PerPolicy({ l, color }: { l: LineRecipe; color: string }) {
   const p = l.perPolicy;
   const parts: [string, number, string][] = [
-    ['Agent', p.payout, '#2c3f37'], ['Applications', p.calls, '#62746b'], ['Chargebacks', p.chargeback, '#93a298'],
-    ['Retention', p.retention, '#c8d0c5'], ['Net', Math.max(0, p.net), C.net],
+    ['Agent', p.payout, '#334155'], ['Applications', p.calls, '#64748b'], ['Chargebacks', p.chargeback, '#94a3b8'],
+    ['Retention', p.retention, '#cbd5e1'], ['Net', Math.max(0, p.net), C.net],
   ];
   const total = parts.reduce((a, [, v]) => a + v, 0) || 1;
   return (
@@ -139,13 +139,13 @@ export function Goal({ inputs, names, goal, setGoal }: { inputs: Inputs; names: 
   const payoutOf = (k: number) => r.companyNet * inputs[SPLIT_KEYS[k]] * (1 - inputs.holdback);
   const partnersTotal = partners.reduce((a, _, k) => a + payoutOf(k), 0);
   const flow: [string, number, string, boolean?][] = [
-    ['Agent payouts', fe.payouts + md.payouts * mdAvg, '#2c3f37'],
-    ['Applications', fe.callCost + md.callCost * mdAvg, '#4a5b53'],
-    ['Chargebacks', fe.chargebacks + md.chargebacks * mdAvg, '#62746b'],
-    ['Retention', fe.retention + md.retention * mdAvg, '#93a298'],
-    ...(inputs.holdback > 0 ? [['Holdback', r.companyNet * inputs.holdback, '#62746b'] as [string, number, string]] : []),
-    ...partners.map((n, k): [string, number, string, boolean] => [n, payoutOf(k), k === me ? C.brand : '#0b5a47', k === me]),
-    ...(Math.abs(partnersTotal + r.companyNet * inputs.holdback - r.companyNet) > 1 ? [['Unallocated', Math.max(0, r.companyNet - partnersTotal - r.companyNet * inputs.holdback), '#b4bfb2'] as [string, number, string]] : []),
+    ['Agent payouts', fe.payouts + md.payouts * mdAvg, '#334155'],
+    ['Applications', fe.callCost + md.callCost * mdAvg, '#475569'],
+    ['Chargebacks', fe.chargebacks + md.chargebacks * mdAvg, '#64748b'],
+    ['Retention', fe.retention + md.retention * mdAvg, '#94a3b8'],
+    ...(inputs.holdback > 0 ? [['Holdback', r.companyNet * inputs.holdback, '#64748b'] as [string, number, string]] : []),
+    ...partners.map((n, k): [string, number, string, boolean] => [n, payoutOf(k), k === me ? C.brand : '#2b3bff', k === me]),
+    ...(Math.abs(partnersTotal + r.companyNet * inputs.holdback - r.companyNet) > 1 ? [['Unallocated', Math.max(0, r.companyNet - partnersTotal - r.companyNet * inputs.holdback), '#bfc4df'] as [string, number, string]] : []),
   ];
   const flowTotal = flow.reduce((a, [, v]) => a + v, 0) || 1;
 

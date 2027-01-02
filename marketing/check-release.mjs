@@ -14,7 +14,7 @@ const exists = (f) => existsSync(join(dist, f)) && statSync(join(dist, f)).isFil
 const walk = (d, p = '') => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name), p + e.name + '/') : [p + e.name]);
 
 const retained = ['aca-agent-recruiting.html', 'a2p-registration.html', 'licensing-value.html', 'terms.html', 'privacy.html', 'tcpa-compliance.html'];
-for (const f of ['index.html', 'demo.html', 'insurance-calls.html', ...retained, 'agency-planner/index.html', 'cpa-model.html', 'licensing-fees.json', 'site.js', 'site.css', 'legal.css', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'assets/site.css', 'assets/site.js', 'assets/chrome.css', 'assets/chrome.js', 'assets/demo.js', 'assets/mona-sans.woff2', 'assets/og.jpg', 'assets/media/handshake.mp3', 'assets/media/morgan-coaching.mp4', 'assets/media/netenroll-film.mp4']) assert.ok(exists(f), 'missing ' + f);
+for (const f of ['index.html', 'demo.html', 'insurance-calls.html', ...retained, 'agency-planner/index.html', 'cpa-model.html', 'licensing-fees.json', 'site.js', 'site.css', 'legal.css', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'assets/site.css', 'assets/site.js', 'assets/chrome.css', 'assets/chrome.js', 'assets/demo.js', 'assets/inter-tight.woff2', 'assets/og.jpg', 'assets/media/handshake.mp3', 'assets/media/morgan-coaching.mp4', 'assets/media/netenroll-film.mp4']) assert.ok(exists(f), 'missing ' + f);
 
 const titles = new Set(), descriptions = new Set();
 for (const { file, path } of sitePages) {

@@ -21,9 +21,9 @@
       vec3 p=mix(w,q,smoothstep(u0-.075,u0+.075,u));
       float ca=cos(tilt.x),sa=sin(tilt.x),cb=cos(tilt.y),sb=sin(tilt.y); p=vec3(p.x*ca+p.z*sa,p.y,-p.x*sa+p.z*ca); p=vec3(p.x,p.y*cb-p.z*sb,p.y*sb+p.z*cb);
       float z=1./(1.+p.z*.22); gl_Position=vec4(c+p.xy*z*sc,0.,1.);
-      vec3 gold=vec3(.90,.72,.44),pap=vec3(.90,.95,.90),mint=vec3(.42,.72,.60);
+      vec3 gold=vec3(1.,.66,.50),pap=vec3(.80,.84,1.),mint=vec3(.30,.37,1.);
       vec3 k=b<1.?mix(mint,pap,.35+.5*e):b<2.?gold:mix(mint,pap,.7); k=mix(gold,k,smoothstep(u0-.03,u0+.1,u));
-      float al=(u<u0?.25+.45*s*s:.62)*smoothstep(0.,.1,s)*(1.-.0*v); al*=.62+.5*clamp(p.z*-1.5+.5,0.,1.); al*=mix(1.,.8,nar); float run=fract(t*.07); float hit=smoothstep(.03,0.,abs(u*1.0-run*1.15)); k=mix(k,vec3(1.,.93,.78),hit); al+=hit*.35; col=vec4(k*al,al); }`;
+      float al=(u<u0?.25+.45*s*s:.62)*smoothstep(0.,.1,s)*(1.-.0*v); al*=.62+.5*clamp(p.z*-1.5+.5,0.,1.); al*=mix(1.,.8,nar); float run=fract(t*.07); float hit=smoothstep(.03,0.,abs(u*1.0-run*1.15)); k=mix(k,vec3(1.,.90,.84),hit); al+=hit*.35; col=vec4(k*al,al); }`;
     const fs = `#version 300 es
     precision highp float; in vec4 col; out vec4 o; void main(){o=col;}`;
     const sh = (ty, s) => { const x = gl.createShader(ty); gl.shaderSource(x, s); gl.compileShader(x); return x; }, pr = gl.createProgram();

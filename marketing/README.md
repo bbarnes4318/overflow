@@ -9,16 +9,21 @@ and JavaScript, with no framework.
 | `site/p/*.mjs` | the pages, one file per family: words, pictures and the styles only they use |
 | `site/p/home.js`, `site/p/demo.js` | the opening artwork and call playback; the demo form |
 | `site/lib.mjs`, `site/engrave.mjs` | small shared pieces; the engraved seal and edge |
+| `site/ui.mjs` | the designed product pictures |
 | `site/data.mjs` | the example call, coaching clip and quote prices |
 | `site/site.css.mjs`, `site/site.js` | shared styles and behaviour |
 | `site/chrome.css`, `site/chrome.js` | header, menu and footer, shared with every page |
 | `site/media` | call recording, coaching clip, film, carrier logos |
 
-Brand: the engraving. A recorded call's sound wave winds into the linework used on
-banknotes and policies. Emerald `#0B5A47` on porcelain `#F1F2EC`, dark field
-`#03201A`, gold `#DDB775` for the voice and the money, red `#D43E1A` for the next
-action and for what needs attention. Red is never decoration. Type: Mona Sans
-throughout (SIL Open Font License, included). The living room is an original render.
+Brand: Cobalt Ember. Cobalt `#2B3BFF` is the brand and the button on light, ember
+`#FFB48F` is the button on dark and marks what needs attention, `#070A26` is the
+dark field. Ember is never text on a light ground. Type: Inter Tight for headlines,
+Inter for the rest (SIL Open Font License, included). A recorded call's sound wave
+winds into the opening artwork. The living room, the desk and the sales floor are
+original renders.
+
+The product pictures in `site/ui.mjs` are designed, with example data. They show
+what NetEnroll does. They are not captures of the app.
 
 `build-release.mjs` also brings in the pages that keep their own content: agent
 recruiting, A2P registration, the state license tool, the agency planner and the
