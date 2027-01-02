@@ -21,18 +21,17 @@ const rail = (on) => `<div class="rail" aria-hidden="true"><img src="/assets/fav
 const win = (on, cls, attr, inner) => `<div class="win ${cls}" ${attr}>${rail(on)}${inner}</div>`;
 const av = (t, c = '') => `<span class="av ${c}" aria-hidden="true">${t}</span>`;
 
-/* 1. A live call. The recording runs the screen: words, checks and hand-off. */
-export const call = () => {
+/* 1. The opening. One headline, one line of voice, one call to play. The silk
+   behind the card moves with the recording; the card follows who is speaking. */
+export const opening = ({ h, p, product, film: f }) => {
   const L = data.call.lines, d = data.call.dur;
-  const done = [[6.4, 'Calling about final expense coverage'], [10.2, 'Doesn’t want her kids stuck with the bill'], [18.66, 'Has 15 minutes for an application'], [20.1, 'Marcus is licensed in Florida and free'], [29.1, 'Introduced by name']];
-  return win('live', 'live call', 'id="call" role="group" aria-label="Example call"', `<div class="w-main">
-<div class="w-head">${av('DH', 'them')}<div><b>Dorothy Henson</b><span>Final expense, Florida</span></div><p class="chip on">Alex is on the call</p></div>
-<ol class="say" tabindex="0" aria-label="What was said">${L.map((l, i) => `<li class="${l.who === 'Dorothy' ? 'them' : 'us'}" data-i="${i}"><b>${l.who}</b><p>${l.say}</p></li>`).join('')}</ol>
-<div class="player"><button class="call-play" type="button" aria-label="Play the example call">${play}</button><div class="call-wave"><p class="call-hint">Hear our AI win the call</p><canvas></canvas><input type="range" min="0" max="${d}" step="0.1" value="0" aria-label="Position in the call"></div><p class="call-clock"><span>0:00</span> / ${clock(d)}</p></div>
-<audio src="/assets/media/handshake.mp3" preload="none"></audio></div>
-<div class="w-side"><h3>What Alex has done</h3><ol class="checks">${done.map(([t, s]) => `<li data-at="${t}">${icon('tick')}<span>${s}</span></li>`).join('')}</ol>
-<div class="to" data-at="20.1"><p>Going to</p><div>${av('MB', 'us')}<div><b>Marcus Bell</b><span>Final expense specialist</span></div><em><i>Ready</i><i>On the line</i></em></div></div></div>
-${json('call-data', data.call)}`);
+  return `<section class="hero"><canvas class="silk" aria-hidden="true"></canvas><div class="wrap"><div class="hero-copy"><h1>${h}</h1><p class="lead">${p}</p><p class="acts"><a class="btn big" href="/demo${product ? '?product=' + product : ''}">Request a demo</a>${f ? '<button class="btn ghost big" type="button" data-film>Watch the film</button>' : ''}</p></div>
+<div class="call" id="call" role="group" aria-label="Example call"><ol class="c-path"><li class="in">${av('DH', 'them')}<b>Dorothy</b><span>Caller</span></li><li class="in">${av(icon('wave'), 'alex')}<b>Alex</b><span>Your AI</span></li><li data-at="20.1">${av('MB', 'us')}<b>Marcus</b><span>Your agent</span></li></ol>
+<div class="c-now"><p class="c-who">Alex</p><p class="c-line">“${L[5].say}”</p></div>
+<div class="c-bar"><button class="call-play" type="button" aria-label="Play the example call">${play}</button><div><p class="c-hint">Listen to an example call</p><div class="call-wave"><canvas></canvas><input type="range" min="0" max="${d}" step="0.1" value="0" aria-label="Position in the call"></div></div><p class="call-clock"><span>0:00</span></p></div>
+<audio src="/assets/media/handshake.mp3" preload="none"></audio>
+<details class="c-read"><summary>Read the call</summary><dl>${L.map((l) => `<div><dt>${l.who}</dt><dd>${l.say}</dd></div>`).join('')}</dl></details>
+${json('call-data', data.call)}</div></div></section>`;
 };
 
 /* 2. The Handshake: one line, three stops. */
@@ -104,7 +103,6 @@ export const brands = (o) => duo(o, `<div class="brands" data-brands><div class=
 /* 10. Objections, as the agent sees them. */
 export const objections = ({ h, p }) => scene('paper', `<div class="head"><h2>${h}</h2><p class="lead">${p}</p></div><ul class="pairs">${[['It costs too much.', 'What would feel comfortable each month? Let’s see what that covers.'], ['I already have something through work.', 'Good, keep it. What happens to it when you stop working?'], ['I need to talk to my daughter first.', 'She’ll want to hear this too. Can we get her on the phone now?']].map(([a, b]) => `<li><p class="bub them"><b>Customer</b>“${a}”</p><p class="bub us"><b>Your agent</b>“${b}”</p></li>`).join('')}</ul>`);
 
-export const film = () => scene('film', `<div class="head"><h2>See the whole thing in two minutes</h2><p class="lead">The call, the quote, the application, the refunds and the coaching, start to finish.</p></div><div class="film-box"><video src="/assets/media/netenroll-film.mp4" poster="/assets/media/film-poster.jpg" preload="none" playsinline width="1920" height="1080" aria-label="NetEnroll film"></video><button type="button" class="film-play"><span>${play}</span>Watch the film</button></div>`, 'film');
-
-export const ask = (h, p, product = '') => `<section class="ask"><div class="wrap"><div><h2>${h}</h2><p class="lead">${p}</p></div><p class="acts"><a class="btn ember" href="/demo${product ? '?product=' + product : ''}">Request a demo</a><a class="btn line" href="tel:+19045128487">Call 904-512-8487</a></p></div></section>`;
+/* The close. Same silk as the opening, on navy. */
+export const ask = (h, p, product = '') => `<section class="ask"><div class="wrap"><h2>${h}</h2><p class="lead">${p}</p><p class="acts"><a class="btn ember big" href="/demo${product ? '?product=' + product : ''}">Request a demo</a><button class="btn line big" type="button" data-film>Watch the film</button></p><p class="tel">Or call <a href="tel:+19045128487">904-512-8487</a></p></div></section>`;
 export const faq = (list, id = '') => scene('faqs', `<h2>Questions agencies ask</h2><div class="faq">${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`, id);

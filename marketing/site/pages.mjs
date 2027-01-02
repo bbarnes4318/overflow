@@ -1,51 +1,51 @@
 import { SITE } from './facts.mjs';
-import { call, steps, assist, quoter, wall, strip, ledger, morgan, calc, floor, brands, film, ask, faq, objections, scene, icon } from './modules.mjs';
+import { opening, steps, assist, quoter, wall, strip, ledger, morgan, calc, floor, brands, ask, faq, objections, scene, icon } from './modules.mjs';
 
 /* Everything the platform does, in the order an agency meets it. */
 export const FEATURES = [
-  { id: 'calls', icon: 'call', name: 'Win the call', lead: 'Calls get answered, qualified and sent to the right agent.', list: [
+  { id: 'calls', icon: 'call', name: 'Inbound calls', lead: 'Calls get answered, qualified and sent to the right agent.', list: [
     ['The Handshake', 'Our AI qualifies the caller, gets a yes and introduces your licensed agent.', '/handshake/'],
     ['Final Expense calls', 'People who saw a television ad and called about coverage.', '/insurance-calls'],
     ['Call routing', 'Calls go to an agent who is licensed in the caller’s state, signed in and free.'],
     ['Live floor', 'See who is talking, who is ready and who is away. Listen in on any call.'],
     ['Missed calls', 'Calls nobody could take go on a callback list with everything you need to return them.'],
     ['AI voice agents', 'Answer, qualify and pass calls to your team, day or night.']] },
-  { id: 'phones', icon: 'chat', name: 'Phones and texting', lead: 'Your phone system is part of the same screen.', list: [
+  { id: 'phones', icon: 'chat', name: 'Phones and texting', lead: 'Your whole phone system, on the same screen.', list: [
     ['Business phone', 'Make and take calls in the browser, with your own numbers and caller ID.'],
     ['Power dialer', 'Work a list without dialing by hand.'],
     ['Texting', 'Send and read texts next to the customer’s record.'],
     ['Voicemail', 'Greetings and messages for each agent and each shared number.'],
     ['Call menus and shared numbers', 'Send callers to the right team when they ring your main line.'],
     ['Do not call lists', 'Keep blocked numbers off your dialer.']] },
-  { id: 'close', icon: 'close', name: 'Close the sale', lead: 'Everything an agent needs while the customer is on the line.', list: [
+  { id: 'close', icon: 'close', name: 'Sales tools', lead: 'Everything an agent needs while the customer is on the line.', list: [
     ['Agent Assist', 'The form fills in from the conversation, and answers to objections appear on screen.', '/agent-assist/'],
     ['Quoting', 'Carriers and prices side by side, matched to the customer’s health.', '/quoting/'],
     ['Sales playbook', 'Your scripts and answers, open during the call.'],
     ['Agreements', 'Send documents and collect signatures.']] },
-  { id: 'customers', icon: 'customers', name: 'Keep the customer', lead: 'Nobody gets forgotten after the first call.', list: [
+  { id: 'customers', icon: 'customers', name: 'Customer records', lead: 'Every customer’s history, and who to call today.', list: [
     ['Customer records', 'Calls, notes, quotes and applications in one history.'],
     ['Follow-ups', 'A list of who to call today, and who is overdue.'],
     ['Automations', 'Reminders and messages that go out on their own.'],
     ['Team chat', 'Ask a manager without leaving the call.']] },
-  { id: 'applications', icon: 'file', name: 'Track the business', lead: 'Know what was written and what still needs work.', list: [
+  { id: 'applications', icon: 'file', name: 'Applications and commissions', lead: 'Know what was written and what still needs work.', list: [
     ['Applications', 'Every application, its carrier and where it stands.'],
     ['Policy center', 'What is waiting on a signature, a requirement or a decision.'],
     ['Commissions', 'What each agent has earned.'],
     ['Payroll', 'Pay your team from the same numbers.']] },
-  { id: 'people', icon: 'coach', name: 'Make agents better', lead: 'Training that happens every week, for everyone.', list: [
+  { id: 'people', icon: 'coach', name: 'Training and hiring', lead: 'Training that happens every week, for everyone.', list: [
     ['Morgan, your AI sales coach', 'Agents practice on Morgan, and Morgan coaches them.', '/coaching/'],
     ['Graded calls', 'Every recorded call gets a score and the reason for it.'],
     ['Recordings', 'Listen back, read the transcript and share the good ones.'],
     ['Sales Arena', 'Leaderboards and contests your team will want to win.'],
     ['Quotas', 'Set the goal and see who is on pace.'],
     ['Hiring', 'Move new agents from application to first call.']] },
-  { id: 'network', icon: 'network', name: 'Spend better on calls', lead: 'Know which publishers are worth your money.', list: [
+  { id: 'network', icon: 'network', name: 'Publishers and campaigns', lead: 'See which publishers send calls that qualify.', list: [
     ['Call quality', 'Get your money back on bad calls, and see which publishers are worth it.', '/call-quality/'],
     ['Campaigns', 'Set states, hours, ages and how many calls you want.'],
     ['Publishers and buyers', 'Each one gets its own sign-in, calls and statement.'],
-    ['Settlements', 'Who owes whom, call by call.'],
+    ['Settlements', 'What is owed for every call.'],
     ['Cost for each sale', 'What you spent to write every application.']] },
-  { id: 'agency', icon: 'agency', name: 'Run the agency', lead: 'One place for your people, your numbers and your name.', list: [
+  { id: 'agency', icon: 'agency', name: 'Agency management', lead: 'One place for your people, your numbers and your name.', list: [
     ['Your brand', 'Your logo, your colors and your web address.', '/solutions/networks/'],
     ['Teams and sub-agencies', 'Give each person the access their job needs.'],
     ['Reports', 'Agents, campaigns, states and carriers, ready to export.'],
@@ -53,19 +53,18 @@ export const FEATURES = [
 ];
 const index = () => `<ul class="bento">${FEATURES.map((g) => `<li>${icon(g.icon)}<h3><a href="/platform/#${g.id}">${g.name}</a></h3><p>${g.lead}</p></li>`).join('')}</ul>`;
 
-const home = { path: '/', title: 'NetEnroll | AI that wins the call for your insurance agents', cls: 'home',
+const home = { path: '/', title: 'NetEnroll | Write more policies from the calls you already buy', cls: 'home',
   description: 'NetEnroll’s AI answers and qualifies the caller, then introduces your licensed agent. Agent Assist, quoting, call quality and sales coaching in one insurance platform.',
-  body: `<section class="hero"><div class="wrap"><div class="hero-row"><h1><span>Our AI wins the first 30 seconds.</span> <span>Your agent closes the sale.</span></h1><div><p class="lead">It answers the call, qualifies the caller and introduces your licensed agent by name. Then NetEnroll helps your agent quote, apply and sell more every week.</p><p class="acts"><a class="btn" href="/demo">Request a demo</a><button class="btn ghost" type="button" data-film>Watch the film</button></p></div></div>${call()}</div></section>
+  body: `${opening({ h: 'Write more policies from the calls you already buy', p: 'NetEnroll’s AI qualifies every caller before your agent picks up, coaches your team to close more, and finds the bad calls you can get refunded for.', film: true })}
 ${strip()}
-${steps({ id: 'handshake', h: 'We call it The Handshake', p: 'Agents lose calls in the opening. They rush it, they fumble it, or they spend it finding out the caller was never a fit. So we took the opening off their hands.', link: ['/handshake/', 'How The Handshake works'] })}
-${assist({ id: 'assist', h: 'Your agent talks. The form fills itself in.', p: 'Agent Assist listens to the call, writes down what the customer says and puts the right answer on screen when they hesitate.', pts: [['file', 'The form fills in', 'Names, dates, health and beneficiaries go in the right boxes.'], ['help', 'Objections get an answer', 'The answers come from your own sales playbook.'], ['quote', 'The quote starts itself', 'Age, state and health carry over to quoting.']], link: ['/agent-assist/', 'More about Agent Assist'] })}
-${quoter({ id: 'quote', on: 'paper', h: 'The quote changes with her health', p: 'Add a condition and watch the carriers move. Your agent sees who will cover her, from which day and for how much, so the first application is the right one.', pts: [['heart', 'Every condition counts', 'Checked against each carrier’s own rules.'], ['pill', 'So does every medication', 'NetEnroll asks what it’s for, because the carrier will.'], ['cal', 'Waiting periods are plain', 'Your agent sees them before recommending a plan.']], link: ['/quoting/', 'More about quoting'] })}
-${ledger({ id: 'quality', h: 'Stop paying for bad calls', p: 'We check every call from your publishers against your qualification criteria and find the ones that don’t meet it, so you can get refunded. Then you spend that money on calls that sell.', pts: [['search', 'Every call is checked', 'Length, state, age, duplicates and hours.'], ['refund', 'You get the list to send', 'The reason and the recording for each call.'], ['target', 'You know who to buy from', 'See which publishers send calls that sell.']], link: ['/call-quality/', 'More about call quality'] })}
-${morgan({ id: 'coaching', h: 'Then we make your agents better at selling', p: 'Morgan, your AI sales coach, shows your agent the sale they missed, tells them what to ask instead, then plays the customer until they get it right.', link: ['/coaching/', 'More about coaching'] })}
-${calc({ id: 'worth', h: 'What is a better close rate worth to you?', p: 'Put in your own numbers. You already paid for these calls.' })}
-${scene('paper', `<div class="head"><h2>Run your whole agency from one place</h2><div><p class="lead">The phones, the quotes, the customers, the team and the money are in the same system, so nothing has to be typed twice.</p><p class="go"><a href="/platform/">See what each one does</a></p></div></div>${index()}`, 'everything')}
-${film()}
-${ask('Hear it on a call like yours', 'Tell us how many agents you have and where your calls come from. We’ll show you The Handshake with your own agency’s name in it.')}` };
+${steps({ id: 'handshake', h: 'Every agent starts with a qualified customer', p: 'Our AI answers the call, confirms the caller is a fit, gets a yes and introduces your licensed agent by name. We call it The Handshake.', link: ['/handshake/', 'See how The Handshake works'] })}
+${assist({ id: 'assist', h: 'Your agents sell. NetEnroll does the paperwork.', p: 'Agent Assist fills in the application from the conversation and shows your agent the right answer when a customer objects.', pts: [['file', 'Applications fill in automatically', 'Names, dates, health and beneficiaries, from the call.'], ['help', 'Answers to objections on screen', 'Written by you, in your own sales playbook.'], ['quote', 'Quotes start without retyping', 'Age, state and health carry straight over.']], link: ['/agent-assist/', 'More about Agent Assist'] })}
+${quoter({ id: 'quote', on: 'paper', h: 'Choose the right carrier the first time', p: 'Enter a health condition or medication and your agent sees which carriers will cover the customer, when coverage starts and what it costs.', pts: [['heart', 'Checks every condition', 'Against each carrier’s own rules.'], ['pill', 'Checks every medication', 'Including what it was prescribed for.'], ['cal', 'Shows waiting periods', 'Before your agent recommends a plan.']], link: ['/quoting/', 'More about quoting'] })}
+${ledger({ id: 'quality', h: 'Get refunded for calls that don’t qualify', p: 'We check every call from your publishers against your qualification criteria. You get the ones that fail, with the reason and the recording, so you can claim your money back.', pts: [['search', 'Checks every call', 'Length, state, age, duplicates and hours.'], ['refund', 'Builds your refund list', 'With a reason and a recording for each call.'], ['target', 'Shows which publishers to keep', 'By the share of their calls that qualify.']], link: ['/call-quality/', 'More about call quality'] })}
+${morgan({ id: 'coaching', h: 'Give every agent a sales coach', p: 'Morgan is an AI coach your agents talk to face to face. She shows them the sale they missed, tells them what to ask, then plays the customer until they get it right.', link: ['/coaching/', 'More about coaching'] })}
+${calc({ id: 'worth', h: 'See what a higher close rate is worth', p: 'Use your own numbers. These are calls you have already paid for.' })}
+${scene('paper', `<div class="head"><h2>One platform for the whole agency</h2><div><p class="lead">Calls, quotes, customers, applications, commissions and hiring in one system, with one sign-in.</p><p class="go"><a href="/platform/">See what each one does</a></p></div></div>${index()}`, 'everything')}
+${ask('See it working for your agency', 'Tell us how many agents you have and where your calls come from. We’ll show you The Handshake with your own agency’s name in it.')}` };
 
 /* The opening of a page whose product needs the full width. */
 const hero = (h, p, product, win = '') => `<section class="hero${win ? '' : ' plain'}"><div class="wrap"><div class="hero-row"><h1>${h}</h1><div><p class="lead">${p}</p><p class="acts"><a class="btn" href="/demo${product ? '?product=' + product : ''}">Request a demo</a></p></div></div>${win}</div></section>`;
@@ -73,7 +72,7 @@ const facts = (h, list, cls = '') => scene('facts ' + cls, `<h2>${h}</h2><ul cla
 
 const fHand = [['Does the caller know they are talking to AI?', 'Alex can say so at the start of the call, and some states require it. You approve the wording before Alex takes a single call.'], ['What happens if the caller doesn’t qualify?', 'The call ends politely and never reaches your agent. You still get the recording and the reason.'], ['What if nobody is free?', 'The caller goes on your callback list with everything Alex learned, or to another team you choose.'], ['Can Alex sell insurance?', 'No. Alex qualifies and introduces. Quotes, recommendations and applications are handled by your licensed agent.']];
 const handshake = { path: '/handshake/', title: 'The Handshake: AI that introduces your agent | NetEnroll', description: 'Our AI answers the call, qualifies the caller, asks for 15 minutes and introduces your licensed agent, so the first 30 seconds are already won.', faq: fHand,
-  body: `${hero('Your agent gets a proper introduction on every call', 'Our AI talks to the caller first, makes sure they are a fit, gets a yes and presents your agent the way a good receptionist presents a specialist.', 'handshake', call())}
+  body: `${opening({ h: 'Your agent gets a proper introduction on every call', p: 'Our AI talks to the caller first, makes sure they are a fit, gets a yes and presents your agent the way a good receptionist presents a specialist.', product: 'handshake' })}
 ${steps({ h: 'Three things happen before your agent says hello', p: 'It takes about 30 seconds, and it happens the same way on every call.' })}
 ${facts('What you control', [['Who counts as qualified', 'States, ages, living situation and anything else you need to know before a call is worth an agent’s time.'], ['What Alex says', 'The name of your agency, the questions, the order they come in and the words used to introduce each agent.'], ['Who gets the call', 'An agent who is licensed in that state, signed in and free. You set who comes first.'], ['What the agent sees', 'The caller’s name, age, state and answers are on screen before the introduction is over.']])}
 ${faq(fHand)}${ask('Hear it say your agency’s name', 'On the demo, we’ll show you an introduction using one of your agents and the questions you would want asked.', 'handshake')}` };
@@ -107,7 +106,7 @@ ${faq(fCoach)}${ask('Practice with Morgan yourself', 'Get on a demo and sell to 
 
 const fCalls = [['Are these web leads?', 'No. These are phone calls. Someone saw a television ad about final expense coverage and picked up the phone.'], ['Can I choose my states and hours?', 'Yes. Tell us where you are licensed, when your agents are working and how many calls you can handle.'], ['What does a call cost?', 'It depends on how many calls you want, your states and what counts as a good call. You’ll have the price and the rules in writing before you start.'], ['What if a call is bad?', 'It is checked against the rules you agreed to. Calls that break them are flagged for a refund.'], ['Can calls go to the phone system I already have?', 'Yes. Calls can go to your own numbers or straight into NetEnroll.']];
 const calls = { path: '/insurance-calls', title: 'Final Expense inbound calls from TV ads | NetEnroll', description: 'Buy inbound Final Expense calls from people who saw a television ad. Choose your states, hours and volume, with The Handshake on every call.', faq: fCalls,
-  body: `${hero('They saw the ad. They picked up the phone.', 'Final Expense calls from people who watched a television commercial and dialed in to ask about coverage. You choose the states, the hours and how many you can handle.', 'live-calls', call())}
+  body: `${opening({ h: 'Final Expense calls from people who called you first', p: 'They saw a television ad and dialed in to ask about coverage. You choose the states, the hours and how many calls you can handle.', product: 'live-calls' })}
 ${scene('dark', `<div class="head"><h2>From the living room to your agent</h2></div><ol class="track slim"><li><h3>The ad runs on TV</h3><p>A Final Expense commercial plays on streaming television.</p></li><li><h3>They call the number</h3><p>Nobody filled in a form and nobody called them first.</p></li><li><h3>Alex picks up</h3><p>Our AI qualifies the caller and gets a yes.</p></li><li><h3>Your agent is introduced</h3><p>A licensed agent who is free and covers that state takes it from there.</p></li></ol>`, 'how-it-works')}
 ${scene('facts', `<h2>You set the order</h2><ul class="cols five"><li><h3>States</h3><p>Only the ones your agents are licensed in.</p></li><li><h3>Hours</h3><p>Only when your agents are at their phones.</p></li><li><h3>Volume</h3><p>As many as your team can answer. Turn it up or down.</p></li><li><h3>What counts</h3><p>The length, age and other rules a call has to meet before you pay for it.</p></li><li><h3>Price</h3><p>Agreed in writing before the first call. <a href="/demo?product=live-calls">Ask for current pricing</a>.</p></li></ul>`, 'pricing')}
 ${faq(fCalls, 'faq')}${ask('Tell us how many calls you can take', 'Give us your states, your hours and your team size. We’ll tell you what is available now.', 'live-calls')}` };

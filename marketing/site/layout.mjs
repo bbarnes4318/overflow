@@ -1,3 +1,4 @@
+import { icon } from './icons.mjs';
 import { SITE, PRODUCTS, SOLUTIONS, SERVICES, LEGAL } from './facts.mjs';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const item = (x) => `<li><a href="${x.href}"><b>${x.name}</b><span>${x.does}</span></a></li>`;
@@ -71,6 +72,7 @@ ${header()}
 ${p.body}
 </main>
 ${footer()}
+<dialog class="film-box" id="film" aria-label="NetEnroll film"><video src="/assets/media/netenroll-film.mp4" poster="/assets/media/film-poster.jpg" preload="none" playsinline controls width="1920" height="1080"></video><p class="film-err" role="alert" hidden>The film didn’t load. Close this and try again.</p><button type="button" class="film-x" aria-label="Close the film">${icon('x')}</button></dialog>
 <script src="/assets/chrome.js" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
