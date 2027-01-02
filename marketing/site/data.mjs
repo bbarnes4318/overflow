@@ -292,38 +292,44 @@ export default {
  "coach": [
  {
   "who": "Morgan, coaching",
-  "t0": 0.15,
-  "t1": 4.25,
+  "t0": 0.05,
+  "t1": 10.73,
+  "say": "The guy says he’s already got life insurance, but he liked the commercial. Notice what you did after he answered. Nothing. The one thing the man cared about never got talked about."
+ },
+ {
+  "who": "Morgan, coaching",
+  "t0": 10.83,
+  "t1": 15.13,
   "say": "“I already have insurance” isn’t a wall. It’s a door."
  },
  {
-  "who": "Customer, played by Morgan",
-  "t0": 4.65,
-  "t1": 9.54,
-  "say": "I’ve got a policy through my old job, but honestly my wife’s the one who’s been after me about this stuff."
+  "who": "Morgan, as the customer",
+  "t0": 15.43,
+  "t1": 23.66,
+  "say": "Honestly, my wife’s the one who’s been after me about this stuff. She’s worried that if something happens to me, the policy from work won’t be there."
  },
  {
-  "who": "Your agent",
-  "t0": 9.79,
-  "t1": 12.65,
-  "say": "And what happens to her if you lose that policy?"
+  "who": "Morgan, coaching",
+  "t0": 23.68,
+  "t1": 30.86,
+  "say": "Try this. He says the work policy goes away when he stops working. Ask him what he thinks happens to his wife then."
  },
  {
-  "who": "Customer, played by Morgan",
-  "t0": 12.8,
-  "t1": 16.42,
+  "who": "Morgan, as the customer",
+  "t0": 30.96,
+  "t1": 34.78,
   "say": "I don’t know. I guess she’d have to figure it out. That’s what keeps me up, honestly."
  },
  {
   "who": "Morgan, coaching",
-  "t0": 16.62,
-  "t1": 21.26,
+  "t0": 34.83,
+  "t1": 39.67,
   "say": "Notice what just happened. He told you the real reason he is on this call."
  },
  {
   "who": "Morgan, coaching",
-  "t0": 21.41,
-  "t1": 26.41,
+  "t0": 39.67,
+  "t1": 44.87,
   "say": "You don’t have to be clever. You just have to stay one question longer than feels comfortable."
  }
 ],

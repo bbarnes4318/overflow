@@ -4,14 +4,14 @@ import data from './data.mjs';
 import { esc } from './layout.mjs';
 const json = (id, x) => `<script type="application/json" id="${id}">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`;
 const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-const logo = (c, alt) => `<img src="/assets/carriers/${c}.webp" alt="${esc(alt)}" loading="lazy">`;
+const logo = (c, alt) => `<img src="/assets/carriers/${c}.webp" alt="${esc(alt)}" loading="eager" fetchpriority="low" decoding="async">`;
 export const tick = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
 
 /* 1. The example call, drawn from its own recording. */
 export const call = () => {
   const L = data.call.lines, d = data.call.dur, at = (i) => (L[i].t0 / d * 100).toFixed(1);
-  const marks = [[0, 'Alex answers'], [5, 'Alex asks for 15 minutes'], [6, '“Yes”'], [7, 'Alex introduces Marcus']];
+  const marks = [[0, 'Alex answers'], [5, '15 minutes?'], [7, 'Introduction']];
   return `<section class="call" id="call" aria-label="Example call">
 <div class="call-say"><button class="call-play" type="button" aria-label="Play the example call">${play}</button>
 <div class="call-words"><p class="call-who">Hear The Handshake</p><p class="call-line" aria-live="off">Listen to our AI win a call and hand it to your agent.</p></div>
@@ -24,18 +24,11 @@ ${json('call-data', data.call)}</section>`;
 };
 
 /* 2. The Handshake, step by step. */
-export const steps = () => `<div class="hs" data-steps>
-<ol class="hs-steps">
-<li data-step="0"><h3>Alex answers and qualifies</h3><p>The call is picked up right away. Alex finds out why the person called, which state they live in, how old they are and whether they live at home.</p><div class="hs-in"></div></li>
-<li data-step="1"><h3>Alex gets a yes</h3><p>Before the call goes to anyone, Alex asks one question. The caller has to say yes to it.</p><div class="hs-in"></div></li>
-<li data-step="2"><h3>Alex introduces your agent</h3><p>Dorothy hears who Marcus is and why he is the right person to talk to. Marcus hears that Dorothy is ready. Then Alex drops off and they start.</p><div class="hs-in"></div></li>
-</ol>
-<div class="hs-stage" aria-hidden="true">
-<div class="hs-view v0"><p class="hs-name">Dorothy Henson</p><p class="hs-sub">Calling about final expense coverage</p><ul><li>${tick}Lives in Florida</li><li>${tick}72 years old</li><li>${tick}Lives at home</li></ul></div>
-<div class="hs-view v1"><blockquote>Do you have 15 minutes to submit a quote application with the licensed agent to see what you qualify for?</blockquote><p class="hs-yes">“Yes, I do.”</p></div>
-<div class="hs-view v2"><div class="hs-pair"><span class="disc d">D</span><i></i><span class="disc m">MB</span></div>
-<div class="hs-two"><div><h4>Dorothy hears</h4><p>“Marcus is one of our top final expense specialists, and he helps families in Florida with this every day.”</p></div><div><h4>Marcus hears</h4><p>“Marcus, Dorothy is ready to complete a quote application and see what she qualifies for.”</p></div></div></div>
-</div></div>`;
+export const steps = () => `<ol class="hs">
+<li><h3>Alex answers and qualifies</h3><p>The call is picked up right away. Alex finds out why the person called, their state, their age and whether they live at home.</p><div class="hs-in"><b>Dorothy Henson</b><p>Calling about final expense coverage</p><ul><li>${tick}Lives in Florida</li><li>${tick}72 years old</li><li>${tick}Lives at home</li></ul></div></li>
+<li><h3>Alex gets a yes</h3><p>Before the call goes to anyone, Alex asks one question. The caller has to say yes to it.</p><div class="hs-in"><b>Alex</b><p>“Do you have 15 minutes to submit a quote application with the licensed agent to see what you qualify for?”</p><b>Dorothy</b><p class="hs-yes">“Yes, I do.”</p></div></li>
+<li><h3>Alex introduces your agent</h3><p>Dorothy hears why Marcus is the right person to talk to. Marcus hears that Dorothy is ready. Then Alex drops off.</p><div class="hs-in"><b>Dorothy hears</b><p>“Marcus is one of our top final expense specialists, and he helps families in Florida with this every day.”</p><b>Marcus hears</b><p>“Marcus, Dorothy is ready to complete a quote application and see what she qualifies for.”</p></div></li>
+</ol>`;
 
 /* 3. Agent Assist. Without scripting this reads as the finished form. */
 export const assist = () => {
@@ -72,17 +65,16 @@ export const ledger = () => {
   return `<div class="ledger" data-ledger>
 <div class="l-main"><div class="l-tabs" role="group" aria-label="Which calls to show"><button type="button" aria-pressed="true" data-show="all">All calls</button><button type="button" aria-pressed="false" data-show="bad">Your money back</button></div>
 <div class="l-scroll" tabindex="0" role="region" aria-label="Calls this morning"><table><thead><tr><th scope="col">Time</th><th scope="col">Publisher</th><th scope="col">Length</th><th scope="col">What we found</th><th scope="col">You paid</th></tr></thead><tbody>${calls.map(([t, p, l, w, b]) => `<tr${b ? ' class="bad"' : ''}><td>${t}</td><td>Publisher ${p}</td><td>${l}</td><td>${b ? '<span class="flag">Refund</span>' : ''}${w}</td><td>$${COST}.00</td></tr>`).join('')}</tbody></table></div></div>
-<div class="l-side"><p class="l-total"><span>Your money back</span><b>$${(bad.length * COST).toFixed(2)}</b>${bad.length} of ${calls.length} calls this morning weren’t what you paid for</p>
+<div class="l-side"><p class="l-total"><span>You can get refunded</span><b>$${(bad.length * COST).toFixed(2)}</b>${bad.length} of ${calls.length} calls this morning didn’t meet your criteria</p>
 <ul>${pub.map(([p, g, n]) => `<li><div><b>Publisher ${p}</b><span>${g === n ? 'Buy more' : g === 0 ? 'Stop buying' : 'Keep watching'}</span></div><meter min="0" max="${n}" value="${g}">${g} of ${n}</meter><p>${g} of ${n} calls were good</p></li>`).join('')}</ul></div>
 </div><p class="small">Example calls and prices.</p>`;
 };
 
-/* 6. Morgan. The footage is the product; the question is a voiced line. */
-export const morgan = () => `<div class="lost"><h3>The call your agent keeps losing</h3><p class="lost-c"><b>Customer</b>“I already have life insurance.”</p><p class="lost-a"><b>Your agent</b>“Okay, no problem. Have a good day.”</p></div>
-<div class="morgan" data-morgan>
-<div class="m-video"><video src="/assets/media/morgan-coaching.mp4" poster="/assets/media/morgan-poster.jpg" preload="none" playsinline width="720" height="648" aria-label="Morgan explains the objection, plays the customer, then coaches the agent"></video>
-<button type="button" class="m-play"><span>${play}</span>Watch Morgan fix it</button><p class="m-tag coach">Coaching your agent</p></div>
-<ol class="m-script">${data.coach.map((c) => `<li class="${c.who === 'Your agent' ? 'us' : /coaching/.test(c.who) ? 'coach' : 'them'}"><button type="button" data-at="${c.t0}" data-end="${c.t1}"><b>${c.who}</b>${c.say}</button></li>`).join('')}</ol>
+/* 6. Morgan. All of it is footage of the product. */
+export const morgan = () => `<div class="morgan" data-morgan>
+<div class="m-video"><video src="/assets/media/morgan-coaching.mp4" poster="/assets/media/morgan-poster.jpg" preload="none" playsinline width="720" height="648" aria-label="Morgan shows the agent the sale they missed, plays the customer, then tells the agent what to ask"></video>
+<button type="button" class="m-play"><span>${play}</span>Watch Morgan coach</button><p class="m-tag coach">Coaching your agent</p></div>
+<ol class="m-script">${data.coach.map((c) => `<li class="${/coaching/.test(c.who) ? 'coach' : 'them'}"><button type="button" data-at="${c.t0}" data-end="${c.t1}"><b>${c.who}</b>${c.say}</button></li>`).join('')}</ol>
 </div>`;
 
 /* 7. What a better close rate is worth. Arithmetic on the visitor's numbers. */
@@ -100,7 +92,7 @@ export const floor = () => `<div class="floor" data-floor><div class="f-top"><p>
 export const brands = () => `<div class="brands" data-brands><div class="b-pick"><div role="group" aria-label="Choose an example brand">${[['Harbor Life Group', '#2B3BFF', 'H'], ['Redstone Benefits', '#A8251F', 'R'], ['Evergreen Senior Partners', '#14683D', 'E']].map(([n, c, l], i) => `<button type="button" aria-pressed="${!i}" data-name="${n}" data-c="${c}" data-l="${l}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
 <div class="b-app" aria-hidden="true"><div class="b-side"><p class="b-logo"><i>H</i><span>Harbor Life Group</span></p><ol><li class="on">Today</li><li>Live calls</li><li>Customers</li><li>Quotes</li><li>Applications</li><li>Coaching</li></ol></div><div class="b-main"><p class="b-hi">Good morning, Marcus</p><div class="b-call"><p>Dorothy Henson is on the line</p><span>Answer</span></div><ul><li><b>3</b>callbacks due today</li><li><b>2</b>applications need a signature</li><li><b>1</b>practice session with Morgan</li></ul></div></div></div><p class="small">Example brands.</p>`;
 
-export const film = () => `<section class="film" id="film"><div class="wrap"><h2>See the whole thing in two minutes</h2><div class="film-box"><video src="/assets/media/netenroll-film.mp4" poster="/assets/media/film-poster.jpg" preload="none" playsinline width="1920" height="1080" aria-label="NetEnroll film"></video><button type="button" class="film-play"><span>${play}</span>Watch the film</button></div></div></section>`;
+export const film = () => `<section class="sec sky film" id="film"><div class="wrap"><div class="head"><h2>See the whole thing in two minutes</h2><p>The call, the quote, the application, the refunds and the coaching, start to finish.</p></div><div class="film-box"><video src="/assets/media/netenroll-film.mp4" poster="/assets/media/film-poster.jpg" preload="none" playsinline width="1920" height="1080" aria-label="NetEnroll film"></video><button type="button" class="film-play"><span>${play}</span>Watch the film</button></div></div></section>`;
 
 export const ask = (h, p, product = '') => `<section class="ask"><div class="wrap"><h2>${h}</h2><div><p>${p}</p><p class="acts"><a class="btn light" href="/demo${product ? '?product=' + product : ''}">Request a demo</a><a class="btn outline" href="tel:+19045128487">Call 904-512-8487</a></p></div></div></section>`;
 export const faq = (list) => `<section class="sec faq"><div class="wrap split"><h2>Questions agencies ask</h2><div>${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;

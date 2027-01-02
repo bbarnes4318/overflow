@@ -47,15 +47,6 @@
     calm ? draw() : requestAnimationFrame(open);
   }
 
-  /* Handshake steps: the picture follows the step being read. */
-  const hs = $('[data-steps]');
-  if (hs) {
-    const steps = $$('[data-step]', hs), stage = $('.hs-stage', hs), views = $$('.hs-view', hs);
-    steps.forEach((s, i) => $('.hs-in', s).append(views[i].cloneNode(true)));
-    const pick = () => { let best = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) best = i; }); if (stage.dataset.on !== String(best)) { stage.dataset.on = best; steps.forEach((s, i) => s.classList.toggle('on', i === best)); } };
-    addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
-  }
-
   /* Agent Assist */
   const as = $('[data-assist]');
   if (as && !calm) {
