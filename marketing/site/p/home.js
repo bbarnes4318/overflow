@@ -38,7 +38,8 @@
     const size = () => {
       const r = Math.min(devicePixelRatio || 1, 2), h = hero.getBoundingClientRect(), v = vis.getBoundingClientRect(), nar = innerWidth <= 900, W = h.width, H = h.height;
       cv.width = W * r; cv.height = H * r; gl.viewport(0, 0, cv.width, cv.height);
-      const R = nar ? Math.min(W * .47, 200) : Math.min(H * .47, W * .245), cx = nar ? W / 2 : v.left - h.left + v.width * .41, cy = nar ? v.top - h.top + 170 : H * .44;
+      const rel = v.left - h.left, mid = Math.min(v.width * .41, vis.querySelector('.rec').offsetLeft - 64); /* the play button always clears the record */
+      const cx = nar ? W / 2 : rel + mid, R = nar ? Math.min(W * .47, 200) : Math.min(H * .47, W * .245, mid + 2), cy = nar ? v.top - h.top + 170 : H * .44;
       if (!nar) { vis.style.setProperty('--cx', cx - (v.left - h.left) + 'px'); vis.style.setProperty('--cy', cy - (v.top - h.top) + 'px'); }
       box = { c: [cx / W * 2 - 1, 1 - cy / H * 2], s: [R * 2 / W, R * 2 / H], nar };
     };
