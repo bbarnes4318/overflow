@@ -13,7 +13,7 @@
   const call = $('.call');
   if (call) {
     const d = JSON.parse($('#call-data').textContent), a = $('audio', call), cv = $('canvas', call), x = cv.getContext('2d');
-    const who = $('.call-who', call), line = $('.call-line', call), clock = $('.call-clock span', call), range = $('input', call), btn = $('.call-play', call);
+    const list = $('.say', call), lines = $$('.say li', call), marks = $$('[data-at]', call), hint = $('.call-hint', call), clock = $('.call-clock span', call), range = $('.call-wave input', call), btn = $('.call-play', call);
     media.push(a);
     let now = 0, intro = calm ? 1 : 0, shown = -1, raf = 0, born = 0;
     const speaker = (t) => { const l = d.lines.findLast((l) => t >= l.t0 - .15); return l && l.who === 'Dorothy'; };
@@ -30,18 +30,21 @@
       }
       if (call.classList.contains('touched')) { x.fillStyle = '#FFFFFF'; x.fillRect(Math.min(w - 2 * r, now / d.dur * w), 0, 2 * r, h); }
     };
+    const show = (i) => { const l = lines[i]; if (l) list.scrollTo({ top: Math.max(0, l.offsetTop + l.offsetHeight - list.clientHeight + 14), behavior: calm || !call.classList.contains('playing') ? 'auto' : 'smooth' }); };
     const say = () => {
+      marks.forEach((m) => m.classList.toggle('in', now >= +m.dataset.at - .1));
       const i = d.lines.findLastIndex((l) => now >= l.t0 - .1); if (i === shown || i < 0) return; shown = i;
-      const l = d.lines[i]; who.textContent = l.who === 'Alex' ? 'Alex, your AI agent' : l.who; who.className = 'call-who ' + l.who.toLowerCase(); line.textContent = l.say;
+      lines.forEach((l, k) => { l.classList.toggle('in', k <= i); l.classList.toggle('now', k === i); }); show(i);
     };
+    // At rest the screen shows the moment she says yes.
+    new ResizeObserver(() => { if (!call.classList.contains('touched')) show(6); }).observe(list);
     const tickr = () => { now = a.currentTime; range.value = now; range.setAttribute('aria-valuetext', mmss(now)); clock.textContent = mmss(now); say(); draw(); raf = a.paused ? 0 : requestAnimationFrame(tickr); };
     const go = (t) => { call.classList.add('touched'); if (t != null) { const set = () => { a.currentTime = t; now = t; shown = -1; say(); draw(); }; a.readyState ? set() : (a.addEventListener('loadedmetadata', set, { once: true }), a.load()); } };
-    const fail = () => { who.className = 'call-who'; who.textContent = 'The sound didn’t load'; line.textContent = 'Check your connection and press play again, or read the call below.'; };
+    const fail = () => { call.classList.remove('touched'); hint.textContent = 'The sound didn’t load. Press play to try again.'; };
     btn.addEventListener('click', () => { if (a.paused) { go(a.ended ? 0 : null); solo(a); start(a, fail); } else a.pause(); });
     a.addEventListener('play', () => { call.classList.add('playing'); btn.setAttribute('aria-label', 'Pause the example call'); if (!raf) tickr(); });
     a.addEventListener('pause', () => { call.classList.remove('playing'); btn.setAttribute('aria-label', 'Play the example call'); });
     range.addEventListener('input', () => go(+range.value));
-    $$('.call-marks button', call).forEach((b) => b.addEventListener('click', () => { go(+b.dataset.at); solo(a); start(a, fail); }));
     new ResizeObserver(draw).observe(cv);
     const open = (t) => { born ||= t; intro = Math.min(1, (t - born) / 1300); draw(); if (intro < 1) requestAnimationFrame(open); };
     calm ? draw() : requestAnimationFrame(open);
@@ -54,7 +57,7 @@
     const run = () => {
       timers.forEach(clearTimeout); timers = []; $$('.in', as).forEach((e) => e.classList.remove('in')); as.classList.add('run');
       $$('[data-f="-1"]', as).forEach((e) => e.classList.add('in'));
-      let t = 350; $$('[data-i]', as).forEach((li, i) => { timers.push(setTimeout(() => li.classList.add('in'), t)); $$(`[data-f="${i}"]`, as).forEach((f, k) => timers.push(setTimeout(() => f.classList.add('in'), t + 420 + k * 260))); t += li.classList.contains('them') ? 1500 : 950; });
+      let t = 350; $$('[data-i]', as).forEach((li, i) => { timers.push(setTimeout(() => li.classList.add('in'), t)); $$(`[data-f="${i}"]`, as).forEach((f, k) => timers.push(setTimeout(() => f.classList.add('in'), t + 420 + k * 260))); t += li.classList.contains('them') ? 1000 : 650; });
     };
     as.classList.add('run'); seen(as, run, { threshold: .3 }); $('[data-again]', as).addEventListener('click', run);
   } else if (as) $('[data-again]', as).hidden = true;
@@ -86,13 +89,15 @@
   /* Morgan */
   const mo = $('[data-morgan]');
   if (mo) {
-    const v = $('video', mo), box = $('.m-video', mo), tag = $('.m-tag', mo), btns = $$('.m-script button', mo); media.push(v); let stop = null, cur = null;
-    const fail = () => { box.classList.add('started'); tag.textContent = 'The video didn’t load. Try again.'; tag.className = 'm-tag us'; };
-    const play = (t) => { box.classList.add('started'); v.controls = true; if (t != null) v.currentTime = t; solo(v); start(v, fail); };
+    const v = $('video', mo), tag = $('.m-tag', mo), cap = $('.m-cap', mo), btns = $$('.m-script button', mo.parentElement), L = JSON.parse($('#coach-data').textContent); media.push(v); let stop = null, cur = -1, ch = -1;
+    const fail = () => { mo.classList.remove('started'); v.controls = false; $('.m-play', mo).lastChild.textContent = 'The video didn’t load. Try again'; };
+    const play = (t) => { mo.classList.add('started'); v.controls = true; if (t != null) v.currentTime = t; solo(v); start(v, fail); };
     $('.m-play', mo).addEventListener('click', () => play());
     btns.forEach((b) => b.addEventListener('click', () => play(Math.max(0, b.dataset.at - .1))));
     const sync = () => {
-      const t = v.currentTime + .12, i = btns.findLastIndex((b) => t >= b.dataset.at); if (i !== cur && i >= 0) { cur = i; btns.forEach((b, k) => b.parentElement.classList.toggle('on', k === i)); const c = btns[i].parentElement.className; tag.className = 'm-tag ' + (/coach/.test(c) ? 'coach' : /us/.test(c) ? 'us' : ''); tag.textContent = /coach/.test(c) ? 'Coaching your agent' : /us/.test(c) ? 'Listening to your agent' : 'Playing the customer'; }
+      const t = v.currentTime + .12, i = L.findLastIndex((l) => t >= l.t0), k = btns.findLastIndex((b) => t >= b.dataset.at);
+      if (i !== cur && i >= 0) { cur = i; const c = /coaching/.test(L[i].who); cap.textContent = L[i].say; tag.textContent = c ? 'Coaching your agent' : 'Playing the customer'; tag.classList.toggle('them', !c); }
+      if (k !== ch) { ch = k; btns.forEach((b, n) => b.parentElement.classList.toggle('on', n === k)); }
       stop = v.paused ? null : requestAnimationFrame(sync);
     };
     v.addEventListener('play', () => stop || sync()); v.addEventListener('seeked', () => stop || sync());
