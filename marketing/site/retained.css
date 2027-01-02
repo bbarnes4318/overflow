@@ -11,3 +11,5 @@ h1,h2{font-stretch:108%}
 @media(max-width:600px){main table{display:block;max-width:100%;overflow-x:auto}}
 /* Mona Sans slashes its zeros in tabular figures; prices read better without. */
 body *{font-variant-numeric:normal!important;font-feature-settings:normal!important}
+/* Example lists on the older pages: darker so they can be read. */
+.s0 .id,.s0 .who,.s0 .who small,.ph-bar{color:#5a6a61!important}

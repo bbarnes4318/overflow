@@ -1,4 +1,4 @@
-import { ask, data, demo, faq, json, map, more, next, note, wave } from '../lib.mjs';
+import { ask, data, demo, faq, json, map, more, next, note, wave, screen, shown } from '../lib.mjs';
 const states = ['FL', 'GA', 'TX', 'NC', 'SC', 'TN', 'AL', 'OH', 'PA', 'MI', 'IL', 'AZ'];
 
 /* ---- TV calls ---- */
@@ -17,6 +17,7 @@ const calls = { path: '/insurance-calls', css: 'acquire', dark: true, title: 'Fi
 <fieldset><legend>When should they ring?</legend><div class="o-hr">${map(['Weekdays', 'Weekdays and Saturday', 'Evenings', 'All week'], (s, i) => `<label><input type="radio" name="hr" value="${s}"${i ? '' : ' checked'}><span>${s}</span></label>`)}</div></fieldset>
 <div class="o-two"><label>Agents ready to answer <output data-of="ag">5</output><input type="range" name="ag" min="1" max="60" value="5"></label><label>Calls a day <output data-of="vol">40</output><input type="range" name="vol" min="5" max="500" step="5" value="40"></label></div>
 <div class="o-end"><p class="o-say" aria-live="polite"></p><a class="btn o-go" href="/demo?product=live-calls">Ask for price and availability</a></div></form></div></section>
+${shown('side', 'wh', 'They saw the ad. Your agent knows what to say first.', 'Calls from television open with a script written for them. Someone who picked up the phone to call you needs a different first minute than a name on a list.', 'playbook', 'The NetEnroll script for television callers, with the opening line, how to say it, and a reply for each answer')}
 <section class="lc-after"><div class="w"><h2>Then find out what each call was worth</h2><div><p class="lead">Every call you buy keeps its price, its recording, the agent who took it and what happened next. When the policy pays, that’s on the same record. So next month’s order is based on what sold, not on what rang.</p>${more('/products/production/', 'See cost for each application')}</div></div></section>
 ${faq(fCalls)}${ask('Tell us how many calls you can take', 'Give us your states, your hours and your team size. We’ll tell you what is available now.', 'live-calls', 'Ask about availability')}` };
 

@@ -24,6 +24,10 @@ section{position:relative;padding:var(--sec) 0}
 .seal{color:var(--gold);transform-origin:50% 50%}
 /* A record: paper, an engraved edge and a serial number. */
 .paper{background:var(--white);color:var(--ink);position:relative;box-shadow:0 1px 0 #fff inset,0 30px 70px -18px rgba(1,20,15,.5)}
+.scr{margin:0}.scr img{display:block;width:100%;height:auto}.scr figcaption{font-size:14.5px;color:var(--slate);margin-top:14px}.dk .scr figcaption{color:var(--mint)}
+.sh-t{display:grid;grid-template-columns:7fr 5fr;gap:24px 72px;align-items:end;margin-bottom:56px}.sh-t .lead{color:var(--slate)}.dk .sh-t .lead{color:#C5DBD1}.shown{overflow:hidden}
+@media(min-width:1000px){.shown.side .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:center}.shown.side .sh-t{display:block;margin:0}.shown.side .sh-t h2{font-size:clamp(34px,3.5vw,54px)}.shown.side .lead{margin-top:24px}.shown.side .scr{margin-right:calc(-1*max(var(--pad),50vw - 664px))}}
+@media(max-width:900px){.sh-t{grid-template-columns:1fr;margin-bottom:32px}.scr .paper{margin:0 -20px}}
 .paper:before{content:"";display:block;height:14px;background:var(--band) 0 0/42px 14px repeat-x;margin:0;border-bottom:1px solid var(--green)}
 .sn{color:var(--red);font-weight:600;letter-spacing:.04em}
 /* Hand-off to other products */

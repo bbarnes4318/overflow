@@ -1,4 +1,4 @@
-import { ask, carrier, data, demo, json, map, more, note, seal } from '../lib.mjs';
+import { ask, carrier, data, demo, json, map, more, note, seal, screen, shown } from '../lib.mjs';
 import { GROUPS, SOLUTIONS } from '../facts.mjs';
 const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 4.500v15l12-7.500z"/><path class="i-pause" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></svg>';
 /* at: the second in the recording when the line becomes known. 99: after the call. */
@@ -29,6 +29,7 @@ const day = `<section class="day" id="platform"><div class="w"><div class="d-hea
 <div class="d-box" data-day><div class="d-tabs" role="tablist" aria-label="One call, five moments">${map(DAY, (d, i) => `<button role="tab" type="button" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}><b>${d.t}</b><span>${d.tab}</span></button>`)}</div>
 <div class="d-stage">${map(DAY, (d, i) => `<div class="d-pane" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}"><div class="d-text"><p class="d-when">${d.t}, ${d.s}</p><h3>${d.h}</h3><p>${d.p}</p>${more(...d.l)}</div><div class="d-vis">${d.v}</div></div>`)}</div></div>${wall}</div></section>`;
 
+const screenNow = `<section class="shown full p2"><div class="w"><div class="sh-t"><h2>This is the screen. She’s on the line right now.</h2><div><p class="lead">The script uses her name. The answer to “it’s too expensive” is open beside it. The quote is one tab away.</p><p class="acts">${more('/platform/', 'Look around NetEnroll')}</p></div></div>${screen('live', 'The NetEnroll call screen during a call with Dorothy Henson: her details, the script with her name in it, and an open answer to the objection It’s too expensive')}</div></section>`;
 const coach = `<section class="coach dk"><div class="w"><div class="c-copy"><h2>Your best manager can’t sit on every call. Morgan can review them.</h2><p class="lead">NetEnroll grades recorded calls and quotes the exact moment a sale slipped. Then Morgan, an AI sales coach, talks it through with the agent and plays the customer until the answer comes naturally.</p><p class="acts">${more('/products/coach/', 'See Coach')}</p></div>
 <figure class="c-vid"><video src="/assets/media/morgan-coaching.mp4" poster="/assets/media/morgan-poster.jpg" preload="none" playsinline width="720" height="648" data-video></video><button type="button" data-vplay aria-label="Watch Morgan coach an agent">${play}<span>Watch Morgan coach</span></button><figcaption><q>“I already have insurance” isn’t a wall. It’s a door.</q><span>Morgan, coaching an agent. Morgan is AI.</span></figcaption></figure></div></section>`;
 
@@ -42,7 +43,7 @@ const forWho = `<section class="for"><div class="w"><h2>What would you fix first
 
 export default { path: '/', css: 'home', js: 'home', dark: true, title: 'NetEnroll | The platform for insurance agencies that sell by phone',
   description: 'NetEnroll brings live Final Expense callers to your licensed agents, guides them from hello to application, and shows your agency what every call earned.',
-  body: hero + tv + day + coach + worth() + index + forWho + ask('See it run on your numbers', 'Tell us how many agents you have and where your calls come from. We’ll build the demo around the part of your agency you want to fix first.') };
+  body: hero + tv + day + screenNow + coach + worth() + index + forWho + ask('See it run on your numbers', 'Tell us how many agents you have and where your calls come from. We’ll build the demo around the part of your agency you want to fix first.') };
 export const css = `
 .hero{min-height:min(900px,calc(100svh - 68px));padding:0;overflow:hidden;display:grid;background:radial-gradient(900px 700px at 74% 42%,#0B3A2F,transparent 70%),var(--d9)}
 .lathe{position:absolute;inset:0;width:100%;height:100%}.hero .still{position:absolute;width:720px;right:110px;top:50px;opacity:.5}.gl .still{display:none}

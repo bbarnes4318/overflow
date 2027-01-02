@@ -2,6 +2,7 @@
 import { own, seal } from './engrave.mjs';
 import { SITE, product } from './facts.mjs';
 import data from './data.mjs';
+import SIZE from './screens.mjs';
 export { seal, data };
 export const json = (id, x) => `<script type="application/json" id="${id}">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`;
 export const demo = (slug, label = 'Request a demo', cls = '') => `<a class="btn ${cls}" href="/demo${slug ? '?product=' + slug : ''}">${label}</a>`;
@@ -25,4 +26,8 @@ const END = {
 };
 export const ask = (h, p, slug = '', label = 'Request a demo', tone = 'dk', kind, ...art) => `<section class="ask ${tone}"><div class="w"><div><h2>${h}</h2><p class="lead">${p}</p><p class="acts">${demo(slug, label)}<button class="btn line" type="button" data-film>Watch the film</button><a class="tel" href="${SITE.phoneHref}">${SITE.phone}</a></p></div>${kind ? `<div class="e-art" aria-hidden="true">${END[kind](art)}</div>` : own(slug || h)}</div></section>`;
 export const faq = (list) => `<section class="faq" id="faq"><div class="w"><h2>Before you ask</h2><div>${map(list, ([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)}</div></div></section>`;
+/* A real NetEnroll screen. Phones get their own closer crop (NAME-m). */
+export const screen = (name, alt, cls = '') => { const [w, h] = SIZE[name], m = SIZE[name + '-m']; return `<figure class="scr ${cls}"><div class="paper"><picture>${m ? `<source media="(max-width:700px)" srcset="/assets/media/product/${name}-m.webp" width="${m[0]}" height="${m[1]}">` : ''}<img src="/assets/media/product/${name}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></picture></div><figcaption>NetEnroll, shown with sample data</figcaption></figure>`; };
+/* full: the screen runs under the words. side: it runs off the right edge. */
+export const shown = (kind, tone, h, p, name, alt) => `<section class="shown ${kind} ${tone}"><div class="w"><div class="sh-t"><h2>${h}</h2><p class="lead">${p}</p></div>${screen(name, alt)}</div></section>`;
 export const note = (t) => `<p class="note">${t}</p>`;
