@@ -23,7 +23,7 @@
       if (+el('next').value < +el('now').value) { const last = e && e.target === el('next'); (last ? el('now') : el('next')).value = (last ? el('next') : el('now')).value; }
       $$('input', c).forEach((i) => { i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%'); const o = $(`output[for="${i.id}"]`, c); o.textContent = o.dataset.pre + Number(i.value).toLocaleString('en-US') + o.dataset.post; });
       const n = +el('calls').value, a = +el('now').value, b = +el('next').value;
-      out('money', usd(Math.round(n * (b - a) / 100) * el('comm').value)); out('cpa1', usd(el('cost').value / a * 100)); out('cpa2', usd(el('cost').value / b * 100));
+      const own = el('comm').value * (1 - el('pay').value / 100), keep = (r) => n * (r / 100 * own - el('cost').value), sign = (v) => (v < 0 ? '−' : '') + usd(Math.abs(v)); out('money', usd(n * (b - a) / 100 * own)); out('keep1', sign(keep(a))); out('keep2', sign(keep(b))); out('cpa1', usd(el('cost').value / a * 100)); out('cpa2', usd(el('cost').value / b * 100));
     };
     c.addEventListener('input', sum); c.addEventListener('submit', (e) => e.preventDefault()); sum();
   }

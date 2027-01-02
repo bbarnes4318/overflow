@@ -16,6 +16,13 @@ export const wave = (from = 0, to = 200, h = 40, step = 4) => {
 };
 /* Two products that pick up where this one stops. */
 export const next = (h, list) => `<section class="next"><div class="w"><h2>${h}</h2><ul>${map(list, ([slug, why]) => { const p = product(slug); return `<li><a href="${p.href}"><b>${p.name}</b><span>${why}</span></a></li>`; })}</ul></div></section>`;
-export const ask = (h, p, slug = '', label = 'Request a demo') => `<section class="ask dk"><div class="w"><div><h2>${h}</h2><p class="lead">${p}</p><p class="acts">${demo(slug, label)}<button class="btn line" type="button" data-film>Watch the film</button><a class="tel" href="${SITE.phoneHref}">${SITE.phone}</a></p></div>${own(slug || h)}</div></section>`;
+/* A page closes on its own object: a slip of paper, something said out loud, one number, or blocks. */
+const END = {
+  slip: ([t, rows, last]) => `<div class="e-slip paper"><p class="e-t">${t}</p>${map(rows, ([a, b]) => `<p><span>${a}</span><b>${b}</b></p>`)}<p class="e-l"><span>${last[0]}</span><b>${last[1]}</b></p></div>`,
+  say: ([who, q]) => `<figure class="e-say"><blockquote>${q}</blockquote><figcaption>${who}</figcaption></figure>`,
+  num: ([n, t]) => `<p class="e-num"><b>${n}</b><span>${t}</span></p>`,
+  blocks: ([cols, list]) => `<div class="e-blk" style="--c:${cols}">${map(list, (c) => `<i class="${c}"></i>`)}</div>`,
+};
+export const ask = (h, p, slug = '', label = 'Request a demo', tone = 'dk', kind, ...art) => `<section class="ask ${tone}"><div class="w"><div><h2>${h}</h2><p class="lead">${p}</p><p class="acts">${demo(slug, label)}<button class="btn line" type="button" data-film>Watch the film</button><a class="tel" href="${SITE.phoneHref}">${SITE.phone}</a></p></div>${kind ? `<div class="e-art" aria-hidden="true">${END[kind](art)}</div>` : own(slug || h)}</div></section>`;
 export const faq = (list) => `<section class="faq" id="faq"><div class="w"><h2>Before you ask</h2><div>${map(list, ([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)}</div></div></section>`;
 export const note = (t) => `<p class="note">${t}</p>`;
