@@ -1,4 +1,4 @@
-import { ask, carrier, data, demo, json, map, more, note, seal, screen, shown } from '../lib.mjs';
+import { client, ask, carrier, data, demo, json, map, more, note, seal, screen, shown } from '../lib.mjs';
 import { GROUPS, SOLUTIONS, product } from '../facts.mjs';
 const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 4.500v15l12-7.500z"/><path class="i-pause" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></svg>';
 /* at: the second in the recording when the line becomes known. 99: after the call. */
@@ -8,7 +8,7 @@ const hero = `<section class="hero dk"><canvas class="lathe" aria-hidden="true">
 <div class="paper rec"><p class="r-top"><b>Call record</b><span class="sn">No. 004471</span></p><dl>${map(REC, ([t, k, v]) => `<div data-at="${t}"><dt>${k}</dt><dd>${v}</dd></div>`)}</dl><div class="r-sum" data-at="99"><p><span>Call cost</span><b class="n">$65.00</b></p><p><span>First-year commission</span><b class="n">$706.68</b></p></div></div></div>
 <audio src="/assets/media/handshake.mp3" preload="none"></audio>${json('call-data', data.call)}</div></section>`;
 
-const tv = `<section class="tv dk"><picture><source media="(max-width:900px)" srcset="/assets/img/room-m.webp"><img src="/assets/img/room.webp" width="2000" height="1125" alt="A dark living room. A final expense commercial with a phone number is on the television, and a phone sits on the table beside an armchair." loading="lazy" decoding="async"></picture><div class="w"><div><h2>They saw it on TV. Then they called you.</h2><p class="lead">We run Final Expense commercials on streaming television. People watching at home pick up the phone and dial. You buy those calls, and your licensed agents answer them.</p><p class="acts">${demo('live-calls', 'Ask about call availability')}${more('/insurance-calls', 'How TV calls work')}</p></div></div></section>`;
+const tv = `<section class="tv dk"><picture><source media="(max-width:900px)" srcset="/assets/img/room-m.webp"><img src="/assets/img/room.webp" width="2000" height="1125" alt="A dark living room. A final expense commercial with a phone number is on the television, and a phone sits on the table beside an armchair." loading="lazy" decoding="async"></picture><div class="w"><div><h2>They saw it on TV. Then they called you.</h2><p class="lead">We run Final Expense commercials on streaming television. People at home pick up the phone and dial, and your licensed agents answer. Every call is yours alone, from $49.</p><p class="acts">${demo('live-calls', 'Ask about call availability')}${more('/insurance-calls', 'How TV calls work')}</p></div></div></section>`;
 
 const who = [['Marcus Bell', 'Licensed in Florida, waiting longest', 'Ringing', 'on'], ['Tanya Reed', 'Already on a call', 'Skipped'], ['Luis Ortega', 'Not licensed in Florida', 'Skipped'], ['Priya Shah', 'Phone turned off', 'Skipped']];
 const plans = [['lifeshield', '$58.89', 'Full coverage from day one', 'on'], ['gcu', '$63.90', 'Full coverage from day one'], ['transamerica', '$72.44', 'Full coverage from day one'], ['trinity', '$96.30', 'Waiting period', 'off']];
@@ -17,7 +17,7 @@ const DAY = [
     v: `<ul class="d-who">${map(who, ([n, w, s, c = '']) => `<li class="${c}"><b>${n}</b><span>${w}</span><i>${s}</i></li>`)}</ul>` },
   { t: '7:44', s: 'two minutes in', tab: 'The conversation', h: 'Your agent knows what to say next', p: 'Your script leads the call one step at a time. Agent Assist fills in the application from what Dorothy says and puts an answer on screen when she hesitates.', l: ['/products/producer-desk/', 'See Producer Desk'],
     v: `<div class="d-desk"><p class="d-step">Phase 2 of 9. Find the reason</p><p class="d-line">“What made you pick up the phone tonight?”</p><dl><div><dt>She told you</dt><dd>She doesn’t want her kids stuck with the bill</dd></div><div><dt>Coverage goal</dt><dd>$10,000</dd></div><div><dt>Monthly budget</dt><dd>About $60</dd></div></dl></div>` },
-  { t: '7:54', s: 'twelve minutes in', tab: 'The quote', h: 'The plan fits her health, not just her budget', p: 'Dorothy has diabetes with nerve pain. NetEnroll checks that against each plan’s rules and shows which ones cover her from the first day.', l: ['/products/quote/', 'See Quote'],
+  { t: '7:50', s: 'eight minutes in', tab: 'The quote', h: 'The plan fits her health, not just her budget', p: 'Dorothy has diabetes with nerve pain. NetEnroll checks that against each plan’s rules and shows which ones cover her from the first day.', l: ['/products/quote/', 'See Quote'],
     v: `<ul class="d-plans">${map(plans, ([k, p, d, c = '']) => `<li class="${c}">${carrier(k)}<span>${d}</span><b class="n">${p}</b></li>`)}</ul>` },
   { t: 'Thu', s: 'two days later', tab: 'The policy', h: 'The application doesn’t go quiet', p: 'The carrier wants a phone interview. It shows up at the top of the list with Dorothy’s number next to it, instead of being found three weeks later.', l: ['/products/policy-center/', 'See Policy Center'],
     v: `<ol class="d-path">${map([['Submitted', 'Tuesday', 'done'], ['In underwriting', 'Wednesday', 'done'], ['Carrier interview', 'Thursday at 10:00', 'on'], ['Approved', ''], ['Issued', ''], ['Paid', '']], ([a, b, c = '']) => `<li class="${c}"><b>${a}</b><span>${b}</span></li>`)}</ol>` },
@@ -46,7 +46,7 @@ const forWho = `<section class="for"><div class="w"><h2>Built for how you sell</
 
 export default { path: '/', css: 'home', js: 'home', dark: true, title: 'NetEnroll | The platform for insurance agencies that sell by phone',
   description: 'NetEnroll brings live Final Expense callers to your licensed agents, guides them from hello to application, and shows your agency what every call earned.',
-  body: hero + tv + day + screenNow + coach + worth() + index + forWho + ask('See it run on your numbers', 'Tell us how many agents you have and where your calls come from. We’ll build the demo around the part of your agency you want to fix first.') };
+  body: hero + client() + tv + day + screenNow + coach + worth() + index + forWho + ask('See it run on your numbers', 'Tell us how many agents you have and where your calls come from. We’ll spend 30 minutes on the part of your agency you want to fix first.') };
 export const css = `
 .hero{min-height:min(900px,calc(100svh - 68px));padding:0;overflow:hidden;display:grid;background:radial-gradient(900px 700px at 74% 42%,#0D1138,transparent 70%),var(--d9)}
 .lathe{position:absolute;inset:0;width:100%;height:100%}.hero .still{position:absolute;width:720px;right:110px;top:50px;opacity:.5}.gl .still{display:none}

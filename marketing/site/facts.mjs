@@ -14,7 +14,7 @@ export const GROUPS = [
   { id: 'acquire', name: 'Get callers', products: [
     { slug: 'live-calls', name: 'Live Calls', href: '/insurance-calls', does: 'Final Expense callers from television ads' },
     { slug: 'handshake', name: 'The Handshake', href: '/handshake/', does: 'AI qualifies the caller and introduces your agent' },
-    { slug: 'call-quality', name: 'Call Quality', href: '/call-quality/', does: 'Get your money back on bad calls' }] },
+    { slug: 'call-quality', name: 'Call Quality', href: '/call-quality/', does: 'Get your money back on bad calls from publishers' }] },
   { id: 'sell', name: 'Make the sale', products: [
     { slug: 'producer-desk', name: 'Producer Desk', does: 'Script, customer and next step on one screen' },
     { slug: 'agent-assist', name: 'Agent Assist', href: '/agent-assist/', does: 'The form fills in and answers appear during the call' },

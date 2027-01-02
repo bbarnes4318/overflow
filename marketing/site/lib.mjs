@@ -33,3 +33,6 @@ export const scene = (name, alt, m = [900, 1160], eager = '') => `<picture class
 /* full: the screen runs under the words. side: it runs off the right edge. */
 export const shown = (kind, tone, h, p, name, alt) => `<section class="shown ${kind} ${tone}"><div class="w"><div class="sh-t"><h2>${h}</h2><p class="lead">${p}</p></div>${screen(name, alt)}</div></section>`;
 export const note = (t) => `<p class="note">${t}</p>`;
+
+/* A real customer. Add a result or a quote here only when they have given one. */
+export const client = (c = '') => c ? `<p class="client ${c}"><b>Senior Solutions Insurance</b> in Denver, Colorado is a NetEnroll customer.</p>` : `<section class="client"><div class="w"><p>NetEnroll customer</p><p><b>Senior Solutions Insurance</b></p><p>Denver, Colorado</p></div></section>`;
