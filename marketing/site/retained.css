@@ -12,4 +12,4 @@ h1,h2{font-stretch:108%}
 /* Mona Sans slashes its zeros in tabular figures; prices read better without. */
 body *{font-variant-numeric:normal!important;font-feature-settings:normal!important}
 /* Example lists on the older pages: darker so they can be read. */
-.s0 .id,.s0 .who,.s0 .who small,.ph-bar,.no .t{color:#5a6a61!important}
+.s0 .id,.s0 .who,.s0 .who small,.ph-bar{color:#5a6a61!important}.no>.t,.s0 .no>.t,section .no>.t{color:#43534a!important}
