@@ -79,7 +79,7 @@
   const ob = $('[data-order]');
   if (ob) {
     const say = $('.o-say', ob), link = $('.o-go', ob), val = (n) => $$(`[name="${n}"]:checked`, ob).map((i) => i.value);
-    const sum = () => { const st = val('st'), t = [`States: ${st.length ? st.join(', ') : 'not chosen yet'}.`, `Hours: ${val('hr')[0]}.`, `Agents ready to answer: ${$('[name=ag]', ob).value}.`, `Calls a day: ${$('[name=vol]', ob).value}.`].join(' '); $$('output', ob).forEach((o) => { o.textContent = $(`[name=${o.dataset.of}]`, ob).value; }); $$('input[type=range]', ob).forEach((i) => i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%')); say.textContent = t; link.href = '/demo?product=live-calls&note=' + encodeURIComponent(t); };
+    const sum = () => { const st = val('st'), t = [`States: ${st.length ? st.join(', ') : 'not chosen yet'}.`, `Hours: ${val('hr')[0]}.`, `Agents ready to answer: ${$('[name=ag]', ob).value}.`, `Calls a day: ${$('[name=vol]', ob).value}.`].join(' '); $$('output', ob).forEach((o) => { o.textContent = $(`[name=${o.dataset.of}]`, ob).value; }); $$('input[type=range]', ob).forEach((i) => i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%')); const d = +$('[name=vol]', ob).value, c = $('.o-cost', ob); if (c) c.innerHTML = `<b>$${(d * 49).toLocaleString('en-US')}</b> a day at the $49 starting price, if all ${d} reach an agent`; say.textContent = t; link.href = '/demo?product=live-calls&note=' + encodeURIComponent(t); };
     ob.addEventListener('input', sum); ob.addEventListener('submit', (e) => e.preventDefault()); sum();
   }
 
