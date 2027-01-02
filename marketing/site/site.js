@@ -64,6 +64,10 @@
     });
   }
 
+  /* Quote makes its own point: gabapentin goes in by itself unless the visitor chooses first. */
+  const qf = $('[data-quoter] form');
+  if (qf) { let own = false; qf.addEventListener('change', () => { own = true; }); setTimeout(() => { const g = $('input', qf); if (!own && !$('input:checked', qf)) { g.checked = true; g.dispatchEvent(new Event('change', { bubbles: true })); } }, calm ? 0 : 1800); }
+
   /* Choices that swap what a picture says: routing, brands, listening in. */
   $$('[data-pick]').forEach((r) => { const b = $$('button[data-v]', r), go = (x) => { b.forEach((y) => y.setAttribute('aria-pressed', String(y === x))); r.dataset.on = x.dataset.v; $$('[data-for]', r).forEach((e) => { e.hidden = e.dataset.for !== x.dataset.v; }); for (const [k, v] of Object.entries(x.dataset)) if (k.startsWith('set')) $$(`[data-slot="${k.slice(3).toLowerCase()}"]`, r).forEach((e) => { e.textContent = v; }); if (x.dataset.c) r.style.setProperty('--b', x.dataset.c); }; b.forEach((x) => x.addEventListener('click', () => go(x))); go(b.find((x) => x.getAttribute('aria-pressed') === 'true') || b[0]); });
 

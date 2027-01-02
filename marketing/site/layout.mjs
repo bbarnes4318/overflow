@@ -12,7 +12,7 @@ export const header = (dark = false) => `<header class="nx-header${dark ? ' nx-d
 <button class="nx-burger" type="button" aria-expanded="false" aria-controls="nx-nav"><span class="nx-burger-open">Menu</span><span class="nx-burger-close">Close</span></button>
 <nav class="nx-nav" id="nx-nav" aria-label="Main">
 <ul class="nx-links">
-<li><a class="nx-top" href="/insurance-calls">TV calls</a></li>
+<li><a class="nx-top" href="/insurance-calls">Live Calls</a></li>
 ${menu('products', 'Products', `<div class="nx-groups">${GROUPS.slice(0, 1).map((g) => `<div class="nx-lead"><h2>${g.name}</h2><ul>${g.products.map(item).join('')}</ul><h2>${GROUPS[2].name}</h2><ul>${GROUPS[2].products.map(item).join('')}</ul></div>`).join('')}${[1, 3, 4].map((i) => GROUPS[i]).map((g) => `<div><h2>${g.name}</h2><ul>${g.products.map(item).join('')}</ul></div>`).join('')}</div><a class="nx-all" href="/platform/">How the whole platform fits together</a>`)}
 ${menu('solutions', 'Who it’s for', `<ul>${SOLUTIONS.map(item).join('')}</ul>`)}
 ${menu('services', 'Services and tools', `<ul>${SERVICES.map(item).join('')}</ul>`)}

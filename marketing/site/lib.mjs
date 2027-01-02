@@ -21,7 +21,7 @@ const END = {
   slip: ([t, rows, last]) => `<div class="e-slip paper"><p class="e-t">${t}</p>${map(rows, ([a, b]) => `<p><span>${a}</span><b>${b}</b></p>`)}<p class="e-l"><span>${last[0]}</span><b>${last[1]}</b></p></div>`,
   say: ([who, q]) => `<figure class="e-say"><blockquote>${q}</blockquote><figcaption>${who}</figcaption></figure>`,
   num: ([n, t]) => `<p class="e-num"><b>${n}</b><span>${t}</span></p>`,
-  blocks: ([cols, list]) => `<div class="e-blk" style="--c:${cols}">${map(list, (c) => `<i class="${c}"></i>`)}</div>`,
+  blocks: ([cols, list, key = []]) => `<div class="e-blk" style="--c:${cols}">${map(list, (c) => `<i class="${c}"></i>`)}</div><p class="e-key">${map(key, ([c, t]) => `<span><i class="${c}"></i>${t}</span>`)}</p>`,
 };
 export const ask = (h, p, slug = '', label = 'Request a demo', tone = 'dk', kind, ...art) => `<section class="ask ${tone}"><div class="w"><div><h2>${h}</h2><p class="lead">${p}</p><p class="acts">${demo(slug, label)}<button class="btn line" type="button" data-film>Watch the film</button><a class="tel" href="${SITE.phoneHref}">${SITE.phone}</a></p></div>${kind ? `<div class="e-art" aria-hidden="true">${END[kind](art)}</div>` : own(slug || h)}</div></section>`;
 export const faq = (list) => `<section class="faq" id="faq"><div class="w"><h2>Before you ask</h2><div>${map(list, ([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)}</div></div></section>`;
