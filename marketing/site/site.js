@@ -44,7 +44,7 @@
     let tm = [];
     const run = () => {
       tm.forEach(clearTimeout); tm = []; $$('.in', as).forEach((e) => e.classList.remove('in')); as.classList.add('run');
-      let t = 300; $$('[data-i]', as).forEach((li, i) => { tm.push(setTimeout(() => li.classList.add('in'), t)); $$(`[data-f="${i}"]`, as).forEach((f, k) => tm.push(setTimeout(() => f.classList.add('in'), t + 420 + k * 260))); t += li.classList.contains('them') ? 1100 : 700; });
+      let t = 0; $$('[data-i]', as).forEach((li, i) => { tm.push(setTimeout(() => li.classList.add('in'), t)); $$(`[data-f="${i}"]`, as).forEach((f, k) => tm.push(setTimeout(() => f.classList.add('in'), t + 420 + k * 260))); t += li.classList.contains('them') ? 760 : 420; });
     };
     as.classList.add('run'); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); run(); } }, { threshold: .3 }).observe(as); $('[data-again]', as).addEventListener('click', run);
   } else if (as) $('[data-again]', as).hidden = true;
