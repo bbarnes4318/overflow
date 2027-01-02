@@ -1,0 +1,14 @@
+/* Type and a few brand details for the service pages and legal documents. Their
+   layouts, forms, IDs and scripts are their own. */
+:root{--display:"Inter Tight",Inter,Arial,sans-serif;--text:Inter,"Helvetica Neue",Arial,sans-serif;--font-display:"Inter Tight",Inter,Arial,sans-serif;--font-text:Inter,"Helvetica Neue",Arial,sans-serif;--font-body:Inter,"Helvetica Neue",Arial,sans-serif}
+body{font-family:var(--text)}
+/* State license tool: the value tint was never defined where the table reads it,
+   and the tool fills the screen below the header. */
+:root{--lv-ramp:43 59 255}
+@media(min-width:1280px){.lv-shell{height:calc(100vh - 69px)!important}}
+/* Fees table in the Terms on a phone: scroll inside its own box. */
+@media(max-width:600px){main table{display:block;max-width:100%;overflow-x:auto}}
+/* Mona Sans slashes its zeros in tabular figures; prices read better without. */
+body *{font-variant-numeric:normal!important;font-feature-settings:normal!important}
+/* Example lists on the older pages: darker so they can be read. */
+.s0 .id,.s0 .who,.s0 .who small,.ph-bar{color:#363F8E!important}
