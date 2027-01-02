@@ -6,17 +6,19 @@ and JavaScript, with no framework.
 | file | what is in it |
 | --- | --- |
 | `site/facts.mjs` | phone, address, menu, footer links, and where old addresses forward |
-| `site/pages.mjs` | the words and order of every page |
-| `site/modules.mjs` | the working demonstrations: the call, Agent Assist, quoter, call ledger, Morgan, calculator |
+| `site/p/*.mjs` | the pages, one file per family: words, pictures and the styles only they use |
+| `site/p/home.js`, `site/p/demo.js` | the opening artwork and call playback; the demo form |
+| `site/lib.mjs`, `site/engrave.mjs` | small shared pieces; the engraved seal and edge |
 | `site/data.mjs` | the example call, coaching clip and quote prices |
-| `site/site.css`, `site/site.js` | page styles and behaviour |
+| `site/site.css.mjs`, `site/site.js` | shared styles and behaviour |
 | `site/chrome.css`, `site/chrome.js` | header, menu and footer, shared with every page |
 | `site/media` | call recording, coaching clip, film, carrier logos |
 
-Brand: Cobalt Ember. Cobalt `#2B3BFF` is the brand and the button on light, ember
-`#FFB48F` is the action on dark, `#070A26` is the dark field. Ember is never text or
-a button on a light ground. Type: Inter Tight for headlines, Inter for the rest
-(SIL Open Font License, included).
+Brand: the engraving. A recorded call's sound wave winds into the linework used on
+banknotes and policies. Emerald `#0B5A47` on porcelain `#F1F2EC`, dark field
+`#03201A`, gold `#DDB775` for the voice and the money, red `#D43E1A` for the next
+action and for what needs attention. Red is never decoration. Type: Mona Sans
+throughout (SIL Open Font License, included). The living room is an original render.
 
 `build-release.mjs` also brings in the pages that keep their own content: agent
 recruiting, A2P registration, the state license tool, the agency planner and the

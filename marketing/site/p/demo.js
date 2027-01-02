@@ -5,8 +5,8 @@
   const f = document.getElementById('demo-form');
   if (f) {
     const by = (id) => document.getElementById(id), btn = f.querySelector('button[type=submit]'), label = btn.textContent;
-    const productNames = {'handshake':'The Handshake','agent-assist':'Agent Assist','quote':'Quoting','call-quality':'Call Quality','coaching':'Coaching with Morgan','live-calls':'Insurance calls','producer-desk':'Agent Assist','crm':'Customer records','connect':'Phones and texting','policy-center':'Applications and policies'};
-    const source = new URLSearchParams(location.search).get('product');
+    const productNames = JSON.parse(by('demo-products').textContent);
+    const q = new URLSearchParams(location.search), source = q.get('product');
     const product = Object.hasOwn(productNames, source) ? productNames[source] : '';
     if (product && by('product-context')) {
       const context = by('product-context');
@@ -15,6 +15,8 @@
       const notes = f.elements.notes;
       notes.maxLength = 2000 - ('Product inquiry: ' + product + '\n\n').length;
     }
+    /* An order built on the calls page arrives ready to send. */
+    if (q.get('note')) f.elements.notes.value = q.get('note').slice(0, 600);
     const requestPayload = () => {
       const payload = Object.fromEntries(new FormData(f));
       if (product && by('product-context')) payload.notes = 'Product inquiry: ' + product + '\n\n' + (payload.notes || '');

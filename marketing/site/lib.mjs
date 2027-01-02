@@ -1,0 +1,21 @@
+// Small pieces every page shares.
+import { seal } from './engrave.mjs';
+import { SITE, product } from './facts.mjs';
+import data from './data.mjs';
+export { seal, data };
+export const json = (id, x) => `<script type="application/json" id="${id}">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`;
+export const demo = (slug, label = 'Request a demo', cls = '') => `<a class="btn ${cls}" href="/demo${slug ? '?product=' + slug : ''}">${label}</a>`;
+export const more = (href, label) => `<a class="more" href="${href}">${label}</a>`;
+export const carrier = (k) => { const c = data.carriers[k]; return `<img class="carrier" src="/assets/carriers/${c.img}.webp" alt="${c.name}" loading="lazy" decoding="async">`; };
+export const usd = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const map = (list, fn) => list.map(fn).join('');
+/* A waveform taken from the example call, as one SVG path. */
+export const wave = (from = 0, to = 200, h = 40, step = 4) => {
+  const p = data.call.peaks.slice(from, to), d = p.map((v, i) => { const a = Math.max(.04, v) * h / 2; return `M${i * step + 1} ${(h / 2 - a).toFixed(1)}V${(h / 2 + a).toFixed(1)}`; }).join('');
+  return `<svg class="wave" viewBox="0 0 ${p.length * step} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+};
+/* Two products that pick up where this one stops. */
+export const next = (h, list) => `<section class="next"><div class="w"><h2>${h}</h2><ul>${map(list, ([slug, why]) => { const p = product(slug); return `<li><a href="${p.href}"><b>${p.name}</b><span>${why}</span></a></li>`; })}</ul></div></section>`;
+export const ask = (h, p, slug = '', label = 'Request a demo') => `<section class="ask dk">${seal()}<div class="w"><h2>${h}</h2><div><p class="lead">${p}</p><p class="acts">${demo(slug, label)}<button class="btn line" type="button" data-film>Watch the film</button><a class="tel" href="${SITE.phoneHref}">${SITE.phone}</a></p></div></div></section>`;
+export const faq = (list) => `<section class="faq" id="faq"><div class="w"><h2>Before you ask</h2><div>${map(list, ([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)}</div></div></section>`;
+export const note = (t) => `<p class="note">${t}</p>`;

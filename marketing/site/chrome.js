@@ -19,7 +19,5 @@
       if (open) { close(); open.focus(); } else if (burger.getAttribute('aria-expanded') === 'true') { shut(); burger.focus(); }
     });
     wide.addEventListener('change', shut);
-    const stuck = () => header.classList.toggle('is-stuck', scrollY > 8);
-    addEventListener('scroll', stuck, { passive: true }); stuck();
   }
 }

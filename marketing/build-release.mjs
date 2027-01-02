@@ -15,13 +15,13 @@ const copy = (from, to = from) => cpSync(join(repo, from), join(out, to), { recu
 // The older pages' brand colours, mapped to the current ones. Only these exact
 // values change; colours that mean good or bad are left alone.
 const palette = {
-  '0c5c43': '2b3bff', '094a36': '1f2cd6', '073b2c': '070a26', '052a1f': '070a26', '2ed18e': 'ffb48f', '10b981': '2b3bff', '087f5b': '2b3bff', '064e3b': '1f2cd6', '34d399': '7782ff',
-  'e6f3ec': 'eaebff', 'cbe7d8': 'daddee', 'ecfdf5': 'eaebff', 'a7f3d0': 'c4c8ff', 'd1fae5': 'eaebff', 'f4f6f4': 'f6f7fc', 'f5f7f6': 'f6f7fc', 'f8faf9': 'f6f7fc', 'f6f4ee': 'f6f7fc', 'eeebe2': 'ededf6',
-  '0e1512': '070a26', '2b342f': '2a3170', '5a6660': '51567a', 'e1e6e2': 'daddee', 'c9d1cc': 'bfc4df', '101411': '070a26', '2e332f': '2a3170', '626a64': '51567a', 'd8d3c6': 'daddee', 'c4beae': 'bfc4df',
-  '0f1412': '070a26', '171e1a': '10153f', '0a0f1a': '070a26', '111827': '070a26', '0b1220': '070a26', '1f2937': '2a3170', '667085': '51567a', '5b6472': '51567a', 'e6e9ed': 'daddee', 'e4e7eb': 'daddee', 'cbd1d8': 'bfc4df',
-  'c5ddd1': 'bfc4df', '6f9c87': '9aa1cc', '24302a': '10153f',
+  '0c5c43': '0b5a47', '094a36': '084637', '073b2c': '03201a', '052a1f': '03201a', '2ed18e': 'ddb775', '10b981': '0b5a47', '087f5b': '0b5a47', '064e3b': '084637', '34d399': 'a9c6b8',
+  'e6f3ec': 'e5e9df', 'cbe7d8': 'cdd3c8', 'ecfdf5': 'e5e9df', 'a7f3d0': 'a9c6b8', 'd1fae5': 'e5e9df', 'f4f6f4': 'f1f2ec', 'f5f7f6': 'f1f2ec', 'f8faf9': 'f1f2ec', 'f6f4ee': 'f1f2ec', 'eeebe2': 'e5e9df',
+  '0e1512': '03201a', '2b342f': '16493c', '5a6660': '4a5b53', 'e1e6e2': 'cdd3c8', 'c9d1cc': 'b4bfb2', '101411': '03201a', '2e332f': '16493c', '626a64': '4a5b53', 'd8d3c6': 'cdd3c8', 'c4beae': 'b4bfb2',
+  '0f1412': '03201a', '171e1a': '062c24', '0a0f1a': '03201a', '111827': '03201a', '0b1220': '03201a', '1f2937': '16493c', '667085': '4a5b53', '5b6472': '4a5b53', 'e6e9ed': 'cdd3c8', 'e4e7eb': 'cdd3c8', 'cbd1d8': 'b4bfb2',
+  'c5ddd1': 'b4bfb2', '6f9c87': '7d9a8c', '24302a': '062c24',
 };
-const recolor = (s) => s.replace(/#([0-9a-f]{6})(?![0-9a-f])/gi, (m, k) => palette[k.toLowerCase()] ? '#' + palette[k.toLowerCase()] : m).replace(/16 185 129/g, '43 59 255');
+const recolor = (s) => s.replace(/#([0-9a-f]{6})(?![0-9a-f])/gi, (m, k) => palette[k.toLowerCase()] ? '#' + palette[k.toLowerCase()] : m).replace(/16 185 129/g, '11 90 71');
 
 // The old homepage's sections are gone; these are where their links now lead.
 const oldHash = { pricing: '/insurance-calls#pricing', faq: '/insurance-calls#faq', 'how-it-works': '/insurance-calls#how-it-works' };

@@ -6,16 +6,16 @@ import type { Outputs } from './engine/model';
 import type { YearExit } from './engine/valuation';
 import { compact, fmt, FE_ROWS, MD_ROWS, type Kind } from './format';
 
-// NetEnroll light theme. Green means money (profit, sale value); the product lines are cool blues, Final Expense
-// indigo and Medicare sky. Costs are neutral on purpose. Keep in sync with the @theme block in index.css.
+// NetEnroll light theme. Green means money (profit, sale value); the product lines are Final Expense deep
+// green and Medicare brass. Costs are neutral on purpose. Keep in sync with the @theme block in index.css.
 export const C = {
-  brand: '#2b3bff',
-  fe: '#2b3bff', feLight: '#b9c4ff',
-  md: '#515eff', mdLight: '#b9c4ff',
-  net: '#059669', cost: '#cbd5e1',
-  surface: '#ffffff', grid: '#daddee', muted: '#51567a', ink: '#070a26', neg: '#b42318',
+  brand: '#0b5a47',
+  fe: '#0b5a47', feLight: '#b9d3c6',
+  md: '#a06f27', mdLight: '#e6cf9f',
+  net: '#0f7352', cost: '#c8d0c5',
+  surface: '#ffffff', grid: '#cdd3c8', muted: '#4a5b53', ink: '#0a1f19', neg: '#b42318',
 };
-const cursor = { fill: '#070a26', fillOpacity: 0.04 };
+const cursor = { fill: '#0a1f19', fillOpacity: 0.04 };
 
 const axis = { stroke: C.muted, fontSize: 12, tickLine: false, axisLine: false } as const;
 const legend = { verticalAlign: 'top' as const, align: 'right' as const, iconType: 'circle' as const, iconSize: 8, itemSorter: null, wrapperStyle: { fontSize: 12, color: C.muted, paddingBottom: 12 },
@@ -89,7 +89,7 @@ export function CashFlowChart({ out }: { out: Outputs }) {
   return (
     <Fit>{(w, h) => (
       <ComposedChart width={w} height={h} data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap="18%">
-        <ReferenceArea x1="M13" x2="M24" fill="#070a26" fillOpacity={0.03} />
+        <ReferenceArea x1="M13" x2="M24" fill="#0a1f19" fillOpacity={0.03} />
         <CartesianGrid stroke={C.grid} vertical={false} />
         <XAxis dataKey="name" {...axis} ticks={['M1', 'M6', 'M12', 'M13', 'M18', 'M24', 'M25', 'M30', 'M36']}
           tickFormatter={(v: string) => (v === 'M1' ? 'Year 1' : v === 'M13' ? 'Year 2' : v === 'M25' ? 'Year 3' : v.replace('M', 'Mo '))} dy={6} />
@@ -98,15 +98,15 @@ export function CashFlowChart({ out }: { out: Outputs }) {
           if (!active || !payload?.length) return null;
           const r = payload[0].payload as (typeof data)[number];
           return <Tip title={`Month ${r.month} · Year ${Math.ceil(r.month / 12)}`} rows={[
-            ['Advanced commissions', '$', r.advRev, '#7782ff'], ['Months 10–12 payments', '$', r.tailCash, '#c4c8ff'],
+            ['Advanced commissions', '$', r.advRev, '#1c7e64'], ['Months 10–12 payments', '$', r.tailCash, '#b9d3c6'],
             ['Cash in', '$', r.cashIn], ['Agent payouts', '$', r.agentPayout, C.cost], ['Application costs', '$', r.callCost, C.cost],
             ['Chargebacks', '$', r.lapseCost, C.cost], ['Cash out', '$', r.totalCost], ['Net cash flow', '$', r.cashNet, C.net],
           ]} />;
         }} />
         <Legend {...legend} />
-        <Bar dataKey="advRev" name="Advanced commissions" stackId="in" fill="#7782ff" isAnimationActive={false} />
-        <Bar dataKey="tailCash" name="Months 10–12 payments" stackId="in" fill="#c4c8ff" isAnimationActive={false} radius={[2, 2, 0, 0]} />
-        <Line dataKey="totalCost" name="Cash out (costs)" stroke="#334155" strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
+        <Bar dataKey="advRev" name="Advanced commissions" stackId="in" fill="#1c7e64" isAnimationActive={false} />
+        <Bar dataKey="tailCash" name="Months 10–12 payments" stackId="in" fill="#b9d3c6" isAnimationActive={false} radius={[2, 2, 0, 0]} />
+        <Line dataKey="totalCost" name="Cash out (costs)" stroke="#2c3f37" strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
         <Line dataKey="cashNet" name="Net cash flow" stroke={C.net} strokeWidth={3} dot={false} isAnimationActive={false} />
       </ComposedChart>
     )}</Fit>
@@ -119,7 +119,7 @@ export function TeamChart({ out }: { out: Outputs }) {
   return (
     <Fit>{(w, h) => (
       <ComposedChart width={w} height={h} data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap="18%">
-        <ReferenceArea x1="M13" x2="M24" fill="#070a26" fillOpacity={0.03} />
+        <ReferenceArea x1="M13" x2="M24" fill="#0a1f19" fillOpacity={0.03} />
         <CartesianGrid stroke={C.grid} vertical={false} />
         <XAxis dataKey="name" {...axis} ticks={['M1', 'M6', 'M12', 'M13', 'M18', 'M24', 'M25', 'M30', 'M36']}
           tickFormatter={(v: string) => (v === 'M1' ? 'Year 1' : v === 'M13' ? 'Year 2' : v === 'M25' ? 'Year 3' : v.replace('M', 'Mo '))} dy={6} />
@@ -171,7 +171,7 @@ export function MedicareChart({ out }: { out: Outputs }) {
   );
 }
 
-export const GOLD = '#2b3bff'; // sale price: money green
+export const GOLD = '#0b5a47'; // sale price: money green
 
 // Total wealth if you sell at each year-end: profit already taken + sale price + FE money still owed.
 export function SellOrHoldChart({ ex }: { ex: YearExit[] }) {

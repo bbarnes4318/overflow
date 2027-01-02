@@ -219,7 +219,7 @@ const Btn = ({ onClick, children, outline }: { onClick: () => void; children: Re
 
 const SIGNUP = 'https://agents.netenroll.com/login?mode=create';
 const SignupBtn = ({ className = '' }: { className?: string }) => (
-  <a href={SIGNUP} className={`inline-flex items-center justify-center rounded-md bg-brand px-3.5 font-semibold text-white transition-colors hover:bg-[#1f2cd6] ${className}`}>
+  <a href={SIGNUP} className={`inline-flex items-center justify-center rounded-md bg-brand px-3.5 font-semibold text-white transition-colors hover:bg-[#084637] ${className}`}>
     Open my producer account
   </a>
 );
@@ -449,7 +449,7 @@ export default function App() {
         <p className="mt-1.5 text-[15px] leading-[22px] text-sub">Plan agents, applications, profit and what your agency would sell for.</p>
         <p className="mt-3 text-[13px] text-muted">Built for a laptop or desktop screen.</p>
         <div className="mt-5 flex flex-col gap-2.5">
-          <button onClick={() => setOpenAnyway(true)} className="h-11 rounded-md bg-brand text-[15px] font-semibold text-white hover:bg-[#1f2cd6]">Open anyway</button>
+          <button onClick={() => setOpenAnyway(true)} className="h-11 rounded-md bg-brand text-[15px] font-semibold text-white hover:bg-[#084637]">Open anyway</button>
           <a href={SIGNUP} className="flex h-11 items-center justify-center rounded-md bg-white text-[15px] font-semibold text-ink ring-1 ring-line hover:bg-surface2">Open my producer account</a>
         </div>
       </div>
